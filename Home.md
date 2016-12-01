@@ -35,7 +35,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 `make `
 `sudo make install`
 としてください。/usr/local/binにcclover2やclover2が入ります。
-clover2はライブラリを使うのでlibclover2.soが動的ライブラリの検索パスに含まれる必要があります。
+clover2はライブラリを作り実行時に使うのでlibclover2.soが動的ライブラリの検索パスに含まれる必要があります。
 ~/libや/usr/local/libを動的ライブラリの検索パスに含ませてください。やり方は検索エンジンでldconfigで検索すると出てくるはずです。
 
 ## 15. あとがき
