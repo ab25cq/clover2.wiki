@@ -50,14 +50,14 @@ clover2のソースコードには2種類あります。一つがクラスを定
 もう一つは実行用のソースコードで拡張子はclとしてください。コンパイルには拡張子がclcファイルは`cclover2 -class hoge.clc`
 拡張子がclファイルのファイルは`cclover2 hoge.cl`とします。例えば
 
-`> vim HelloWorld.clc
+``> vim HelloWorld.clc
 
 class HelloWorld {
    def printHelloWorld(): static {
       println("HELLO WORLD");
    }
 }
-`
+``
 `> vim HelloWorld.cl
 
 HelloWorld.printHelloWorld();
