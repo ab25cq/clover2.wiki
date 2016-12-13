@@ -60,7 +60,7 @@ clover2のソースコードには2種類あります。一つがクラスを定
 <br>
 > &gt; vim HelloWorld.cl<br>
 > HelloWorld.printHelloWorld();<br>
-> &gt; cclover2 HelloWorld.cl,<br>
+> &gt; cclover2 HelloWorld.cl<br>
 > &gt; clover2 HelloWorld.clo<br>
 > HELLO WORLD<br>
 <br>
