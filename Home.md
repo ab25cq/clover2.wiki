@@ -47,39 +47,38 @@ clover2はライブラリを作り実行時に使うのでlibclover2.soが動的
 ## 6 ソースコード
 
 clover2のソースコードには2種類あります。一つがクラスを定義したソースファイルで拡張子はclcとしてください。
-もう一つは実行用のソースコードで拡張子はclとしてください。コンパイルには拡張子がclcファイルは`cclover2 -class hoge.clc`
-拡張子がclファイルのファイルは`cclover2 hoge.cl`とします。例えば
-> 
+もう一つは実行用のソースコードで拡張子はclとしてください。拡張子がclcファイルは`cclover2 -class hoge.clc`とコンパイルして
+拡張子がclファイルのファイルは`cclover2 hoge.cl`とコンパイルします。例えば
+ 
 > &gt; vim HelloWorld.clc<br>
 > class HelloWorld {<br>
 > 　　def printHelloWorld(): static {<br>
 > 　　　　println("HELLO WORLD");<br>
 > 　}<br>
 > }<br>
+> &gt; cclover2 -class HelloWorld.clc
 
-> vim HelloWorld.cl
->
->HelloWorld.printHelloWorld();
+> &gt; vim HelloWorld.cl
+> HelloWorld.printHelloWorld();
+> &gt; cclover2 HelloWorld.cl
+> &gt; clover2 HelloWorld.clo
+> HELLO WORLD
 
-という２種類のソースファイルを作るとすると、コンパイルは
-`cclover2 -class HelloWorld.clc; cclover2 HelloWorld.cl`
-とします。HelloWorld.clclというクラスファイルとHelloWorld.cloという実行用のファイルが作られます。
-エラーがなければ
-`clover2 HelloWorld.clo`
-でHELLO WORLDが出力されるはずです。
+のようになります。`cclover2 -class HelloWorld.clc`はHelloWorld.clclというクラスファイルを作ります。
+`cclover2 HelloWorld.cl`はHelloWorld.cloという仮想マシン用の実行形式のファイルを作ります。
+HelloWorld.cloを引数にclover2を実行すると実行されます。
 ２種類あるので、めんどくさいと思われるかもしれませんが、複雑なアプリケーションを作る場合はclcファイルを編集してクラスを作り
 気軽にスクリプトを作りたいときはclファイルだけ編集することを想定してます。
 なので、この例でいえば単にHELLO WORLDしたいだけなら
 
-`> vim HelloWorld.cl
+> &gt; vim HelloWorld.cl
+> println("HELLO WORLD");
 
-println("HELLO WORLD");
+> &gt; cclover2 HelloWorld.cl
+> &gt; clover2 HelloWorld.clo
+> HELLO WORLD
 
-> cclover2 HelloWorld.cl
-> clover2 HelloWorld.clo
-HELLO WORLD
-`
-でいいです。
+で大丈夫です。
 
 ## 7. 文法
 
