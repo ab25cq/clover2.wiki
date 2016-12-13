@@ -66,10 +66,10 @@ clover2のソースコードには2種類あります。一つがクラスを定
 <br>
 のようになります。`cclover2 -class HelloWorld.clc`はHelloWorld.clclというクラスファイルを作ります。
 `cclover2 HelloWorld.cl`はHelloWorld.cloという仮想マシン用の実行形式のファイルを作ります。
-HelloWorld.cloを引数にclover2を実行すると実行されます。
-２種類あるので、めんどくさいと思われるかもしれませんが、複雑なアプリケーションを作る場合はclcファイルを編集してクラスを作り
+実行形式であるHelloWorld.cloを引数にclover2を実行すると実行されます。
+2種類あるので、めんどくさいと思われるかもしれませんが、複雑なアプリケーションを作る場合はclcファイルを編集してクラスを作り
 簡単なスクリプトを作りたいときはclファイルだけ編集することを想定してます。
-なので、この例でいえば単にHELLO WORLDしたいだけなら
+なので、この例でいえば単にHELLO WORLDしたいだけなので
 <br>
 > &gt; vim HelloWorld.cl<br>
 > println("HELLO WORLD");<br>
