@@ -52,16 +52,16 @@ clover2のソースコードには2種類あります。一つがクラスを定
 > 
 > vim HelloWorld.clc
 >
->class HelloWorld {
+> class HelloWorld {
 >   def printHelloWorld(): static {
 >      println("HELLO WORLD");
 >   }
->}
+> }
 
-`> vim HelloWorld.cl
+> vim HelloWorld.cl
+>
+>HelloWorld.printHelloWorld();
 
-HelloWorld.printHelloWorld();
-`
 という２種類のソースファイルを作るとすると、コンパイルは
 `cclover2 -class HelloWorld.clc; cclover2 HelloWorld.cl`
 とします。HelloWorld.clclというクラスファイルとHelloWorld.cloという実行用のファイルが作られます。
