@@ -61,7 +61,7 @@ clover2のソースコードには2種類あります。一つがクラスを定
 > class HelloWorld {<br>
 > 　　def printHelloWorld(): static {<br>
 > 　　　　println("HELLO WORLD");<br>
-> 　}<br>
+> 　　}<br>
 > }<br>
 > &gt; cclover2 -class HelloWorld.clc<br>
 <br>
