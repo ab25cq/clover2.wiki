@@ -89,18 +89,55 @@ clover2のソースコードには2種類あります。一つがクラスを定
 
 ## 8. 文法
 
-### 8.1 コメント
+### 8.1 クラス
+
+クラスはメソッドとフィールドの集合です。
+
+以下のように定義します。
+
+<br>
+> class Student<br> 
+> {<br>
+>    name: String<br>
+>    age: int<br>
+>    def initialize(name:String, age:int) { <br>
+>       self.name = name;<br>
+>       self.age = age;<br>
+>    }<br>
+> <br>
+>    def getName(): String { <br>
+>       return self.name;<br>
+>    }<br>
+> <br>
+>    def getAge(): int {<br>
+>       return self.age;<br>
+>    }<br>
+><br>
+>    def show() {<br>
+>       printf("name: %s\nage %s\n", array { self.name, self.age });<br>
+> }<br>
+<br>
+
+clover2で変数を定義する場合型は名前の後に書きます。フィールドやメソッドではselfを省略することはできません。
+メソッドはdefの後にメソッド名、:の後に戻り値の型を書きます。戻り値がない場合は:がいりません。
+クラスフィールドやクラスメソッドを定義したい場合は戻り値の型の前にstaticをつけます。
+ちなみにprivate指定はありません。printfのところでarrayを使っているのはclover2には可変長引数がないため
+printfの第二引数にはArray<Object>を取るためです。とりあえず、そういうものだと思ってください。
+
+### 8.2 コメント
 
 /\*と\*/で囲まれた部分（複数行可能）がコメントになります。
 あと一行のコメントは#から始まり行末(\n)までです。
 
-### 8.2 フリーフォーマット
+### 8.3 フリーフォーマット
 
 clover2はフリーフォーマットです。特に改行や空白には意味がありません。自由に改行や空白を入れてください。
 
 ## 9. クラスファイルの登録
 
 クラスファイルの検索パスはカレントディレクトリと$HOME/.clover2となります。どのディレクトリからでもクラスを参照したい場合はclclファイルを$HOME/.clover2にコピーしてください。
+
+## ライブラリリファレンス
 
 ## 20. あとがき
 
