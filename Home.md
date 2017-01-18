@@ -98,24 +98,24 @@ clover2のソースコードには2種類あります。一つがクラスを定
 <br>
 > class Student<br> 
 > {<br>
->    name: String<br>
->    age: int<br>
->    def initialize(name:String, age:int) { <br>
->       self.name = name;<br>
->       self.age = age;<br>
->    }<br>
+> 　　name: String<br>
+> 　　age: int<br>
+> 　　def initialize(name:String, age:int) { <br>
+> 　　　　self.name = name;<br>
+> 　　　　self.age = age;<br>
+> 　　}<br>
 > <br>
->    def getName(): String { <br>
->       return self.name;<br>
->    }<br>
+> 　　def getName(): String { <br>
+> 　　　　return self.name;<br>
+> 　　}<br>
 > <br>
->    def getAge(): int {<br>
->       return self.age;<br>
->    }<br>
+> 　　def getAge(): int {<br>
+> 　　　　return self.age;<br>
+> 　　}<br>
 ><br>
->    def show() {<br>
->       printf("name: %s\nage %s\n", array { self.name, self.age });<br>
-> }<br>
+> 　　def show() {<br>
+> 　　　　printf("name: %s\nage %s\n", array { self.name, self.age });<br>
+> 　　}<br>
 <br>
 
 clover2で変数を定義する場合型は名前の後に書きます。フィールドやメソッドではselfを省略することはできません。
