@@ -95,11 +95,11 @@ clover2のソースコードには2種類あります。一つがクラスを定
 
 以下のように定義します。
 
-<br>
 > class Student<br> 
 > {<br>
 > 　　name: String<br>
 > 　　age: int<br>
+> <br>
 > 　　def initialize(name:String, age:int) { <br>
 > 　　　　self.name = name;<br>
 > 　　　　self.age = age;<br>
