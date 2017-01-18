@@ -116,6 +116,7 @@ clover2のソースコードには2種類あります。一つがクラスを定
 > 　　def show() {<br>
 > 　　　　printf("name: %s\nage %s\n", array { self.name, self.age });<br>
 > 　　}<br>
+> }
 <br>
 
 clover2で変数を定義する場合型は名前の後に書きます。フィールドやメソッドではselfを省略することはできません。
