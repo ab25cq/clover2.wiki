@@ -145,21 +145,21 @@ student_aはDaisuke Minatoという学生のデータを表し、student_bはRei
 <br>
 他の言語と違いフィールドやメソッドでselfを省略することはできません。また型は変数名の後ろにきます。
 クラスフィールドやクラスメソッドを定義したい場合は戻り値の型の前にstaticをつけます。
-戻り値の後にstaticをつけることはできないので注意してください。
-ちなみにprivate指定はありません。printfのところでarrayを使っているのはclover2には可変長引数がないため
+戻り値の後にstaticをつけることはできないので注意してください。ちなみにprivate指定はありません。
+printfのところでarrayを使っているのはclover2には可変長引数がないため
 printfの第二引数にはArray<Object>を取るためです。とりあえず、そういうものだと思ってください。
-前述のとおりStudentの定義はStudent.clcなどとファイル名を付けて保存してください。そのStudentを使うスクリプト本体は
+前述のとおりStudentクラスの定義はStudent.clcなどとファイル名を付けて保存してください。そのStudentクラスを使うスクリプト本体は
 Student.clなどとしてください。コンパイルは
 
-> &lt; cclover2 -class Student.clc
-> &lt; cclover2 Student.cl
+> &gt; cclover2 -class Student.clc
+> &gt; cclover2 Student.cl
 
 とします。コンパイル後はStudent.clclという学生のデータ用のクラスファイルとStudent.cloという仮想マシン上で実行するための
 バイナリファイルが作成されます。
 
 実行は
 
-> &lt; clover2 Student.clo
+> &gt; clover2 Student.clo
 
 です。
 
@@ -167,7 +167,7 @@ Student.clなどとしてください。コンパイルは
 
 クラスフィールドやクラスメソッドとはクラス固有のフィールドやメソッドのことです。
 
-### プリミティブクラス
+### プリミティブクラスと演算子
 
 ### 文字列クラス
 
