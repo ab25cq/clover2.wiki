@@ -127,16 +127,20 @@ classの後にクラス名が来ます。クラスとは機能の集合で変数
 initializeメソッドは特別なメソッドでクラスのインスタンス（実態）を初期化するときに呼ばれます。
 逆にfinalzieメソッドを定義するとインスタンスが破棄されるときに呼ばれます。
 Stundentクラスのインスタンスは以下のように作ります。
+
 > student_a:Student = new Student("Daisuke Minato", 38);<br>
 > student_b:Student = new Student("Rei Ayanami", 14);<br>
+
 student_aはDaisuke Minatoという学生のデータを表し、student_bはRei Ayanamiという学生のデータを表します。
 この時def initializeで定義した初期化用のメソッドが呼ばれます。内容は"Daisuke Minato"と38などの引数を
 インスタンスのフィールドに保存しています。selfというのはそのインスタンスをあらわします。
 この場合、そのインスタンスのフィールドのnameとageに引数の内容を代入しています。
 メソッドが返す値の型は:の後に書きます。戻り値がない場合は:がいりません。
 作られたインスタンスに対してメソッドを呼ぶには
+
 > student_a.show();<br>
 > student_b.show();<br>
+
 などとします。この場合はshowの中でデータをprintfで表示しているので学生のデータの内容が表示されます。
 <br>
 他の言語と違いフィールドやメソッドでselfを省略することはできません。また型は変数名の後ろにきます。
