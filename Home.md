@@ -149,8 +149,8 @@ printlnは文字列を表示する関数でnameという名前のデータをま
 
 > age:int = 39;<br>
 > if(age >= 40) {<br>
-> 　　println("40 age over");
-> }
+> 　　println("40 age over");<br>
+> }<br>
 > elif(age >= 30) {<br>
 > 　　println("30 age over");<br>
 > } <br>
@@ -182,8 +182,8 @@ ageの後の>=は比較演算子で左右を比較して左のほうが大きけ
 
 > age:int = 39 + 10;<br>
 > if(age >= 40) {<br>
-> 　　println("40 age over");
-> }
+> 　　println("40 age over");<br>
+> }<br>
 > elif(age >= 30) {<br>
 > 　　println("30 age over");<br>
 > } <br>
