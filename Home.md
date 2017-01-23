@@ -250,7 +250,7 @@ ORは数値にビットを含める場合によく使います。
 ### 条件演算子
 > a ? b : c aが真ならbが実行、aが偽ならcが実行。<br>
 
-> value:int = 128;
+> value:int = 128;<br>
 > a:String = (value == 128?"ABC":"DEF);<br>
 > a.println();<br>
 
