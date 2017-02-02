@@ -489,10 +489,10 @@ clファイル
 > printf("ClassA.classField %d\n", array { ClassA.classField });<br>
 > ClassA.classMethod(2);<br>
 
-実行結果は
+実行結果は<br>
 ClassA.classField 1<br>
 ClassA.classMethod 2<br>
-となります。
+となります。<br>
 
 フィールドの型前やメソッドの戻り値の型の前にstaticを指定するとクラスフィールドやクラスメソッドが作成されます。
 クラスフィールドをクラス側で初期化したい場合はinitializeメソッドにstaticをつけてください。
@@ -513,11 +513,11 @@ clcファイル
 
 clファイル
 
-> printf("classB.classField %d\n", array { ClassB.classField }); <br>
+> printf("ClassB.classField %d\n", array { ClassB.classField }); <br>
 
 出力は
 
-> classB.classField 123<br>
+> ClassB.classField 123<br>
 > ClassB is deleted<br>
 
 となります。
