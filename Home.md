@@ -56,6 +56,9 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 `sudo make install`
 としてください。/usr/local/binにcclover2やclover2, iclover2が入ります。
 
+## ライセンス
+GPLです。readlineがGPLなので、それを利用しているclover2もGPLとなっています。
+
 ## ソースコード
 
 clover2のソースコードには2種類あります。一つがクラスを定義したソースファイルで拡張子はclcとしてください。
@@ -469,6 +472,55 @@ Student.clなどとしてください。コンパイルは
 ### クラスフィールド、クラスメソッド
 
 クラスフィールドやクラスメソッドとはクラス固有のフィールドやメソッドのことです。
+インスタンスを作ってもクラスメソッドやクラスフィールドは新たには作られません。以下のように使います。
+
+clcファイル
+
+> class ClassA {<br>
+> 　　classField: static int;<br>
+> 　　def classMethod(a:int): static {<br>
+> 　　　　printf("ClassA.classMethod %d\n", array { a });<br>
+> 　　}<br>
+> }<br>
+
+clファイル
+
+> ClassA.classField = 1;<br>
+> printf("ClassA.classField %d\n", array { ClassA.classField });<br>
+> ClassA.classMethod(2);<br>
+
+実行結果は
+ClassA.classField 1<br>
+ClassA.classMethod 2<br>
+となります。
+
+フィールドの型前やメソッドの戻り値の型の前にstaticを指定するとクラスフィールドやクラスメソッドが作成されます。
+クラスフィールドをクラス側で初期化したい場合はinitializeメソッドにstaticをつけてください。
+クラスのロード時に呼ばれます。逆にクラスの削除時にはfinalizeメソッドが呼ばれます。
+
+clcファイル
+
+> class ClassB {<br>
+> 　　classField: static int;<br>
+> <br>
+> 　　def initialize():static {<br>
+> 　　　　ClassB.classField = 123;<br>
+> 　　}<br>
+> 　　def finalize():static {<br>
+> 　　　　println("ClassB is deleted");<br>
+> 　　}<br>
+> }<br>
+
+clファイル
+
+> printf("classB.classField %d\n", array { ClassB.classField }); <br>
+
+出力は
+
+> classB.classField 123<br>
+> ClassB is deleted<br>
+
+となります。
 
 ### プリミティブクラスと演算子
 
