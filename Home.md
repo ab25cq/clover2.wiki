@@ -33,10 +33,10 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 つまり今どきのclangが入った64bitのコンピュータ上で動くFedoraやubuntuでの動作が望ましいということです。
 
 ## 依存ライブラリ
-コンパイル前に依存しているライブラリの開発版のインストールが必要です。math, iconv,pcreの3つのライブラリが必要です。
+コンパイル前に依存しているライブラリの開発版のインストールが必要です。math, iconv,pcre,readlineの4つのライブラリが必要です。
 Fedoraでしたら、ライブラリ名-develが開発版になります。Debian系(ubuntuなど)はライブラリ名-devのはずです。
 詳しくは検索して調べてください。
-ちなみにmathは数学用の関数、iconvは多言語化、pcreは正規表現のライブラリです。
+ちなみにmathは数学用の関数、iconvは多言語化、pcreは正規表現, readlineはインタプリタのインターフェースのライブラリです。
 
 ## コンパイル
 まずはソースコードを入手してください。
@@ -49,12 +49,12 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 `./configure --prefix=$HOME --with-optimize`
 `make`
 `make install`
-としてください。~/bin/にcclover2やclover2が入ると思います。
+としてください。~/bin/にcclover2やclover2, iclover2が入ると思います。
 もし管理者権限をお持ちならば
 `./configure --with-optimize`
 `make `
 `sudo make install`
-としてください。/usr/local/binにcclover2やclover2が入ります。
+としてください。/usr/local/binにcclover2やclover2, iclover2が入ります。
 
 ## ソースコード
 
@@ -501,6 +501,49 @@ Student.clなどとしてください。コンパイルは
 ### Anonymousクラス
 
 ### Selfとself
+
+## インタプリタ（対話的なプログラムの実行）
+
+iclover2というコマンドを実行すると起動されます。対話的にコマンドを実行でき、コマンドは内部的にコンパイルされて、その仮想マシン用のバイナリがiclover2に含まれた仮想マシンによって実行されます。一つ注意点があります。実行できるのは１つの式だけです。２つ以上の式を同時に実行することはできません。内部的にtoString().chomp().println()が式の後に追加されるためです。(結果を表示したいから)。例を出すと
+
+> &gt; 1+1<br>
+> 2
+> &gt; a:int = 1<br>
+> 1<br>
+> &gt; a<br>
+> 1<br>
+> &gt; a + 1<br>
+> 2<br>
+
+はOKですが以下はエラーとなります。
+
+> &gt; a:int = 1; b:int = 2<br>
+> error<br>
+
+内部的にtoString().chomp().println()が追加されているので(a:int = 1; b:int = 2).toString().chomp().println()は実行でないためです。面倒ですが１つの式ずつ書いてください。
+外部コマンドも簡単に呼び出すことができ端末制御するコマンド、lessやvimなども実行することができます。
+
+> &gt; pwd()<br>
+> /home/ab25cq<br>
+> &gt; pwd().toString().subString(1,5).toCommand().less()<br>
+home/
+
+TABキーを押すと文脈によって入力の補助（補完）ができ、コマンド名の補完やメソッド名の補完、ファイル名の補完も使うことができます。
+
+> &gt; 1.[TABキー]<br>
+> int型のメソッド一覧<br>
+<br>
+> &gt; 123.toString().[TABキー]<br>
+> String型のメソッド一覧<br>
+<br>
+> &gt; ls[TABキー]<br>
+> lsと名前の付くコマンドの一覧<br>
+<br>
+> &gt; ls("src/ma[TABキー]<br>
+> src/main.c"などとファイル名が入力補助される<br>
+<br>
+
+一応シェルと呼べなくもないと思います。個人的にシェルとして使っているわけではないですが簡単な処理を対話的に使うのは楽しいものです。
 
 ## ライブラリリファレンス
 
