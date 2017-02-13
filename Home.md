@@ -522,27 +522,170 @@ clファイル
 
 となります。
 
-### プリミティブクラスと演算子
-
 ### 文字列クラス
+
+文字列はダブルクォート"で囲まれた文字を表します。
+
+> &gt; "ABC"<br>
+> ABC<br>
+
+文字列の連結はappendを使います。
+
+> &gt; "ABC".append("DEF")<br>
+> ABCDEF<br>
+
+Clover2の文字列は可変長です。保持している文字列のメモリは大きくすることができます。
+文字列の比較はequalsを使います。
+
+> &gt; "ABC".equals("ABC")<br>
+> true<br>
+> &gt; "ABC".equals("DEF")<br>
+> false<br>
+
+文字列のある場所（インデックス）の文字を得るためにはcharsを使います。
+
+> &gt; "ABC".chars(1)<br>
+> B<br>
+
+インデックスの負の数は後ろから数えた文字となります。
+
+> &gt; "ABC".chars(-1)<br>
+> C<br>
+> &gt; "ABC".chars(-2)<br>
+> B<br>
+
+部分文字列を得たいときはsubStringを使います。
+
+> &gt; "ABCDEFG".subString(1,3)<br>
+> BC<br>
+
+subStringの2番目の引数のインデックスの文字は含みません。
+
+負数を指定すると後ろから数えたインデックスとなります。
+
+> &gt; "ABCDEFG".subString(3,-1)<br>
+> DEFG<br>
+> &gt; "ABCDEFG".subString(3,-2)<br>
+> DEF<br>
+
+文字列を比較するためにはcompareを使います。
+
+> &gt; "ABC".compare("BCD");<br>
+> -1<br>
+> &gt; "DEF".compare("ABC");<br>
+> 3<br>
+
+引数のほうがあとに来る文字なら負数が返ります。引数のほうが前に来る文字なら正数が返ります。
+まあ、僕らは日本人なので日本語をcompareすることはあまりないと思いますがアルファベットの処理を行う時には
+役に立つでしょう。
+負数と正数のどちらかがわからなくなる場合が多いと思いますが、こう考えればいいと思います。
+
+> &gt; "ABC".compare("BCD") < 0<br>
+> true<br>
+> &gt; "BCD".compare("ABC") > 0<br>
+> true<br>
+
+オブジェクト側が引数より大きい場合は>0が真となります。オブジェクト側が引数より小さい場合は<0となります。オブジェクトと引数の順番通りに>0や<0が成り立ちます。オブジェクト側が左辺値、引数側が右辺値と考えるといいと思います。
+
+文字列の中からある特定の文字列のインデックスを得たいときはindexOfを使います。
+
+> &gt; "ABC".indexOf(/B/)<br>
+> 1<br>
+
+/B/は正規表現でまた正規表現クラスのところで書きます。ここでは探したい文字を指定すればいいと覚えてもらっていればいいです。
+もし見つからないときは-1を返します。
+
+> &gt; "ABC".indexOf(/D/)<br>
+> -1<br>
+
+文字列の長さを得たい場合はlengthを使います。
+
+> &gt; "ABC".length()<br>
+> 3<br>
+
+文字列を出力したい場合はprint,println,printfを使います。
+
+> &gt; "ABC".println();<br>
+> ABC<br>
+> &gt; "ABC".print();<br>
+> ABC<br>
+> &gt; "ABC".printf("<%s>");<br>
+> &lt;ABC&gt;<br>
+
+printlnは改行付きの出力です。printは改行はしません。printfはフォーマット文字列を使った文字列の出力で%sというのはオブジェクトの文字列を表します。この場合は文字列しか引数に取ることしかできないので、%sしか使いませんが以下のように使うことができます。
+
+> &gt; printf("name %s age %d\n", array { "Minato Daisuke", 38 });<br>
+> name Minato Daisuke age 38<br>
+
+第二引数のarrayの第一要素が%sに第二要素が%dに書き込まれて出力されます。
+%sや%dは以下のように要素の型によって使い分けます。
+<br>
+%c 1文字として出力する 文字型<br>
+%lc 1文字として出力する。UTF32対応(日本語など)<br>
+%d 10進数で出力する 整数型<br>
+%x 16進数で出力する<br>
+%o 8進数で出力する<br>
+%f [-]dddd.ddddddの形式で出力する<br>
+浮動小数点型 %e 指数形式で出力する<br>
+%s 文字列として出力する 文字列。UTF32対応。Bufferクラスもこれで出力します。<br>
+%ls 使わない。Stringクラスは%sで出力する。<br>
+<br>
+詳しくは検索エンジンでprintf フォーマットなどと検索してみてください。C言語とほとんど同じです。
+
+<br>
+文字列はプリミティブ型じゃないため、メソッドしか受け取りません。演算子の対象にすることはできません。
 
 ### 配列
 
-### boxingとunboxing
+配列とは添え字でアクセスできるオブジェクトやプリミティブ型の値の集合です。まとめて数値などを扱うことができます。
+
+以下のようにつかいます。
+
+> &gt; a:int[] = new int[3]();<br>
+> 3 length array of Integer<br>
+> &gt; a[0] = 100;<br>
+> 100<br>
+> &gt; a[1] = 200;<br>
+> 200<br>
+> &gt; a[2] = 300;<br>
+> 300<br>
+> &gt; a[1]<br>
+> 200<br>
+
+配列を作るにはもう一つ方法があります。以下のように作ります。
+
+> &gt; a:int[] = { 100, 200, 300 };<br>
+> 3 length array of Integer<br>
+> &gt; a[1]<br>
+> 200;<br>
+
+表示では3 length array of Integerと表示されますが、内部的にはint型の配列が作られてます。インタプリタではtoString()を内部的に呼び出しているため、Array<Integer>というint[]の配列のラッパークラス（包み込むためのクラス）が作られてtoString()が呼び出されているためです。プリミティブ型はメソッドコールされるとラッパークラスに自動的にboxingされます。
+
+配列がなぜあるかですが、まとめて値を処理したい場合に便利だからです。
+
+> &gt; a:int[] = { 100, 200, 300 };<br>
+> 3 length array of Integer<br>
+> for(i:int = 0; i&lt;3; i++) {<br>
+> 　a[i] = a[i] + 100;<br>
+> }<br>
+
+上の例ではまとめて配列一つ一つの要素に+100しています。
 
 ### コンテナライブラリ
 
-### ガベージコレクション
-
-### includeとオープンクラス
+### boxingとunboxing
 
 ### インターフェース
 
+### Selfとself
+
 ### Generics
+
+### dynamic_class
 
 ### Commandクラス
 
-### dynamic_class
+### モジュール
 
 ### pointerクラス
 
@@ -550,9 +693,18 @@ clファイル
 
 ### regexクラス
 
+String.sub
+String.match
+String.scan
+String.each
+String.split
+String.index
+
 ### Anonymousクラス
 
-### Selfとself
+### ガベージコレクション
+
+### includeとオープンクラス
 
 ## インタプリタ（対話的なプログラムの実行）
 
