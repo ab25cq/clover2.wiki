@@ -679,9 +679,15 @@ printlnは改行付きの出力です。printは改行はしません。printf�
 
 > &gt; a:int[] = { 100, 200, 300 };<br>
 > 3 length array of Integer<br>
-> for(i:int = 0; i&lt;3; i++) {<br>
+> &gt; for(i:int = 0; i&lt;3; i++) {<br>
 > 　a[i] = a[i] + 100;<br>
 > }<br>
+> &gt; a[0];<br>
+> 200<br>
+> &gt; a[1];<br>
+> 300<br>
+> &gt; a[2];<br>
+> 400<br>
 
 上の例ではまとめて配列一つ一つの要素に+100しています。
 
