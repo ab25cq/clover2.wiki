@@ -453,7 +453,7 @@ student_aはDaisuke Minatoという学生のデータを表し、student_bはRei
 クラスフィールドやクラスメソッドを定義したい場合は戻り値の型の前にstaticをつけます。
 戻り値の後にstaticをつけることはできないので注意してください。ちなみにprivate指定はありません。
 printfのところでarrayを使っているのはclover2には可変長引数がないため
-printfの第二引数にはArray<Object>を取るためです。とりあえず、そういうものだと思ってください。
+printfの第二引数にはArray&lt;Object&gt;を取るためです。とりあえず、そういうものだと思ってください。
 前述のとおりStudentクラスの定義はStudent.clcなどとファイル名を付けて保存してください。そのStudentクラスを使うスクリプト本体は
 Student.clなどとしてください。コンパイルは
 
@@ -673,7 +673,7 @@ printlnは改行付きの出力です。printは改行はしません。printf�
 > &gt; a[1]<br>
 > 200;<br>
 
-表示では3 length array of Integerと表示されますが、内部的にはint型の配列が作られてます。インタプリタではtoString()を内部的に呼び出しているため、Array<Integer>というint[]の配列のラッパークラス（包み込むためのクラス）が作られてtoString()が呼び出されているためです。プリミティブ型はメソッドコールされるとラッパークラスに自動的にboxingされます。
+表示では3 length array of Integerと表示されますが、内部的にはint型の配列が作られてます。インタプリタではtoString()を内部的に呼び出しているため、Array&lt;Integer&gt;というint[]の配列のラッパークラス（包み込むためのクラス）が作られてtoString()が呼び出されているためです。プリミティブ型はメソッドコールされるとラッパークラスに自動的にboxingされます。
 
 配列がなぜあるかですが、まとめて値を処理したい場合に便利だからです。
 
