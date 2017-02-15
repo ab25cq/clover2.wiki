@@ -731,21 +731,168 @@ Arrayクラスの仲間にEqualableArray, SortableArrayがあります。Equalab
 > false<br>
 
 要素同士の比較のため要素にはIEqualableインターフェースが持つメソッドがある必要があります。
-それ以外は代入できません。
+それ以外はEqualableArrayクラスの要素となることができません。
 
 > interface IEqualable<br> 
 > {<br>
-> 　　def equlas(key:Self): bool;<br>
+> 　　def equlas(right:Self): bool;<br>
 > 　　def toString(): String;<br>
 > }<br>
 
+インターフェースとは後述もしますが、インターフェースが定義するメソッドを持つクラスはインターフェースに代入することができます。つまり、この場合EqualableArrayの要素はequalsとtoStringメソッドを持つ必要があります。Selfという型はそのクラス自身のクラスを表します。
+つまり、EqualableArrayの要素になるためには以下のようにクラスを定義します。
+
+> class EqualableArrayElementClass<br>
+> {<br>
+> 　　value:int;<br>
+> 　　def initialize(value:int) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　def equals(right:EqualableArrayElementClass):bool {<br>
+> 　　　　return self.value == right.value;<br>
+> 　　}<br>
+> 　　def toString(): String {<br>
+> 　　　　return self.value.toString<br>
+> 　　}<br>
+> }<br>
+
+このクラスはIEqualableに代入することができるので、EqualableArray&lt;EqualableArraryElementClass&gt;というコレクションを作ることができます。
+
 SortableArrayはソートすることができます。ソートにはquick sortが行われています。
 
-> &lt; a:SortableArray&lt;
+> &lt; a:SortableArray&lt;Integer&gt; = sortable_array { 4, 3, 5, 1, 2 }<br>
+> array {4, 3, 5, 1, 2}<br>
+> &lt; a.sort();<br>
+> array {1, 2, 3, 4, 5}<br>
 
-単なる配列のラッパークラスなので配列長さを変えたりすることはできません。(addやappendはない）
+Arrayは単なる配列のラッパークラスなので配列長さを変えたりすることはできません。(要素の追加や削除はない)
 次のListクラスが可変長のコンテナライブラリとして使うことが多いはずです。
 
+> &lt; a:List<Integer> = new List<Integer>();<br>
+> Null list<br>
+> &lt; a.add(1);<br>
+> 1 length list of Integer<br>
+> &lt; a.add(2);<br>
+> 2 length list of Integer<br>
+> &lt; a.add(3);<br>
+> 3 length list of Integer<br>
+> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> 1<br>
+> 2<br>
+> 3<br>
+> 3 length list of Integer<br>
+
+addメソッドによってリストに要素を追加することができます。1や2などプリミティブ型の値を引数として渡していますがInteger型にboxingされてListに渡されています。プリミティブ型自体はListの要素になることはできません。<br>
+リストの値の表現は以下のように書きます。
+
+> &lt; a:List<Integer> = { 1,2,3 }<br>
+> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> 1<br>
+> 2<br>
+> 3<br>
+> 3 length list of Integer<br>
+
+insertで間に要素を入れることができます。
+
+> &lt; a.insert(1, 10);<br>
+> 4 length list of Integer<br>
+> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> 1<br>
+> 10<br>
+> 2<br>
+> 3<br>
+> 4 length list of Integer<br>
+
+insertの第一引数は負数もとることができます。-1が末尾です。
+
+> &lt; a.insert(-1, 7);<br>
+> 5 length list of Integer<br>
+> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> 1<br>
+> 10<br>
+> 2<br>
+> 3<br>
+> 7<br>
+> 5 length list of Integer<br>
+
+eachは先頭からですがeachReverseは末尾から先頭までブロックを実行します。
+
+> &lt; a.eachReverse(lambda(item:Integer) { item.println() });<br>
+> 7<br>
+> 3<br>
+> 2<br>
+> 10<br>
+> 1<br>
+> 5 length list of Integer<br>
+
+replaceで要素を置き換えることができます。
+
+> &lt; a.replace(0,2);<br>
+5 length list of Integer<br>
+> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> 2<br>
+> 10<br>
+> 3<br>
+> 7<br>
+> 5 length of Integer<br>
+
+mapで各要素の値をブロックによって変えて新たなリストを作ることができます。
+
+> &lt; b:List<String> = a.map(lambda(item:Integer):Anonymous { return item.toString(); })<br>
+> 5 length of Integer<br>
+> &lt; b.each(lambda(item:String) { item.println(); });<br>
+> 2<br>
+> 10<br>
+> 2<br>
+> 3<br>
+> 7<br>
+> 5 length list of String<br>
+
+Anonymousクラスはどんな型のクラスも代入することができるクラスです。型チェックをしません。この場合item.toString()で文字列型が返されてますが、lambdaの戻り値の型はAnonymousなので型チェックせずにコンパイルが通ります。mapによってすべての要素が文字列になり、b:List&lt;String&gt;に代入されています。
+
+selectは各要素である条件を満たすものを選んで新たなリストを作ります。
+
+> &lt; c:List<Integer> = a.select(lambda(item:Integer):bool { return item > 5; });<br>
+> 2 length list of Integer<br>
+> &lt; c.each(lambda(item:Integer) { item.println(); });<br>
+> 10<br>
+> 7<br>
+> 2 length list of Integer<br>
+
+subListは部分リストを作ります。
+
+> &lt; a.subList(1,3).each(lambda(item:Integer) { item.println(); });<br>
+> 10<br>
+> 2<br>
+> 2 length list of Integer<br>
+
+第二引数のインデックス自身は含みません。
+
+reverseはリストを反転します。
+
+> &lt; a.reverse().each(lambda(item:Integer) { item.println(); });<br>
+> 7<br>
+> 3<br>
+> 2<br>
+> 10<br>
+> 2<br>
+> 5 length list of Integer<br>
+
+リストにはArrayと同じくEqualableListとSortableListがあります。EqualableListはIEqualableインターフェースを実装していれば、要素にすることができます。SortableListはISortableです。
+
+Equalableリストはリスト同士を比較して等しいか等しくないかを判定することができます。
+
+> &lt; a:EqualableList<Integer> = equalable_list { 1,2,3 };<br>
+> list {1,2,3}<br>
+> &lt; a.equals(equalable_list { 1, 2, 3});<br>
+> true<br>
+
+SortableListはソートすることができます。マージソートしています。
+
+> &lt; a:SortableList<Integer> = sortable_list { 4,5,1,3,2 };<br>
+> list {4,5,1,3,2}<br>
+> &lt; a.sort();<br>
+> list {1,2,3,4,5}<br>
 
 ### boxingとunboxing
 
