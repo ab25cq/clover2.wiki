@@ -712,9 +712,9 @@ Tupleは要素の型がそれぞれ違う場合に便利に使えます。他の
 
 配列のラッパークラスです。配列にメソッドコールを行うとArrayにboxingされます。
 
-> &lt; a:int[] = { 1, 2, 3 }<br>
+> glt; a:int[] = { 1, 2, 3 }<br>
 > 3 length array of Integer<br>
-> &lt; a.each(lambda(n:Integer) { n.println(); });<br>
+> &gt; a.each(lambda(n:Integer) { n.println(); });<br>
 > 1<br>
 > 2<br>
 > 3<br>
@@ -723,11 +723,11 @@ Tupleは要素の型がそれぞれ違う場合に便利に使えます。他の
 できます。Arrayクラスはあまり使わないと思われるためeach以外の組み込みのメソッドは特に用意していません。
 Arrayクラスの仲間にEqualableArray, SortableArrayがあります。EqualableArrayはequalsによって配列同士を同一の値を要素が保持しているか比較することができます。
 
-> &lt; a:EqualableArray&lt;Integer&gt; = equalable_array { 1, 2, 3 }<br>
-> &lt; array { 1,2,3 }<br>
-> &lt; a.equals(equalable_array { 1, 2, 3 });<br>
+> &gt; a:EqualableArray&lt;Integer&gt; = equalable_array { 1, 2, 3 }<br>
+> array { 1,2,3 }<br>
+> &gt; a.equals(equalable_array { 1, 2, 3 });<br>
 > true<br>
-> &lt; a.equals(equalable_array { 4, 5, 6});<br>
+> &gt; a.equals(equalable_array { 4, 5, 6});<br>
 > false<br>
 
 要素同士の比較のため要素にはIEqualableインターフェースが持つメソッドがある必要があります。
@@ -760,23 +760,23 @@ Arrayクラスの仲間にEqualableArray, SortableArrayがあります。Equalab
 
 SortableArrayはソートすることができます。ソートにはquick sortが行われています。
 
-> &lt; a:SortableArray&lt;Integer&gt; = sortable_array { 4, 3, 5, 1, 2 }<br>
+> &gt; a:SortableArray&lt;Integer&gt; = sortable_array { 4, 3, 5, 1, 2 }<br>
 > array {4, 3, 5, 1, 2}<br>
-> &lt; a.sort();<br>
+> &gt; a.sort();<br>
 > array {1, 2, 3, 4, 5}<br>
 
 Arrayは単なる配列のラッパークラスなので配列長さを変えたりすることはできません。(要素の追加や削除はない)
 次のListクラスが可変長のコンテナライブラリとして使うことが多いはずです。
 
-> &lt; a:List<Integer> = new List<Integer>();<br>
+> &gt; a:List<Integer> = new List<Integer>();<br>
 > Null list<br>
-> &lt; a.add(1);<br>
+> &gt; a.add(1);<br>
 > 1 length list of Integer<br>
-> &lt; a.add(2);<br>
+> &gt; a.add(2);<br>
 > 2 length list of Integer<br>
-> &lt; a.add(3);<br>
+> &gt; a.add(3);<br>
 > 3 length list of Integer<br>
-> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 1<br>
 > 2<br>
 > 3<br>
@@ -785,8 +785,8 @@ Arrayは単なる配列のラッパークラスなので配列長さを変えた
 addメソッドによってリストに要素を追加することができます。1や2などプリミティブ型の値を引数として渡していますがInteger型にboxingされてListに渡されています。プリミティブ型自体はListの要素になることはできません。<br>
 リストの値の表現は以下のように書きます。
 
-> &lt; a:List<Integer> = { 1,2,3 }<br>
-> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> &gt; a:List<Integer> = { 1,2,3 }<br>
+> &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 1<br>
 > 2<br>
 > 3<br>
@@ -794,9 +794,9 @@ addメソッドによってリストに要素を追加することができま�
 
 insertで間に要素を入れることができます。
 
-> &lt; a.insert(1, 10);<br>
+> &gt; a.insert(1, 10);<br>
 > 4 length list of Integer<br>
-> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 1<br>
 > 10<br>
 > 2<br>
@@ -805,9 +805,9 @@ insertで間に要素を入れることができます。
 
 insertの第一引数は負数もとることができます。-1が末尾です。
 
-> &lt; a.insert(-1, 7);<br>
+> &gt; a.insert(-1, 7);<br>
 > 5 length list of Integer<br>
-> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 1<br>
 > 10<br>
 > 2<br>
@@ -817,7 +817,7 @@ insertの第一引数は負数もとることができます。-1が末尾です
 
 eachは先頭からですがeachReverseは末尾から先頭までブロックを実行します。
 
-> &lt; a.eachReverse(lambda(item:Integer) { item.println() });<br>
+> &gt; a.eachReverse(lambda(item:Integer) { item.println() });<br>
 > 7<br>
 > 3<br>
 > 2<br>
@@ -827,9 +827,9 @@ eachは先頭からですがeachReverseは末尾から先頭までブロック�
 
 replaceで要素を置き換えることができます。
 
-> &lt; a.replace(0,2);<br>
+> &gt; a.replace(0,2);<br>
 5 length list of Integer<br>
-> &lt; a.each(lambda(item:Integer) { item.println() });<br>
+> &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 2<br>
 > 10<br>
 > 3<br>
@@ -838,9 +838,9 @@ replaceで要素を置き換えることができます。
 
 mapで各要素の値をブロックによって変えて新たなリストを作ることができます。
 
-> &lt; b:List<String> = a.map(lambda(item:Integer):Anonymous { return item.toString(); })<br>
+> &gt; b:List<String> = a.map(lambda(item:Integer):Anonymous { return item.toString(); })<br>
 > 5 length of Integer<br>
-> &lt; b.each(lambda(item:String) { item.println(); });<br>
+> &gt; b.each(lambda(item:String) { item.println(); });<br>
 > 2<br>
 > 10<br>
 > 2<br>
@@ -852,16 +852,16 @@ Anonymousクラスはどんな型のクラスも代入することができる�
 
 selectは各要素である条件を満たすものを選んで新たなリストを作ります。
 
-> &lt; c:List<Integer> = a.select(lambda(item:Integer):bool { return item > 5; });<br>
+> &gt; c:List<Integer> = a.select(lambda(item:Integer):bool { return item > 5; });<br>
 > 2 length list of Integer<br>
-> &lt; c.each(lambda(item:Integer) { item.println(); });<br>
+> &gt; c.each(lambda(item:Integer) { item.println(); });<br>
 > 10<br>
 > 7<br>
 > 2 length list of Integer<br>
 
 subListは部分リストを作ります。
 
-> &lt; a.subList(1,3).each(lambda(item:Integer) { item.println(); });<br>
+> &gt; a.subList(1,3).each(lambda(item:Integer) { item.println(); });<br>
 > 10<br>
 > 2<br>
 > 2 length list of Integer<br>
@@ -870,7 +870,7 @@ subListは部分リストを作ります。
 
 reverseはリストを反転します。
 
-> &lt; a.reverse().each(lambda(item:Integer) { item.println(); });<br>
+> &gt; a.reverse().each(lambda(item:Integer) { item.println(); });<br>
 > 7<br>
 > 3<br>
 > 2<br>
@@ -882,16 +882,16 @@ reverseはリストを反転します。
 
 Equalableリストはリスト同士を比較して等しいか等しくないかを判定することができます。
 
-> &lt; a:EqualableList<Integer> = equalable_list { 1,2,3 };<br>
+> &gt; a:EqualableList<Integer> = equalable_list { 1,2,3 };<br>
 > list {1,2,3}<br>
-> &lt; a.equals(equalable_list { 1, 2, 3});<br>
+> &gt; a.equals(equalable_list { 1, 2, 3});<br>
 > true<br>
 
 SortableListはソートすることができます。マージソートしています。
 
-> &lt; a:SortableList<Integer> = sortable_list { 4,5,1,3,2 };<br>
+> &gt; a:SortableList<Integer> = sortable_list { 4,5,1,3,2 };<br>
 > list {4,5,1,3,2}<br>
-> &lt; a.sort();<br>
+> &gt; a.sort();<br>
 > list {1,2,3,4,5}<br>
 
 ### boxingとunboxing
