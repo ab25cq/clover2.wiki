@@ -804,7 +804,7 @@ compareは要素同士を比較して左辺値が右辺値より小さいとき�
 Arrayは単なる配列のラッパークラスなので配列長さを変えたりすることはできません。(要素の追加や削除はない)
 次のListクラスが可変長（サイズの変えられる）のコンテナライブラリとして使うことが多いはずです。
 
-> &gt; a:List<Integer> = new List<Integer>();<br>
+> &gt; a:List&lt;Integer&gt; = new List&lt;Integer&gt;();<br>
 > Null list<br>
 > &gt; a.add(1);<br>
 > 1 length list of Integer<br>
@@ -821,7 +821,7 @@ Arrayは単なる配列のラッパークラスなので配列長さを変えた
 addメソッドによってリストに要素を追加することができます。1や2などプリミティブ型の値を引数として渡していますがInteger型にboxingされてListに渡されています。プリミティブ型自体はListの要素になることはできません。<br>
 リストの値の表現は以下のように書きます。
 
-> &gt; a:List<Integer> = list { 1,2,3 }<br>
+> &gt; a:List&lt;Integer&gt; = list { 1,2,3 }<br>
 > &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 1<br>
 > 2<br>
@@ -874,7 +874,7 @@ replaceで要素を置き換えることができます。
 
 mapで各要素の値をブロックによって変えて新たなリストを作ることができます。
 
-> &gt; b:List<String> = a.map(lambda(item:Integer):Anonymous { return item.toString(); })<br>
+> &gt; b:List&lt;String&gt; = a.map(lambda(item:Integer):Anonymous { return item.toString(); })<br>
 > 5 length of Integer<br>
 > &gt; b.each(lambda(item:String) { item.println(); });<br>
 > 2<br>
@@ -888,7 +888,7 @@ Anonymousクラスはどんな型のクラスも代入することができる�
 
 selectは各要素である条件を満たすものを選んで新たなリストを作ります。
 
-> &gt; c:List<Integer> = a.select(lambda(item:Integer):bool { return item > 5; });<br>
+> &gt; c:List&lt;Integer&gt; = a.select(lambda(item:Integer):bool { return item > 5; });<br>
 > 2 length list of Integer<br>
 > &gt; c.each(lambda(item:Integer) { item.println(); });<br>
 > 10<br>
@@ -920,21 +920,21 @@ reverseはリストを反転します。
 
 EqualableListはリスト同士を比較して等しいか等しくないかを判定することができます。
 
-> &gt; a:EqualableList<Integer> = equalable_list { 1,2,3 };<br>
+> &gt; a:EqualableList&lt;Integer&gt; = equalable_list { 1,2,3 };<br>
 > list {1,2,3}<br>
 > &gt; a.equals(equalable_list { 1, 2, 3});<br>
 > true<br>
 
 SortableListはソートすることができます。マージソートしています。
 
-> &gt; a:SortableList<Integer> = sortable_list { 4,5,1,3,2 };<br>
+> &gt; a:SortableList&lt;Integer&gt; = sortable_list { 4,5,1,3,2 };<br>
 > list {4,5,1,3,2}<br>
 > &gt; a.sort();<br>
 > list {1,2,3,4,5}<br>
 
 次はHashにいきたいと思います。Hashは他の言語ではMapとも呼ばれて、キーとして使う、あるオブジェクトに対応した、アイテムとなるオブジェクトに素早くアクセスすることがでます。以下の例を見たほうが早いでしょう。
 
-> &gt; a:Hash<String, Integer> = new Hash<String, Integer>();<br>
+> &gt; a:Hash&lt;String, Integer&gt; = new Hash<String, Integer>();<br>
 > hash {}<br>
 > &gt; a.put("Daisuke", 38);<br>
 > hash {Daisuke:38}<br>
@@ -954,7 +954,7 @@ putでキーとアイテムをペアでaに入れています。第一引数が�
 DaisukeもYukaもアイテムの値が同じなのでDaisukeかYukaかどちらかが得られます。
 値の表現は以下です。
 
-> &gt; b:Hash<String, Integer> = hash { "Daisuke":38, "Yuka":38 };<br>
+> &gt; b:Hash&lt;String, Integer&gt; = hash { "Daisuke":38, "Yuka":38 };<br>
 > hash {Yuka:38,Daisuke:38}<br>
 > &gt; b.get("Daisuke");<br>
 > 38<br>
@@ -1012,7 +1012,7 @@ equalsは格納されているアイテムとキーが一致すればtrueを返�
 
 次にTupleに移りたいと思います。Tupleも例を見ていただいたほうが早いでしょう。
 
-> &gt; a:Tuple3<String, Integer, String> = tuple { "Daisuke", 38, "Kameoka" }<br> 
+> &gt; a:Tuple3&lt;String, Integer, String&gt; = tuple { "Daisuke", 38, "Kameoka" }<br> 
 > tuple {Daisuke,38,Kameoka}<br>
 > &gt; a.value1<br>
 > Daisuke<br>
