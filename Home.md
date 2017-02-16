@@ -505,7 +505,8 @@ ClassA.classMethod 2<br>
 
 clcファイル
 
-> class ClassB {<br>
+> class ClassB <br>
+> {<br>
 > 　　classField: static int;<br>
 > <br>
 > 　　def initialize():static {<br>
@@ -706,7 +707,7 @@ Arrayは単なる配列のラッパークラスで、プリミティブ型であ
 Listは長さの変えられるコレクションで、要素の追加や削除をすることができます。ただし、インデックスによるランダムアクセスは遅いです。
 （先頭の要素から辿ってアクセスされます）。しかし、要素の数を増やしたり削除したりできるためコレクションでは主力となるクラスでしょう。
 Hashは他の言語ではMapとも呼ばれて、keyとitemのペアで要素を保持します。keyでのitemへのアクセスは最速です。変数のある値に対応した値の要素を保持することができます。
-Tupleは要素の型がそれぞれ違う場合に便利に使えます。他のコレクションライブラリでは同じ型（インターフェース）を持つものしかコレクションできません。
+Tupleは要素の型がそれぞれ違う場合に便利に使えます。他のコレクションライブラリでは同じ型（インターフェース）を持つものしかコレクションできません。(List&lt;Object&gt;などとすれば型の違う要素を入れることができますが)
 
 #### Array
 
@@ -721,6 +722,16 @@ Tupleは要素の型がそれぞれ違う場合に便利に使えます。他の
 
 要素もboxingされてintからIntegerとなっています。lambda式はブロックのオブジェクトです。処理を塊としてメソッドに渡すことが
 できます。Arrayクラスはあまり使わないと思われるためeach以外の組み込みのメソッドは特に用意していません。
+
+Arrayの値の表現は以下です。
+
+> &gt; a:Array<Integer> = array { 1, 2, 3 }<br>
+> 3 length array of Integer<br>
+> &gt; a.each(lambda(n:Integer) { n.println(); });<br>
+> 1<br>
+> 2<br>
+> 3<br>
+
 Arrayクラスの仲間にEqualableArray, SortableArrayがあります。EqualableArrayはequalsによって配列同士を同一の値を要素が保持しているか比較することができます。
 
 > &gt; a:EqualableArray&lt;Integer&gt; = equalable_array { 1, 2, 3 }<br>
@@ -765,8 +776,33 @@ SortableArrayはソートすることができます。ソートにはquick sort
 > &gt; a.sort();<br>
 > array {1, 2, 3, 4, 5}<br>
 
+SortableArrayの要素になるためには
+
+> interface ISortable<br>
+> {<br>
+> 　　def equals(right:Self): bool;<br>
+> 　　def toString():String;<br>
+> 　　def compare(item:Self): int;<br>
+> }<br>
+
+ISortableインターフェースを実装する必要があります。compareは例えばInteger型なら以下のように定義されています。
+
+> def compare(right:Integer): int {<br>
+> 　　if(self.value &lt; right.value) {<br>
+> 　　　　return -1;<br>
+> 　　}<br>
+> 　　elif(self.value == right.value) {<br>
+> 　　　　return 0;<br>
+> 　　}<br>
+> 　　else {<br>
+> 　　　　return 1;<br>
+> 　　}<br>
+> }<br>
+
+compareは要素同士を比較して左辺値が右辺値より小さいときは-1、大きいときは1、等しいときは0を返すメソッドです。このメソッドとtoString, equalsを実装するとsortable_arrayの要素となることができます。
+
 Arrayは単なる配列のラッパークラスなので配列長さを変えたりすることはできません。(要素の追加や削除はない)
-次のListクラスが可変長のコンテナライブラリとして使うことが多いはずです。
+次のListクラスが可変長（サイズの変えられる）のコンテナライブラリとして使うことが多いはずです。
 
 > &gt; a:List<Integer> = new List<Integer>();<br>
 > Null list<br>
@@ -785,7 +821,7 @@ Arrayは単なる配列のラッパークラスなので配列長さを変えた
 addメソッドによってリストに要素を追加することができます。1や2などプリミティブ型の値を引数として渡していますがInteger型にboxingされてListに渡されています。プリミティブ型自体はListの要素になることはできません。<br>
 リストの値の表現は以下のように書きます。
 
-> &gt; a:List<Integer> = { 1,2,3 }<br>
+> &gt; a:List<Integer> = list { 1,2,3 }<br>
 > &gt; a.each(lambda(item:Integer) { item.println() });<br>
 > 1<br>
 > 2<br>
@@ -859,6 +895,8 @@ selectは各要素である条件を満たすものを選んで新たなリス�
 > 7<br>
 > 2 length list of Integer<br>
 
+この場合は5より大きな数値が選ばれています。itemはInteger型ですが演算子>の対象になるとunboxingされてint型となるので演算子の対象にすることができます。
+
 subListは部分リストを作ります。
 
 > &gt; a.subList(1,3).each(lambda(item:Integer) { item.println(); });<br>
@@ -880,7 +918,7 @@ reverseはリストを反転します。
 
 リストにはArrayと同じくEqualableListとSortableListがあります。EqualableListはIEqualableインターフェースを実装していれば、要素にすることができます。SortableListはISortableです。
 
-Equalableリストはリスト同士を比較して等しいか等しくないかを判定することができます。
+EqualableListはリスト同士を比較して等しいか等しくないかを判定することができます。
 
 > &gt; a:EqualableList<Integer> = equalable_list { 1,2,3 };<br>
 > list {1,2,3}<br>
@@ -894,6 +932,9 @@ SortableListはソートすることができます。マージソートして�
 > &gt; a.sort();<br>
 > list {1,2,3,4,5}<br>
 
+次はHashにいきたいと思います。Hashは他の言語ではMapとも呼ばれて、キーとして使う、あるオブジェクトに対応した、アイテムとなるオブジェクトに素早くアクセスすることがでます。以下の例を見たほうが早いでしょう。
+
+> &gt;
 ### boxingとunboxing
 
 ### インターフェース
