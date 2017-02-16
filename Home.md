@@ -966,7 +966,7 @@ DaisukeもYukaもアイテムの値が同じなのでDaisukeかYukaかどちら�
 > name Daisuke age 38<br>
 > hash {Yuka:38,Daisuke:38}<br>
 
-これを防ぐにはListと組み合わせて順番を格納するクラスを作るしかないです。CloverはListもHashもC言語で書かれていなくてClover自身で記述されているので、そのようなクラスをユーザーが作ることも可能です。もしくはCloverはopen classなのでHashにListを格納して、そのようなクラスを作ることも可能でしょう。
+これを防ぐにはListと組み合わせて順番を格納するクラスを作るしかないです。CloverはListもHashもC言語で書かれていなくてClover自身で記述されているので、そのようなクラスをユーザーが作ることも可能です。もしくはCloverはopen classなのでHashにListを格納して、そのようなクラスを作ることも可能でしょう。<br>
 
 Hashにも実装されていないといけないインターフェースがあります。
 HashのGenericsの第一引数のクラスのインターフェースはIHashKeyで以下のメソッドが実装されている必要があります。
@@ -1001,7 +1001,7 @@ Hashには以下のようなメソッドもあります。
 > 4<br>
 
 length()はハッシュのキーとアイテムのペアの数を返します。
-a := hashという記述はCloverは変数の宣言時に型名は省略できるのでこの用意記述できます。
+a := hashという記述はCloverは変数の宣言時に型名は省略できるのでこのように記述できます。
 
 > &gt; a.equals(hash {"Daisuke":38});<br>
 > false<br>
@@ -1044,7 +1044,87 @@ equalsで値が同一か比較することができます。TupleのGenericsで�
 
 ### boxingとunboxing
 
+前述したとおり型にはプリミティブ型とそうでないユーザークラスの2種類あります。プリミティブ型はGenericsの型引数になるときはboxingされます。以下のように変換されます。
+
+> int → Integer<br>
+> uint → UInteger<br>
+> byte → Byte<br>
+> ubyte → UByte<br>
+> short → Short<br>
+> ushort → UShort<br>
+> long → Long<br>
+> ulong -> ULong<br>
+> char → Char<br>
+> float → Float<br>
+> double → Double<br>
+> bool → Bool<br>
+> pointer → Pointer<br>
+
+またメソッドコールされるときもboxingされます。わかりやすく言うとプリミティブ型には演算子しかありません。またユーザークラスにはメソッドコールしかありません。プリミティブ型にメソッドコールされるときは対応するユーザークラスにboxingされるということです。
+また逆にユーザークラスを演算子の対象にするとunboxingされて対応するプリミティブ型になるということです。
+
 ### プリミティブ型とスペシャルフィールド
+
+演算子にメソッドコールはありませんがスペシャルフィールドはあります。フィールドなのでメソッドコールのように()はいりません。例えば
+
+> 1.to_long<br>
+> 1.1.to_int<br>
+> true.to_int<br>
+
+などと書きます。
+
+プリミティブ型には以下のものがあります
+
+> toString 文字列クラスにキャストする<br>
+> toByte Byteクラスにキャストする<br>
+> toUByte UByteクラスにキャストする<br>
+> toShort Shortクラスにキャストする<br>
+> toUShort UShortクラスにキャストする<br>
+> toInteger Integerクラスにキャストする<br>
+> toUInteger UIntegerクラスにキャストする<br>
+> toLong Longクラスにキャストする<br>
+> toULong ULongクラスにキャストする<br>
+> toFloat Floatクラスにキャストする<br>
+> toDouble Doubleクラスにキャストする<br>
+> toPointer Pointerクラスにキャストする<br>
+> toChar Charクラスにキャストする<br>
+> toBool Boolクラスにキャストする<br>
+> to_byte byte型にキャストする<br>
+> to_ubyte ubyte型にキャストする<br>
+> to_short short型にキャストする<br>
+> to_ushort ushort型にキャストする<br>
+> to_int int型にキャストする<br>
+> to_uint uint型にキャストする<br>
+> to_long long型にキャストする<br>
+> to_ulong ulong型にキャストする<br>
+> to_float float型にキャストする<br>
+> to_double double型にキャストする<br>
+> to_char char型にキャストする<br>
+> to_pointer pointer型にキャストする<br>
+> to_bool bool型にキャストする<br>
+
+charクラスには以下のものがあります
+
+> to_upper アルファベットを小文字に変換します<br>
+> to_lower アルファベットを大文字に変換します<br>
+
+配列には以下のものがあります。
+
+> length 配列の大きさを得る。<br>
+> toArray Arrayクラスにキャストされます。<br>
+
+正規表現クラスには以下のものがあります。
+
+> global グローバルフラグがあるかboolで返します<br>
+> ignoreCase 検索時の大文字小文字を無視するフラグをboolで返します<br>
+> multiline 検索時のマルチラインフラグをboolで返します<br>
+> extended 拡張正規表現を使っているかboolで返します<br>
+> dotAll dotAllフラグをboolで返します<br>
+> anchored anchordフラグをboolで返します<br>
+> dollarEndOnly dollarEndOnlyフラグをboolで返します<br>
+> ungreedy ungreedyフラグをboolで返します。<br>
+
+### スペシャルメソッド
 
 ### インターフェースとSelf
 
@@ -1057,8 +1137,6 @@ equalsで値が同一か比較することができます。TupleのGenericsで�
 ### dynamic_class
 
 ### Commandクラス
-
-### モジュール
 
 ### pointerクラス
 
