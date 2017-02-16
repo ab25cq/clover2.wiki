@@ -934,12 +934,123 @@ SortableListはソートすることができます。マージソートして�
 
 次はHashにいきたいと思います。Hashは他の言語ではMapとも呼ばれて、キーとして使う、あるオブジェクトに対応した、アイテムとなるオブジェクトに素早くアクセスすることがでます。以下の例を見たほうが早いでしょう。
 
-> &gt;
+> &gt; a:Hash<String, Integer> = new Hash<String, Integer>();<br>
+> hash {}<br>
+> &gt; a.put("Daisuke", 38);<br>
+> hash {Daisuke:38}<br>
+> &gt; a.put("Yuka", 38);<br>
+> hash {Daisuke:38,Yuka:38}<br>
+> &gt; a.get("Daisuke")<br>
+> 38<br>
+> &gt; a.get("Yuka");<br>
+> 38<br>
+
+putでキーとアイテムをペアでaに入れています。第一引数がキーで第二引数がアイテムです。getによってキーからアイテムを得ています。
+逆にアイテムからキーを得る場合はgetKeyを使います。
+
+> &gt; a.getKey(38)<br>
+> Daisuke<br>
+
+DaisukeもYukaもアイテムの値が同じなのでDaisukeかYukaかどちらかが得られます。
+値の表現は以下です。
+
+> &gt; b:Hash<String, Integer> = hash { "Daisuke":38, "Yuka":38 };<br>
+> hash {Yuka:38,Daisuke:38}<br>
+> &gt; b.get("Daisuke");<br>
+> 38<br>
+
+ハッシュには入れた順番と格納されている順番は無関係です。全部の要素にアクセスするeachは格納されている順番とは全然関係なくアクセスされます。
+
+> &gt; a.each(lambda(key:String, item:Integer) { printf("name %s age %d\n", array { key, item }); }<br>
+> name Yuka age 38<br>
+> name Daisuke age 38<br>
+> hash {Yuka:38,Daisuke:38}<br>
+
+これを防ぐにはListと組み合わせて順番を格納するクラスを作るしかないです。CloverはListもHashもC言語で書かれていなくてClover自身で記述されているので、そのようなクラスをユーザーが作ることも可能です。もしくはCloverはopen classなのでHashにListを格納して、そのようなクラスを作ることも可能でしょう。
+
+Hashにも実装されていないといけないインターフェースがあります。
+HashのGenericsの第一引数のクラスのインターフェースはIHashKeyで以下のメソッドが実装されている必要があります。
+
+> integerface IHashKey<br>
+> {<br>
+> 　　def getHashKey(): uint;<br>
+> 　　def equals(right:Self): bool;<br>
+> 　　def toString(): String;<br>
+> }<br>
+
+equalsやtoStringはISortableでも出てきたので説明は不要だと思うのでgetHashKeyの説明をしたいと思います。getHashKeyとはキーとなるオブジェクト固有の数値を返すものです。ハッシュ値と呼ばれます。例えばStringクラスなら以下のように定義されています。
+
+> def getHashKey(): uint {<br>
+> 　　key:uint = 0;<br>
+> 　　for(i:int = 0; i<self.len; i++) {<br>
+> 　　　　key += self.buffer[i].to_uint;<br>
+> 　　}<br>
+><br>
+> 　　return key;<br>
+> }<br>
+
+これは簡単に言うとStringのすべての文字をto_uintによって数値に変換して合計したものを返しています。to_uintは型変換用のスペシャルフィールドでプリミティブ型にはメソッドがありませんが、型変換用にスペシャルフィールドはあります。メソッドのようなものです。ハッシュ値は衝突しても（同じ値を返しても）特に問題はありませんが、衝突するとハッシュの値にアクセスするgetなどが少し遅くなります。できるだけ固有の値を返してください。<br>
+
+HashのGenericsの第二引数はIEqualableで前述したとおりにequalsとtoStringメソッドがあればOKです。<br>
+
+Hashには以下のようなメソッドもあります。
+
+> &gt; a := hash { "Daisuke":38, "Yuka":38, "Kuniko":34, "Tomoaki":35 };<br>
+> hash {Tomoaki:35,Yuka:38,Daisuke:38,Kuniko:34}<br>
+> &gt; a.length();<br>
+> 4<br>
+
+length()はハッシュのキーとアイテムのペアの数を返します。
+a := hashという記述はCloverは変数の宣言時に型名は省略できるのでこの用意記述できます。
+
+> &gt; a.equals(hash {"Daisuke":38});<br>
+> false<br>
+> &gt; a.equals(hash {"Tomoaki":35, "Daisuke":38, "Kuniko":34, "Yuka":38 });<br>
+> true<br>
+
+equalsは格納されているアイテムとキーが一致すればtrueを返します。ハッシュは順不同なので順番は関係がありません。<br>
+
+次にTupleに移りたいと思います。Tupleも例を見ていただいたほうが早いでしょう。
+
+> &gt; a:Tuple3<String, Integer, String> = tuple { "Daisuke", 38, "Kameoka" }<br> 
+> tuple {Daisuke,38,Kameoka}<br>
+> &gt; a.value1<br>
+> Daisuke<br>
+> &gt; a.value2<br>
+> 38<br>
+> &gt; a.value3<br>
+> Kameoka<br>
+
+Tupleのクラス名はGenericsの引数の数を明示しないといけません。例えば引数が1個ならTuple1, 2個ならTuple2, 3個ならTuple3です。一つ目の値にアクセスするためにはvalue1というフィールドにアクセスしてください。２つ目はvalue2です。<br>
+
+以下のメソッドがあります。
+
+> &gt; a := tuple { "Daisuke", 38, "Kameoka" };<br>
+> tuple {Daisuke,38,kameoka}<br>
+> &gt; a.equals{tuple {"Daisuke", 38, "Kyoto" };<br>
+> false<br>
+> &gt; a.equals{tuple {"Daisuke", 38, "Kameoka" };<br>
+> true<br>
+
+equalsで値が同一か比較することができます。TupleのGenericsで実装しておかないといけないインターフェースはIEqualableです。equlasとtoStringが実装されている必要があります。
+
+> interface IEqualable<br> 
+> {<br>
+> 　　def equlas(right:Self): bool;<br>
+> 　　def toString(): String;<br>
+> }<br>
+
+以上でコレクションは終わりです。
+
 ### boxingとunboxing
 
-### インターフェース
+### プリミティブ型とスペシャルフィールド
 
-### Selfとself
+### インターフェースとSelf
+
+### Object型
+
+### モジュールとSELF
 
 ### Generics
 
