@@ -1044,7 +1044,7 @@ equalsで値が同一か比較することができます。TupleのGenericsで�
 
 ### boxingとunboxing
 
-前述したとおり型にはプリミティブ型とそうでないユーザークラスの2種類あります。プリミティブ型はGenericsの型引数になるときはboxingされます。以下のように変換されます。
+前述したとおり型にはプリミティブ型とそうでないユーザークラス型の2種類あります。プリミティブ型はGenericsの型引数になるときはboxingされます。以下のように変換されます。
 
 > int → Integer<br>
 > uint → UInteger<br>
@@ -1125,6 +1125,59 @@ charクラスには以下のものがあります
 > ungreedy ungreedyフラグをboolで返します。<br>
 
 ### スペシャルメソッド
+
+ユーザークラスには必ず持っているメソッドがあります。
+
+> identifyWith(object:Object): bool<br>
+
+変数が保持しているオブジェクトが同じかどうか判定します。
+
+> &gt; a:Integer = new Integer(5);<br>
+> 5<br>
+> &gt; b:Integer = a;<br>
+> 5<br>
+> &gt; b.identifyWith(a)<br>
+> true<br>
+> &gt; c := new Integer(6);<br>
+> 6<br>
+> &gt; b.identifyWith(c)<br>
+> false<br>
+
+nullを保持しているかどうかの判定にも使えます。
+
+> &gt; a:Integer = null;<br>
+Null pointer eception(3)<br>
+compile or runtime error<br>
+> &gt; a.identifyWith(null)<br>
+> true<br>
+
+インタプリタではtoString().chomp().println()されているためエラーが出ています。あまり気にしないでください。
+
+次にオブジェクトのクラス名を得るclassNameがあります。
+
+> className():String<br>
+
+> &gt; a := new Integer(5);<br>
+> 5<br>
+> &gt; a.className();<br>
+> Integer<br>
+
+最後にAnonymous型に変換するtoAnonymous()があります。
+
+> toAnonymous():Anonymous<br>
+
+> &gt; a := new Integer(5);<br>
+> 5<br>
+> b:String = a.toAnonymous()<br>
+> field index is invalid<br>
+> compile or runtime error<br>
+> c:Integer = a.toAnonymous()<br>
+> 5<br>
+
+Anonymous型に変換するとどんな型の変数にも代入できます。型チェックを完全に無視することができます。
+上の例ではaがInteger型でStrin型のbに代入していますがコンパイルエラーにならずにコンパイルは通ってます。
+たまたまランタイム時にエラーが検出できてエラーとなっていますが、偶然です。
+toAnonymous()はユーザーの責任でエラーがないかチェックしないといけません。
 
 ### インターフェースとSelf
 
