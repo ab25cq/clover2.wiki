@@ -1211,7 +1211,54 @@ Clover2には継承がないのでクラス間で実装を共有したい場合�
 > 　　}<br>
 > }<br>
 
-MModuleAをincludeしているのでClassAやClassBではfieldフィールドやgetFieldメソッドが使えるようになります。もし、モジュールの中でincludeしたクラス自身のクラス名を使いたいときはSELFというクラス名を使います。
+MModuleAをincludeしているのでClassAやClassBではfieldフィールドやgetFieldメソッドが使えるようになります。
+モジュールとインタフェースを組み合わせると継承したかのように２つ以上のクラスを同じものとして扱うことができます。この場合、例えば
+
+> interface IInterfaceA<br>
+> {<br>
+> 　　def getField():int<br>
+> }<br>
+
+というインターフェースを実装するとIInterfaceAという型を持つ変数を作った場合、その中にClassAやClassBを代入することができます。
+
+> a:IInterfaceA[] = new IInterface[2];
+> a[0] = new ClassA(123);
+> a[1] = new ClassB(123);
+> for(i:=0; i<2; i++) {<br>
+> 　　a[i].getField().toString().println();<br>
+> }<br>
+
+このようにインタフェースとモジュールを組み合わせると継承したかのようにポリモフィズムが起こります。ポリモフィズムとはオブジェクト指向用語である違うクラスが代入された変数にあるメソッドを実行した場合代入されているクラスに応じたメソッドが呼ばれる仕組みを言います。
+
+もし、モジュールの中でincludeしたクラス自身のクラス名を使いたいときはSELFというクラス名を使います。
+
+> module MEquals<br>
+> {<br>
+> 　　def equals(right:SELF):bool {<br>
+> 　　　　return self.value == right.value;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassA<br>
+> {<br>
+> 　　value:int;<br>
+> 　　def initialize(value:int) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　include MEquals<br>
+> }<br>
+
+> class ClassB<br>
+> {<br>
+> 　　value:float;<br>
+> 　　def initialize(value:float) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　include MEquals<br>
+> }<br>
+
+ClassAではdef equals(right:ClassA):boolが実装されてClassBではdef equals(right:ClassB):boolが実装されます。MEqualsモジュールのSELFの部分はClassAでincludeされたときはClassAにClassBでincludeされたときはClassBに変化するためです。<br>
+モジュールの中では型チェックなどは行われません。単にテキストが張り付けられてコンパイルされるだけです。その時エラーになることはあります。
 
 ### Generics
 
