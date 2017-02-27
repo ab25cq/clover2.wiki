@@ -1183,6 +1183,22 @@ toAnonymous()はユーザーの責任でエラーがないかチェックしな�
 
 ### Object型
 
+Objectクラスは空のインターフェースです。そのため、どのオブジェクトも代入することができます。ただし、呼び出せるメソッドはスペシャルメソッドのみとなります。className(), identfyWith()などはスペシャルメソッドのため使うことができます。className()で実行時のオブジェクトのクラスに応じた処理をしてください。何らかのクラスに変換したい場合は後述するtoAnonymous()を使ってください。
+
+> a:List&lt;Object&gt; = new List&lt;Object&gt;();<br>
+> a.add(1);<br>
+> a.add("ABC");<br>
+> a.each(lambda(item:Object) {<br>
+> 　　if(item.className().equals("Integer") {<br>
+> 　　　　item2:Integer = item.toAnonymous();<br>
+> 　　　　# Integerの処理<br>
+> 　　}<br>
+> 　　elif(item.className().equals("String") {<br>
+> 　　　　item2:String = item.toAnonymous();<br>
+> 　　　　# Stringの処理<br>
+> 　　}<br>
+> });<br>
+
 ### モジュールとSELF
 
 Clover2には継承がないのでクラス間で実装を共有したい場合モジュールを使います。モジュールは単なるテキストでclassの定義の中でincludeされると、そのテキストがコピーされて、実装されたメソッドやフィールドが使えるようになります。
@@ -1221,9 +1237,9 @@ MModuleAをincludeしているのでClassAやClassBではfieldフィールドや
 
 というインターフェースを実装するとIInterfaceAという型を持つ変数を作った場合、その中にClassAやClassBを代入することができます。
 
-> a:IInterfaceA[] = new IInterface[2];
-> a[0] = new ClassA(123);
-> a[1] = new ClassB(123);
+> a:IInterfaceA[] = new IInterface[2];<br>
+> a[0] = new ClassA(123);<br>
+> a[1] = new ClassB(123);<br>
 > for(i:=0; i<2; i++) {<br>
 > 　　a[i].getField().toString().println();<br>
 > }<br>
@@ -1262,6 +1278,27 @@ ClassAではdef equals(right:ClassA):boolが実装されてClassBではdef equal
 
 ### Generics
 
+Clover2のGenericsは主にコレクションを実現するために用意されています。そのため他の言語のGenericsほど、高機能ではありません。定義は以下の様にします。
+
+> class MyArray&lt;T:ISortable&gt;<br>
+> {<br>
+> 　　items:T[];<br>
+> 　　def initialize() {<br>
+> 　　　　self.items = null;<br>
+> 　　}<br>
+> 　　def add(item:T) {<br>
+> 　　　　# ....<br>
+> 　　}<br>
+> }<br>
+
+クラス名の後に&lt;T:ISortable&gt;とつけていますが、Tがクラス引数です。ISortableは実装していないといけないインターフェースです。使う時は
+
+> a:MyArray&lt;Integer&gt; = new MyArray&lt;Integer&gt;();<br>
+
+などとしてMyArrayにIntegerクラス引数を渡します。IntegerはISortableを実装しているのでコンパイルエラーになりません。クラス引数がISortableを実装していない場合はエラーとなります。TはISortableを実装しているためメソッドの定義の中ではTはISortableとして扱われ、ISortableが実装しているメソッドは呼び出すことができます。<br>
+
+Javaと同じでnew T()はできません。Tはインターフェースなので、newできないためです。new T[]()もできません。
+
 ### dynamic_class
 
 ### Commandクラス
@@ -1288,7 +1325,7 @@ Commandクラスのメソッドの引数には文字列以外にArray, Equalable
 > src/interpreter.c:int main(int argc, char** argv)<br>
 > src/main.c:int main(int argc, char** argv)<br>
 
-p"src/".glob("*.c")の戻り値はSortableList<String>ですが、要素であるStringがegrepの引数として渡されています。<br>
+p"src/".glob("*.c")の戻り値はSortableList<String>ですが、要素であるStringがそれぞれegrepの引数として渡されています。<br>
 
 toString()メソッドで出力されたテキストを文字列に変換できるのでStringのメソッドをCommandの実行結果に使うこともできます。
 
