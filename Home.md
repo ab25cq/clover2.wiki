@@ -1185,6 +1185,34 @@ toAnonymous()はユーザーの責任でエラーがないかチェックしな�
 
 ### モジュールとSELF
 
+Clover2には継承がないのでクラス間で実装を共有したい場合モジュールを使います。モジュールは単なるテキストでclassの定義の中でincludeされると、そのテキストがコピーされて、実装されたメソッドやフィールドが使えるようになります。
+
+> module MModuleA<br>
+> {<br>
+> 　　field: int;<br>
+> 　　def getFeild():int<br>
+> 　　　　return self.field;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassA<br>
+> {<br>
+> 　　include MModuleA<br>
+> 　　def initialize(num:int) {<br>
+> 　　　　self.field = num;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassB<br>
+> {<br>
+> 　　include MModuleA<br>
+> 　　def initialize(num:int) {<br>
+> 　　　　self.field = num * 2;<br>
+> 　　}<br>
+> }<br>
+
+MModuleAをincludeしているのでClassAやClassBではfieldフィールドやgetFieldメソッドが使えるようになります。もし、モジュールの中でincludeしたクラス自身のクラス名を使いたいときはSELFというクラス名を使います。
+
 ### Generics
 
 ### dynamic_class
