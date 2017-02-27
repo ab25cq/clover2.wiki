@@ -1266,6 +1266,51 @@ ClassAではdef equals(right:ClassA):boolが実装されてClassBではdef equal
 
 ### Commandクラス
 
+Commandクラスでは外部コマンドを実行することができます。
+
+> &gt; Command.pwd()<br>
+> /home/ab25cq<br>
+
+Commandクラスはクラスメソッドを呼ぶ場合Command.を省略することができます。
+
+> &gt; pwd()<br>
+> /home/ab25cq<br>
+
+Commandクラスの外部コマンドの戻り値はCommandなのでメソッドチェインでシェルでいうパイプのように外部コマンドをつなげることができます。
+
+> &gt; ls("src/").grep("main")<br>
+> main.c<br>
+
+toString()メソッドで出力されたテキストを文字列に変換できるのでStringのメソッドをCommandの実行結果に使うこともできます。
+
+> &gt; ls("src/").grep("main").toString().scan(/./).join("+")<br>
+> m+a+i+n+.+c<br>
+
+toBool()メソッドで外部コマンドの実行結果が正しく終わったかどうかbool値で知ることができます。
+
+> &gt; pwd().toBool()<br>
+> true<br>
+
+toBoolAndOutput()メソッドで出力を画面に表示しながら実行結果を得ることができます。（端末制御はされませんが、、、、）
+
+> &gt; pwd().toBoolAndOutput()<br>
+> /home/ab25cq<br>
+> true<br>
+
+write(path:STring, permission:mode_t):Commandとwrite(path:String): Commandメソッドで出力をファイルに保存することができます。
+
+> &gt; pwd().write("output_of_pwd")<br>
+> /home/ab25cq<br>
+> &gt; cat("output_of_pwd")<br>
+> /home/ab25cq<br>
+
+StringクラスにはtoCommand()メソッドがありCommandクラスに変換することができるので例えばStringオブジェクトをlessしたりすることもできます。
+
+> &gt; "ABC".scan(/./).join("+").toCommand().less()<br>
+> A+B+C<br>
+
+Commandクラスは組み込みのクラスではなくユーザークラスです。定義はCommand.clcを見てください。dynamic_classの仕組みを使って実現されています。Clover2はopen classなので、あとからメソッドを追加することも可能です。
+
 ### pointerクラス
 
 ### lambdaクラス
