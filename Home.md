@@ -1281,6 +1281,15 @@ Commandクラスの外部コマンドの戻り値はCommandなのでメソッド
 > &gt; ls("src/").grep("main")<br>
 > main.c<br>
 
+Commandクラスのメソッドの引数には文字列以外にArray, EqualableArray, SortableArray, List, EqualableList, SortableListを渡すことができます。その場合要素が文字列の場合展開されて実行されます。
+
+> &gt; egrep("main", p"src/".glob("*c"))<br>
+> src/compiler.c:int main(int argc, char** argv)<br>
+> src/interpreter.c:int main(int argc, char** argv)<br>
+> src/main.c:int main(int argc, char** argv)<br>
+
+p"src/".glob("*.c")の戻り値はSortableList<String>ですが、要素であるStringがegrepの引数として渡されています。<br>
+
 toString()メソッドで出力されたテキストを文字列に変換できるのでStringのメソッドをCommandの実行結果に使うこともできます。
 
 > &gt; ls("src/").grep("main").toString().scan(/./).join("+")<br>
@@ -1326,9 +1335,11 @@ String.index
 
 ### Anonymousクラス
 
+Anonymous型はどのクラスにも代入できる型です。逆にAnonymousクラスの変数にはどのクラスの型も代入することができます。ただし、実行結果はユーザー任せです。もしIntegerオブジェクトを代入したのにStringオブジェクトとして使ってしまうと最悪システムが落ちます。実行時のオブジェクトのクラス名はclassName()スペシャルメソッドで確認することができるので、それを使ってクラスに応じた処理を行ってください。Anonymousクラスに対するメソッドコールはdynamic_classと同じく動的に処理されます。コンパイル時には型チェックが行われず、どのようなメソッドも呼び出すことができます。もし、実行時にメソッドが見つからなかった場合method not found例外が起きるでしょう。すべてのオブジェクトにはtoAnonymous()というAnonymous型に変換するスペシャルメソッドがあるので、他の言語でいうキャストの用途でも使えます。Genericsでは実行時には問題がない場合でもコンパイル時の型チェックの問題で実装できないメソッドもtoAnonymousを使って実現することが可能です。
+
 ### ガベージコレクション
 
-### includeとオープンクラス
+### オープンクラスとinclude
 
 ## インタプリタ（対話的なプログラムの実行）
 
