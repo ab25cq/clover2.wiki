@@ -661,7 +661,7 @@ printlnは改行付きの出力です。printは改行はしません。printf�
 
 以下のようにつかいます。
 
-> &gt; a:int[] = new int[3]();<br>
+> &gt; a:int[] = new int\[3\]\(\);<br>
 > 3 length array of Integer<br>
 > &gt; a[0] = 100;<br>
 > 100<br>
