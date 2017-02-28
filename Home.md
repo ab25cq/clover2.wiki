@@ -4,7 +4,7 @@ Welcome to the clover2 wiki!
 
 Clover2を使い始めようとするあなたへ。この言語はJavaやC#と同じようにコンパイラと仮想マシンによって構成されます。
 コンパイルをするためコンパイル時に型チェックを行うことができます。
-そのうえでRubyやPythonのような使いやすいライブラリを使うことができるように設計されています。
+そのうえでRubyのような使いやすいライブラリを使うことができるように設計されています。
 正規表現やlambda、closureなどは第一級クラスオブジェクトです。リテラルでも使うことができ、メソッドの引数としても渡せます。
 プリミティブな配列もありますが、ListやHashもリテラルで使うことができます。
 まあ、簡単に言うとRubyみたいな使い勝手を持ったJavaのような感じです。
@@ -132,8 +132,8 @@ intというのはデータの型で簡単にいうとデータの種類のこ�
 
 と関数を定義すると
 
-> show("Daisuke Minato", 38);<br>
-> show("Rei Ayanami", 14)<br>
+> show("Daisuke Minato", 39);<br>
+> show("Yuka Minato", 38)<br>
 
 などと呼び出すと一回showを作るだけで別のデータを何度も出力することができます。
 関数には引数を取ることができ、引数は変数に格納されます。
@@ -144,9 +144,9 @@ printlnは文字列を表示する関数でnameという名前のデータをま
 このプログラムの実行結果は
 
 > Daisuke Minato<br>
+> 39<br>
+> Yuka Minato<br>
 > 38<br>
-> Rei Ayanami<br>
-> 14<br>
 
 です。プログラムはこのように変数と関数で出来上がっていています。このようなプログラミング方法を構造化プログラミングと呼びます。
 その前は関数がなく、機械語を直接書いて上から下に処理する方式がとられていました。僕も最初はそのような言語から
@@ -439,11 +439,11 @@ initializeメソッドは特別なメソッドでクラスのインスタンス�
 逆にfinalzieメソッドを定義するとインスタンスが破棄されるときに呼ばれます。
 Stundentクラスのインスタンスは以下のように作ります。
 
-> student_a:Student = new Student("Daisuke Minato", 38);<br>
-> student_b:Student = new Student("Rei Ayanami", 14);<br>
+> student_a:Student = new Student("Daisuke Minato", 39);<br>
+> student_b:Student = new Student("Yuka Minato", 38);<br>
 
-student_aはDaisuke Minatoという学生のデータを表し、student_bはRei Ayanamiという学生のデータを表します。
-この時def initializeで定義した初期化用のメソッドが呼ばれます。内容は"Daisuke Minato"と38などの引数を
+student_aはDaisuke Minatoという学生のデータを表し、student_bはYuka Minatoという学生のデータを表します。
+この時def initializeで定義した初期化用のメソッドが呼ばれます。内容は"Daisuke Minato"と39などの引数を
 インスタンスのフィールドに保存しています。selfというのはそのインスタンスをあらわします。
 この場合、そのインスタンスのフィールドのnameとageに引数の内容を代入しています。
 メソッドが返す値の型は:の後に書きます。戻り値がない場合は:がいりません。
@@ -634,8 +634,8 @@ subStringの2番目の引数のインデックスの文字は含みません。
 
 printlnは改行付きの出力です。printは改行はしません。printfはフォーマット文字列を使った文字列の出力で%sというのはオブジェクトの文字列を表します。この場合は文字列しか引数に取ることしかできないので、%sしか使いませんが以下のように使うことができます。
 
-> &gt; printf("name %s age %d\n", array { "Minato Daisuke", 38 });<br>
-> name Minato Daisuke age 38<br>
+> &gt; printf("name %s age %d\n", array { "Minato Daisuke", 39 });<br>
+> name Minato Daisuke age 39<br>
 
 第二引数のarrayの第一要素が%sに第二要素が%dに書き込まれて出力されます。
 %sや%dは以下のように要素の型によって使い分けます。
@@ -1175,11 +1175,108 @@ compile or runtime error<br>
 > 5<br>
 
 Anonymous型に変換するとどんな型の変数にも代入できます。型チェックを完全に無視することができます。
-上の例ではaがInteger型でStrin型のbに代入していますがコンパイルエラーにならずにコンパイルは通ってます。
+上の例ではaがInteger型でString型のbに代入していますがコンパイルエラーにならずにコンパイルは通ってます。
 たまたまランタイム時にエラーが検出できてエラーとなっていますが、偶然です。
 toAnonymous()はユーザーの責任でエラーがないかチェックしないといけません。
 
 ### インターフェースとSelf
+
+インターフェースとは実装しなければならないメソッドを定義して、そのメソッドがある複数のクラスを統一的に扱おうというものです。
+具体的には
+
+> interface IMyIntereface<br>
+> {<br>
+> 　　def getValue(): int<br>
+> 　　def show()<br>
+> }<br>
+
+のように定義します。インタフェース名には慣習的にIを最初につけることが多いです。このIMyInterfaceというインタフェースにはint型の値を得るgetValue()というメソッドとshow()という値を表示するためのメソッドを定義する必要があることを定義しています。
+例えば
+
+> class MyClasssA<br>
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def getValue():int {<br>
+> 　　　　return 123;<br>
+> 　　}<br>
+> 　　def show() {<br>
+> 　　　　println("123");<br>
+> 　　}<br>
+> }<br>
+
+> class MyClasssB<br>
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def getValue():int {<br>
+> 　　　　return 345;<br>
+> 　　}<br>
+> 　　def show() {<br>
+> 　　　　println("345");<br>
+> 　　}<br>
+> }<br>
+
+というクラスを定義すると
+
+> a:IMyInterface = new MyClassA();<br>
+
+や
+
+> b:IMyInterface = new MyClassB();<br>
+
+のようにIMyInterfaceという変数にgetValue()やshow()が定義されているためMyClassAやMyClassBが代入することができます。
+代入したインターフェースには定義されているメソッドを呼び出すことができ、入っているMyClassAかMyClassBのメソッドを呼び出すことができます。
+
+> &gt; a.show();<br>
+> 123<br>
+> &gt; b.show();<br>
+> 345<br>
+
+どのようなときに便利かというとメソッドの引数にインターフェースを使う場合などです。例えば
+
+> class MyClassC<br>
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def show(my_interface:IMyInterface) {<br>
+> 　　　　my_interface.show();<br>
+> 　　}<br>
+> }<br>
+
+などです。MyClassCのshowメソッドの引数にはClassAもClassBのオブジェクトも渡すことができます。
+
+> &gt; a:MyClassA = new MyClassA();<br>
+> &gt; b:MyClassB = new MyClassB();<br>
+> &gt; c:MyClassC = new MyClassC()<br>
+> &gt; c.show(a);<br>
+> 123<br>
+> &gt; c.show(b);<br>
+> 345<br>
+
+このように変数に代入されたオブジェクトによって呼ばれるメソッドが変わることをポリモフィズムといいます。IMyInterfaceのメソッドを実装していれば、どのようなクラスもMyClassCのshowに渡すことができ、便利なのです。
+
+インターフェースの実装時、実装しているクラス自身を表したいときがあります。そのときはSelfというクラス名を使ってください。
+
+> interface MyInterface2<br> 
+> {<br>
+> 　　def equals(right:Self);<br>
+> }<br>
+
+このインターフェスは以下の様に実装します。
+
+> class MyClassA<br>
+> {<br>
+> 　　value:int;
+> 　　def initialize(value:int) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　def equals(right:MyClassA) {<br>
+> 　　　　return self.value == right.value;<br>
+> 　　}<br>
+> }<br>
+
+Selfの部分はその定義しているクラス自身のクラス名を使うとMyInterface2を実装したことになります。
 
 ### Object型
 
@@ -1301,6 +1398,42 @@ Javaと同じでnew T()はできません。Tはインターフェースなの�
 
 ### dynamic_class
 
+dynamic_classのオブジェクトにはどのようなメソッド名や引数のメソッドも呼び出すことができます。呼び出されたメソッドは実行時にcallingMethodというメソッドが呼ばれて、その中で具体的な処理を行うことができます。例えば
+
+> dynamic_class MyDynamicClass<br> 
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def callingMethod(method_name:String, params:Array&lt;Object&gt;, num_method_chains:int, max_method_chains:int) {<br>
+> 　　　　if(method_name.equals("hoge") {<br>
+> 　　　　　　println("hoge");<br>
+> 　　　　}<br>
+> 　　　　elif(method_name.equals("hogehoge") {<br>
+> 　　　　　　println("hogehoge");<br>
+> 　　　　}<br>
+> 　　}<br>
+> 　　def callingMethod(method_name:String, params:Array&lt;Object&gt;, num_method_chains:int, max_method_chains:int):static {<br>
+> 　　　　if(method_name.equals("hoge") {<br>
+> 　　　　　　println("class method hoge");<br>
+> 　　　　}<br>
+> 　　　　elif(method_name.equals("hogehoge") {<br>
+> 　　　　　　println("class method hogehoge");<br>
+> 　　　　}<br>
+> 　　}<br>
+> }<br>
+
+のように定義します。呼び出し側は
+
+> &gt; a:MyDynamicClass = new MyDynamicClass();<br>
+> &gt; a.hoge();<br>
+> hoge<br>
+> &gt; a.hogehoge();<br>
+> hogehoge<br>
+> &gt; MyDnamicClass.hoge()<br>
+> class method hoge<br>
+
+などとします。paramsには引数のオブジェクトが配列で入ってます。Object型なので引数のオブジェクトのクラスに応じて処理を行いたい場合はclassName()メソッドを使って処理してください。num_method_chainsにはメソッドチェインで何番目かの情報がmax_method_chainsにはメソッドチェインの数がいくつ続いたかの情報が入ってます。ただ通常は使うことはないでしょう。
+
 ### Commandクラス
 
 Commandクラスでは外部コマンドを実行することができます。
@@ -1357,6 +1490,10 @@ StringクラスにはtoCommand()メソッドがありCommandクラスに変換�
 
 Commandクラスは組み込みのクラスではなくユーザークラスです。定義はCommand.clcを見てください。dynamic_classの仕組みを使って実現されています。Clover2はopen classなので、あとからメソッドを追加することも可能です。
 
+### オープンクラスとincludeとmixin-layersスタイルコーディング
+
+### ガベージコレクション
+
 ### pointerクラス
 
 ### lambdaクラス
@@ -1373,10 +1510,6 @@ String.index
 ### Anonymousクラス
 
 Anonymous型はどのクラスにも代入できる型です。逆にAnonymousクラスの変数にはどのクラスの型も代入することができます。ただし、実行結果はユーザー任せです。もしIntegerオブジェクトを代入したのにStringオブジェクトとして使ってしまうと最悪システムが落ちます。実行時のオブジェクトのクラス名はclassName()スペシャルメソッドで確認することができるので、それを使ってクラスに応じた処理を行ってください。Anonymousクラスに対するメソッドコールはdynamic_classと同じく動的に処理されます。コンパイル時には型チェックが行われず、どのようなメソッドも呼び出すことができます。もし、実行時にメソッドが見つからなかった場合method not found例外が起きるでしょう。すべてのオブジェクトにはtoAnonymous()というAnonymous型に変換するスペシャルメソッドがあるので、他の言語でいうキャストの用途でも使えます。Genericsでは実行時には問題がない場合でもコンパイル時の型チェックの問題で実装できないメソッドもtoAnonymousを使って実現することが可能です。
-
-### ガベージコレクション
-
-### オープンクラスとinclude
 
 ## インタプリタ（対話的なプログラムの実行）
 
