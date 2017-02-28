@@ -1453,7 +1453,7 @@ Commandクラスの外部コマンドの戻り値はCommandなのでメソッド
 
 Commandクラスのメソッドの引数には文字列以外にArray, EqualableArray, SortableArray, List, EqualableList, SortableListを渡すことができます。その場合要素が文字列の場合展開されて実行されます。
 
-> &gt; egrep("main", p"src/".glob("*c"))<br>
+> &gt; egrep("main", p"src/".glob("\*.c"))<br>
 > src/compiler.c:int main(int argc, char** argv)<br>
 > src/interpreter.c:int main(int argc, char** argv)<br>
 > src/main.c:int main(int argc, char** argv)<br>
