@@ -1281,7 +1281,7 @@ toAnonymous()はユーザーの責任でエラーがないかチェックしな�
 
 > class MyClassA<br>
 > {<br>
-> 　　value:int;
+> 　　value:int;<br>
 > 　　def initialize(value:int) {<br>
 > 　　　　self.value = value;<br>
 > 　　}<br>
