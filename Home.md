@@ -1511,7 +1511,7 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
 > &gt; vim("a.cl");<br>
 > class ClassA<br>
 > {<br>
-> 　　field1:int;
+> 　　field1:int;<br>
 > 　　def initialize(value1:int) {<br>
 > 　　　　self.field1 = value1;<br>
 > 　　}<br>
@@ -1521,7 +1521,6 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
 > }<br>
 > &gt; vim("b.cl");<br>
 > include "a.cl"<br>
-> <br>
 > class ClassA<br>
 > {<br>
 > 　　field2:String;<br>
@@ -1533,6 +1532,43 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
 > 　　　　self.field2 = value;<br>
 > 　　}<br>
 > }<br>
+これでClassAにはフィールドがfield1とfield2がありメソッドはsetField1とsetField2があるようになります。コンパイルはb.clだけで大丈夫です。includeは単にソースファイルを張り付けるだけなためです。同名のメソッドがある場合後ろに定義されたメソッドが優先されます。その時、inherit(...)でひとつ前の定義のメソッドを呼び出すことができます。うまく使うとmixin-layersというレイヤーを重ねるようにコーディングするスタイルでプログラムが書けます。
+
+> &gt; vim("c.cl")<br>
+> class ClassB<br>
+> {<br>
+> 　　field1:int;<br>
+> 　　def initialize(value1:int) { <br>
+> 　　　　self.field1 = value1;<br>
+> 　　}<br>
+> 　　def show() {<br>
+> 　　　　self.field1.toString().println();<br>
+> 　　}<br>
+> }<br>
+> &gt; vim("d.cl")<br>
+> include "c.cl"<br>
+> class ClassB<br>
+> {<br>
+> 　　field2:String;<br>
+> 　　def initialize(value1:int, value2:String) {<br>
+> 　　　　self.field1 = value1;<br>
+> 　　　　self.field2 = value2;<br>
+> 　　}<br>
+> 　　def show() {<br>
+> 　　　　inherit();<br>
+> 　　　　self.field2.println();<br>
+> 　　}<br>
+> }<br>
+
+d.clでフィールドが追加されてメソッドが上書きされています。上書きされたshowはメソッドコールのメソッド検索時にd.clのものが優先されます。showの中でinherit();が呼ばれているため、元のc.clのshow()が呼び出されてフィールドは両方のものが表示されます。上書されるメソッドに引数がある場合はinheritに引数をつけてください。<br>
+
+組み込みクラスのStringやHashなどにメソッドやフィールドを追加したい場合はClover2のソースファイルに含まれる。MyOwnLibrary.clcをincludeしてください。このMyOwnLibrary.clcにはFundamental.clc→Container.clc→String.clc→File.clc→Command.clc→MyOWnLibrary.clcの順でレイヤーが重ねられているため、これらのソースファイルも必要です。
+一つ注意点はこの場合コンパイル時に-no-load-fundamental-classesというオプションが必要になることです。
+例えば、StringやHashを機能拡張したソースファイルの名前がMyOwnLibrary2.clcだとすると
+
+> &gt; cclover2 -no-load-fundamental-classses -class MyOwnLibrary2.clc
+
+とコンパイルします。
 
 ### ガベージコレクション
 
