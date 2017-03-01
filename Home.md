@@ -1408,7 +1408,7 @@ Clover2のGenericsは主にコレクションを実現するために用意さ�
 
 などとしてMyArrayにIntegerクラス引数を渡します。IntegerはISortableを実装しているのでコンパイルエラーになりません。クラス引数がISortableを実装していない場合はエラーとなります。TはISortableを実装しているためメソッドの定義の中ではTはISortableとして扱われ、ISortableが実装しているメソッドは呼び出すことができます。<br>
 
-Javaと同じでnew T()はできません。Tはインターフェースなので、newできないためです。new T[]()もできません。
+Javaと同じでnew T()はできません。Tはインターフェースなので、newできないためです。new T\[\]\(\)もできません。
 
 ### dynamic_class
 
