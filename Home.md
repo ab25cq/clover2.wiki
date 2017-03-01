@@ -1506,6 +1506,34 @@ Commandクラスは組み込みのクラスではなくユーザークラスで�
 
 ### オープンクラスとincludeとmixin-layersスタイルコーディング
 
+Clover2はオープンクラスなのでクラスの定義後フィールドやメソッドを追加することができます。やり方は単に元のクラスが定義されたソースファイルをincludeして、クラスを定義するだけです。
+
+> &gt; vim("a.cl");<br>
+> class ClassA<br>
+> {<br>
+> 　　field1:int;
+> 　　def initialize(value1:int) {<br>
+> 　　　　self.field1 = value1;<br>
+> 　　}<br>
+> 　　def setField1(value:int) {<br>
+> 　　　　self.field1 = value;<br>
+> 　　}<br>
+> }<br>
+> &gt; vim("b.cl");<br>
+> include "a.cl"<br>
+> <br>
+> class ClassA<br>
+> {<br>
+> 　　field2:String;<br>
+> 　　def initialize(value1:int, value2:String) {<br>
+> 　　　　self.field1 = value1;<br>
+> 　　　　self.field2 = value2;<br>
+> 　　}<br>
+> 　　def setField2(value:String) {<br>
+> 　　　　self.field2 = value;<br>
+> 　　}<br>
+> }<br>
+
 ### ガベージコレクション
 
 ### pointerクラス
@@ -1529,7 +1557,7 @@ String.index
 
 ### Anonymousクラス
 
-Anonymous型はどのクラスにも代入できる型です。逆にAnonymousクラスの変数にはどのクラスの型も代入することができます。ただし、実行結果はユーザー任せです。もしIntegerオブジェクトを代入したのにStringオブジェクトとして使ってしまうと最悪システムが落ちます。実行時のオブジェクトのクラス名はclassName()スペシャルメソッドで確認することができるので、それを使ってクラスに応じた処理を行ってください。Anonymousクラスに対するメソッドコールはインターフェースと同じく動的に処理されます。コンパイル時には型チェックが行われず、どのようなメソッドも呼び出すことができます。もし、実行時にメソッドが見つからなかった場合method not found例外が起きるでしょう。すべてのオブジェクトにはtoAnonymous()というAnonymous型に変換するスペシャルメソッドがあるので、他の言語でいうキャストの用途でも使えます。Genericsでは実行時には問題がない場合でもコンパイル時の型チェックの問題で実装できない処理もtoAnonymousを使って実現することが可能です。
+Anonymous型はどのクラスにも代入できる型です。逆にAnonymousクラスの変数にはどのクラスの型も代入することができます。ただし、実行結果はユーザー任せです。もしIntegerオブジェクトを代入したのにStringオブジェクトとして使ってしまうと最悪システムが落ちます。実行時のオブジェクトのクラス名はclassName()スペシャルメソッドで確認することができるので、それを使ってクラスに応じた処理を行ってください。Anonymousクラスに対するメソッドコールはインターフェースと同じく動的に処理されます。コンパイル時には型チェックが行われず、どのようなメソッドも呼び出すことができます。もし、実行時にメソッドが見つからなかった場合method not found例外が起きます。すべてのオブジェクトにはtoAnonymous()というAnonymous型に変換するスペシャルメソッドがあるので、他の言語でいうキャストの用途でも使えます。Genericsでは実行時には問題がない場合でもコンパイル時の型チェックの問題で実装できない処理もtoAnonymousを使って実現することが可能です。
 
 ## インタプリタ（対話的なプログラムの実行）
 
