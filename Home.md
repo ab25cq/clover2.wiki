@@ -1666,12 +1666,85 @@ lambda(n:int):intでintをnを引数として戻り値がint型のlambdaを作�
 
 例えば\\dは1から9を全部を表します。例えば9999は\\d\\d\\d\\dにマッチします。
 
-String.sub
-String.match
+> ^	行頭<br>
+> $	行末<br>
+> \b	単語の区切り<br>
+> \B	単語の区切り以外<br>
+
+例えば^\\dは行頭に来る数値だけにマッチします。
+
+> {n,m}	n回以上、m回以下の繰り返し<br>
+> {n,}	n回以上の繰り返し<br>
+> {n}	n回の繰り返し<br>
+> *	0回以上の繰り返し ({0,}に同じ)<br>
+> +	1回以上の繰り返し ({1,}に同じ)<br>
+> ?	0または1回の繰り返し ({0,1}に同じ)<br>
+
+例えばba+はbaaやbaa, baaaaaにマッチます。ba{1,2}だとbaとbaaのみです。
+
+> [a-z]	'a' から 'z' までの英小文字のどれかにマッチ<br>
+> [A-Z]	'A' から 'Z' までの英小文字のどれかにマッチ<br>
+> [a-zA-Z]	英小文字または英大文字のいずれかにマッチ<br>
+> [0-9]	'0' から '9' までのいずれかの数字にマッチ<br>
+> [a-zA-Z0-9]	数字または英文字のいずれかにマッチ<br>
+> [\]\-]	] または - にマッチ<br>
+
+例えば[a-zA-Z]+だと英単語にマッチします。
+
+> (strings)	strings が一つのグループ<br>
+> (str1| str2 )	str1またはstr2 にマッチ<br>
+
+Clover2の正規表現はpcreを使っているのでperl5と互換性があります。ここでは以上にしておきます。詳しくは他のページに解説を譲ります。
+
+次にString型で正規表現を使っているメソッドを解説します。
+
+String.matchは文字列が正規表現にマッチするかどうかbool値で戻り値を返します。trueだとマッチしたということを表し、falseだとマッチしなかったと表します。
+
+> &gt; "ABC".match(/\\d/)<br>
+> false<br>
+> &gt; "ABC".match(/^A/)<br>
+> true<br>
+
+正規表現は/.../と表現します。"ABC"は数値でないため\\dにはマッチしません。そのためfalseが返っています。ABCは行頭にAが来ているため^Aにはマッチします。そのためtrueが返っています。グループ化文字列を取りたい場合は以下の様にします。グループ化文字列とはマッチした正規表現で()で囲んだ部分の文字列を言います。
+
+> &gt; group_strings := new EqualableList&lt;String&gt;();<br>
+> list {}<br>
+> &gt; "ABCABCABC".match(/^A(..)/, group_strings);<br>
+> true<br>
+> group_strings<br>
+> list {BC}<br>
+
+/^A(..)/でAの次に来る任意の２文字はBCなのでgroup_stringsにBCが入っています。
+
+String.subは文字列を変換するメソッドで以下の様に使います。
+
+> &gt; "ABCABCABC".sub(/^A/, "B")<br>
+> BBCABCABC<br>
+
+/^A/で行頭のAを表します。それを"B"に変換しています。グループ化した文字列を得たい場合は以下の様にしてください。
+
+> &gt; group_strings = new EqualableList&lt;String&gt;();<br>
+> list {}<br>
+> &gt; "ABCABCABC".sub(/A(..)/g, "B", group_strings);<br>
+> BBB<br>
+> group_strings<br>
+> list {BC,BC,BC}<br>
+
+/A(..)/はAで始まり任意の一文字が二つものという意味です。/A(..)/の後にgがついていますが、gがついていると１回マッチすると処理を終わるのではなく、マッチが終わるまで何回も繰り返します。
+(..)の()はグループ化でこの場合group_stringsに入れたい文字列を指定します。/A(..)/でABCがマッチしているのでBCが3個group_stringsに入っています。
+
+subにはlambda式もとることができます。
+
+> &gt; "ABCABCABC".sub(/A(.)(.)/g, lambda(match_string:String, group_strings:EqualableList<String>):String {<br>
+>     return "A".append(group_strings.join("+"));<br>
+> })<br>
+> AB+CAB+CAB+C<br>
+
+/A(.)(.)/gとしているため、この正規表現にマッチするごとにlambda式が実行されます。lambda式の戻り値が変換結果です。引数はこの場合match_stringにABCというマッチした文字列全体が、group_stringsに{B,C}が入っています。group_strings.join("+")でB+Cが返されるため、"A".append(group_strings.join("+"))でAB+Cがlambda式の戻り値です。この文字列を変換結果にしてA(.)(.)にマッチする文字列が変換されます。
+
 String.scan
-String.each
 String.split
-String.index
+String.indexOf
 
 ### Fileクラス
 
