@@ -982,7 +982,7 @@ equalsやtoStringはISortableでも出てきたので説明は不要だと思う
 
 > def getHashKey(): uint {<br>
 > 　　key:uint = 0;<br>
-> 　　for(i:int = 0; i<self.len; i++) {<br>
+> 　　for(i:int = 0; i&lt;self.len; i++) {<br>
 > 　　　　key += self.buffer[i].to_uint;<br>
 > 　　}<br>
 ><br>
