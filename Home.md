@@ -1620,9 +1620,9 @@ lambdaとはコードの塊をオブジェクトして扱えるようにした�
 
 > &gt; n:int = 3;<br>
 > &gt; b:lambda() = closure() {<br>
->     for(i:=0; i&lt;n; i++) {<br>
->         println("HO!");<br>
->     }<br>
+> 　　for(i:=0; i&lt;n; i++) {<br>
+> 　　　　println("HO!");<br>
+> 　　}<br>
 > 　　n = 999;
 > }<br>
 > &gt; b()<br>
