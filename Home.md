@@ -1609,7 +1609,7 @@ pointerクラスには加算と減算が使えます。例えばb++とすると
 lambdaとはコードの塊をオブジェクトして扱えるようにしたものです。関数型プログラミング言語ではおなじみの機能です。lambdaにはclosureというものもあり、lambdaは親の変数にアクセスできませんがclosureは親の変数にもアクセスできます。例を見たほうが早いと思います。
 
 > &gt; a:lambda(int) = lambda(num:int) {<br>
-> 　　for(i:=0; i<num; i++) {<br>
+> 　　for(i:=0; i&lt;num; i++) {<br>
 > 　　　　println("HO!");<br>
 > 　　}<br>
 > }<br>
@@ -1620,7 +1620,7 @@ lambdaとはコードの塊をオブジェクトして扱えるようにした�
 
 > &gt; n:int = 3;<br>
 > &gt; b:lambda() = closure() {<br>
->     for(i:=0; i<n; i++) {<br>
+>     for(i:=0; i&lt;n; i++) {<br>
 >         println("HO!");<br>
 >     }<br>
 > 　　n = 999;
