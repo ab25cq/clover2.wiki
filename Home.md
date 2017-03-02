@@ -1742,9 +1742,56 @@ subにはlambda式もとることができます。
 
 /A(.)(.)/gとしているため、この正規表現にマッチするごとにlambda式が実行されます。lambda式の戻り値が変換結果です。引数はこの場合match_stringにABCというマッチした文字列全体が、group_stringsに{B,C}が入っています。group_strings.join("+")でB+Cが返されるため、"A".append(group_strings.join("+"))でAB+Cがlambda式の戻り値です。この文字列を変換結果にしてA(.)(.)にマッチする文字列が変換されます。
 
-String.scan
-String.split
-String.indexOf
+次にString.scanを解説します。String.scanは文字列から任意の文字列を取り出すメソッドです。例を見ていただいたほうが早いです。
+
+> &gt; "ABC".scan(/./)<br>
+> list {A,B,C}<br>5
+
+scan(/./)によって一文字ずつ文字がとられてlistになっています。/./は任意の一文字を表すためです。scanはgをつけなくても正規表現のマッチを繰り返します。もう一つ例を見てみましょう。
+
+> &gt; "ABC123ABC345".scan(/\\d\\d\\d/)<br>
+> list {123,345}<br>
+
+scan(/\d\d\d/)によって数値３桁を取り出すことができます。lambda式を取ることもできます。
+
+> &gt; "ABC123ABC345".scan(/\\d\\d\\d/, lambda(match_string:String, group_strings:EqualableList&lt;String&gt;>): String {<br>
+> 　　return match_string.scan(/./).join("+");<br>
+> });<br>
+> list {1+2+3,3+4+5}<br>
+
+lambda式の戻り値がscanの戻り値のListの要素一つ一つになります。group_strings:EqualableList&lt;String&gt;は()で囲った部分の正規表現がある場合、()内にマッチした文字列がはいります。(グループ化といいます）
+
+次にString.splitの解説に移ります。String.splitは文字列を区切り文字列で分けることができるメソッドでちょうどscanの逆だと考えることもできます。例を見てみましょう。
+
+> &gt; "ABC\nDEF\nGHI\n".split(/\\n/);<br>
+> list {ABC,DEF,GHI}<br>
+
+この場合改行文字でsplitしているためテキストの各行を取ることができます。もう少し例を見ましょう。
+
+> &gt; "ABC,DEF,GHI\nJKL,MNO,PQR\nSTU".split(/,|\\n/);<br>
+> list {ABC,DEF,GHI,JKL,MNO,PQR}<br>
+
+カンマ区切りで各行に英単語がありますが、英単語だけ取り出しています。/,|\\n/は,と改行文字が区切りのためです。
+
+splitにもlambda式を取ることができます。
+
+> &gt; "ABC,DEF,GHI".split(/,/, lambda(match_string:String, group_strings:EqualableList<String>):String {<br>
+> 　　return match_string.chars(0).toString();<br>
+> });<br>
+> list {A,D,G}<br>
+
+match_stringにマッチした文字列が入っているため、その先頭の文字をchars(0)で取って返しています。lambda式の戻り値がsplit自体の戻り値の要素の一つになります。
+
+次にindexOfの解説に行きたいと思います。indexOfはマッチする文字列のオフセット(先頭からのインデックス）を返します。見つからなかった場合は-1を返します。
+
+> &gt; "ABC123".indexOf(/\\d\\d\\d/)<br>
+> 3<br>
+> &gt; "ABC".indexOf(\\d\\d\\d)<br>
+> -1<br>
+
+indexOf()の戻り値が-1かどうかを判定すれば、ある部分文字列が文字列に含まれるかどうかを判定することができます。
+
+以上です。ただ、今のバージョン(version 1.0)では大量のテキストを処理する場合速度が出ない問題が見つかってます。(StringがUTF32文字の配列でありpcreがUTF8しか処理できないためオフセットの変換処理が入るためではないかと思っているのですが）。またversion1.1以降で解決したいと思っています。
 
 ### Fileクラス
 
