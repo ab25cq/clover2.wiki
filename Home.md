@@ -2093,7 +2093,7 @@ iclover2というコマンドを実行すると起動されます。対話的に
 
 などとして追加することができます。<br>
 
-カレントディレクトリのプログラムを実行したい場合はSystem.sysmte()を使ってください。例えば./configure --with-debug --prefix=$HOMEなら
+カレントディレクトリのプログラムを実行したい場合はSystem.system()を使ってください。例えば./configure --with-debug --prefix=$HOMEなら
 
 > System.system("./configure --with-debug --prefix=$HOME")<br>
 
