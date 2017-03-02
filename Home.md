@@ -1182,10 +1182,10 @@ compile or runtime error<br>
 
 > &gt; a := new Integer(5);<br>
 > 5<br>
-> b:String = a.toAnonymous()<br>
+> &gt; b:String = a.toAnonymous()<br>
 > field index is invalid<br>
 > compile or runtime error<br>
-> c:Integer = a.toAnonymous()<br>
+> &gt; c:Integer = a.toAnonymous()<br>
 > 5<br>
 
 Anonymous型に変換するとどんな型の変数にも代入できます。型チェックを完全に無視することができます。
@@ -1587,9 +1587,9 @@ pointerクラスはプリミティブ型でアドレスを扱います。ただ�
 > 123<br>
 > &gt; b:pointer = &a;<br>
 > 0x124a778<br>
-> b-&gt;int = 245;<br>
+> &gt; b-&gt;int = 245;<br>
 > 245<br>
-> a<br>
+> &gt; a<br>
 > 245<br>
 
 &aでaのアドレスを得てbにそのアドレスを代入してます。b-&gt;intでアドレスbをint型として扱い245を代入しています。そうするとa自身も245が代入された状態になります。メソッドの引数に使えば、メソッドの戻り値としても使えるでしょう。その場合は
@@ -1735,7 +1735,7 @@ String.subは文字列を変換するメソッドで以下の様に使います�
 > list {}<br>
 > &gt; "ABCABCABC".sub(/A(..)/g, "B", group_strings);<br>
 > BBB<br>
-> group_strings<br>
+> &gt; group_strings<br>
 > list {BC,BC,BC}<br>
 
 /A(..)/はAで始まり任意の一文字が二つものという意味です。/A(..)/の後にgがついていますが、gがついていると１回マッチすると処理を終わるのではなく、マッチが終わるまで何回も繰り返します。
@@ -1824,7 +1824,7 @@ indexOf()の戻り値が-1かどうかを判定すれば、ある部分文字列
 > &gt; file.write(B"ABC");<br>
 > 3<br>
 > &gt; file.close();<br>
-> cat("x.txt")<br>
+> &gt; cat("x.txt")<br>
 > ABC<br>
 
 System.O_CREAT|System.O_TRUNC|System.O_WRONLYはファイルをopenするときのフラグで書き込みモードでオープンするという意味です。(O_TRUNCはファイルを上書きするという意味があるためx.txtがすでにあるなら消えてしまいます)file.write(B"ABC")というのはB"ABC"というバッファをファイルに書き込むという意味です。B""はBufferクラスの値の表現です。Bufferクラスは解説していませんが、Stringとは違い生のテキストやバイナリファイルを扱うことができます。Stringから変換する場合は"ABC".toBuffer()などとします。この場合は単なるアルファベット3文字をデータとして持つBufferオブジェクトを生成してファイルに書き込んでいます。書き込んだ後はcloseしています。closeはなくてもプログラム終了時に行われますが、一つのプロセスがopenできるファイルの数は限られているはずなので、使った後はcloseするのが普通です。あとclose時にファイルに実際に書き込まれることになる場合もあるようなので（不確かな情報ですが）ファイルを使い終わったあとはcloseしてください。cat("x.txt")で実際にx.txtにABCが書き込まれていることが確認できました。<br>
@@ -1862,7 +1862,7 @@ readにはサイズをread(3)などと指定すれば、指定したバイト数
 
 ファイルをオープンしないファイルの読み込み方法もあります。
 
-> File.read("x.txt")<br>
+> &gt; File.read("x.txt")<br>
 > ABC<br>
 > DEF<br>
 > GHI<br>
@@ -1909,7 +1909,7 @@ read()はファイルをすべて読み込みBufferオブジェクトに格納�
 writeは逆にBufferオブジェクトをファイルに書き込みます。ファイルのパーミッションは0644で書き込まれます。File.writeと同じくSystem.O_TRUNCフラグがつけられているためファイルは上書きされます。注意が必要です。
 
 > &gt; p"x.txt".chmod(0777)<br>
-> ls("-al", "x.txt")<br>
+> &gt; ls("-al", "x.txt")<br>
 > -rwxrwxrwx 1 ab25cq ab25cq 3 3月 2 11:34 x.txt<br>
 
 chmodはファイルのパーミッションを変えます。0777なので-rwxrwxrwxとなっています。chmodの仲間にlchmodがあります。この場合対象がシンボリックリンクだった場合はシンボリックリンク自身のパーミッションを変えます。
