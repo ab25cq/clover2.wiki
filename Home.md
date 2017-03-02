@@ -1973,7 +1973,7 @@ symlinkはシンボリックリンクを作ります。Windowsでいうショー
 > &gt; p"y.txt".readlink()<br>
 > x.txt<br>
 
-readlinkはシンボリックリンクがさしているファイルを読み込んで返します。
+readlinkはシンボリックリンクがさしているファイル名を読み込んで返します。
 
 > &gt; p"y.txt".rename("y2.txt")<br>
 > &gt; ls("-al", "y2.txt")<br>
