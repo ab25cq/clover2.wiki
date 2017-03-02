@@ -948,7 +948,7 @@ SortableListはソートすることができます。マージソートして�
 
 次はHashにいきたいと思います。Hashは他の言語ではMapとも呼ばれて、キーとして使う、あるオブジェクトに対応した、アイテムとなるオブジェクトに素早くアクセスすることがでます。以下の例を見たほうが早いでしょう。
 
-> &gt; a:Hash&lt;String, Integer&gt; = new Hash<String, Integer>();<br>
+> &gt; a:Hash&lt;String, Integer&gt; = new Hash&lt;String, Integer&gt;();<br>
 > hash {}<br>
 > &gt; a.put("Daisuke", 38);<br>
 > hash {Daisuke:38}<br>
@@ -1480,7 +1480,7 @@ Commandクラスのメソッドの引数には文字列以外にArray, Equalable
 > src/interpreter.c:int main(int argc, char** argv)<br>
 > src/main.c:int main(int argc, char** argv)<br>
 
-p"src/".glob("*.c")の戻り値はSortableList<String>ですが、要素であるStringがそれぞれegrepの引数として渡されています。<br>
+p"src/".glob("*.c")の戻り値はSortableList&lt;String&gt;ですが、要素であるStringがそれぞれegrepの引数として渡されています。<br>
 
 toString()メソッドで出力されたテキストを文字列に変換できるのでStringのメソッドをCommandの実行結果に使うこともできます。
 
@@ -1756,7 +1756,7 @@ gなどの正規表現のオプションには以下があります。
 
 subにはlambda式もとることができます。
 
-> &gt; "ABCABCABC".sub(/A(.)(.)/g, lambda(match_string:String, group_strings:EqualableList<String>):String {<br>
+> &gt; "ABCABCABC".sub(/A(.)(.)/g, lambda(match_string:String, group_strings:EqualableList&lt;String&gt;):String {<br>
 >     return "A".append(group_strings.join("+"));<br>
 > })<br>
 > AB+CAB+CAB+C<br>
@@ -1796,7 +1796,7 @@ lambda式の戻り値がscanの戻り値のListの要素一つ一つになりま
 
 splitにもlambda式を取ることができます。
 
-> &gt; "ABC,DEF,GHI".split(/,/, lambda(match_string:String, group_strings:EqualableList<String>):String {<br>
+> &gt; "ABC,DEF,GHI".split(/,/, lambda(match_string:String, group_strings:EqualableList&lt;String&gt;):String {<br>
 > 　　return match_string.chars(0).toString();<br>
 > });<br>
 > list {A,D,G}<br>
@@ -2006,12 +2006,12 @@ chdir()はカレントディレクトリを変更します。シェルでいうc
 > &gt; p"src/".entries()<br>
 > list {src/byte.c,src/exception.c,src/script_ctime.c,src/constant.o, .... ,src/code.c }<br>
 
-ディレクトリのファイルの一覧をSortableList<String>型で返します。
+ディレクトリのファイルの一覧をSortableList&lt;String&gt;型で返します。
 
 > &gt; p"src/".glob("*.c")<br>
 > list {src/byte.c,src/exception.c,src/script_ctime.c,...,src/code.c }<br>
 
-グロブにマッチするファイルの一覧をSortable<String>型で返します。
+グロブにマッチするファイルの一覧をSortableList&lt;String&gt;型で返します。
 
 ### Directoryクラス
 
@@ -2027,7 +2027,7 @@ readdir()はnullを返すまでファイル名の一覧を返し続けます。�
 > &gt; Directory.entries("src/");<br>
 > list {src/byte.c,src/exception.c,src/script_ctime.c,...,src/code.c}<br>
 
-entriesでSortableList<String>型のファイル名の一覧が得られます。第一引数が対象のディレクトリです。
+entriesでSortableList&lt;String&gt;型のファイル名の一覧が得られます。第一引数が対象のディレクトリです。
 
 > &gt; Directory.glob("src/", "*.c");<br>
 > list {src/byte.c, ..., src/code.c}<br>
@@ -2078,7 +2078,7 @@ iclover2というコマンドを実行すると起動されます。対話的に
 と実行すれば一時停止しているプログラムの一覧がリストで返されます。
 つまりサスペンドするとJob型のインスタンスがClover.jobsというリストに追加されているということです。
 もし詳しい動作が見たい方でUNIXのCが分かる方ならCommand.clcというソースファイルを見れば、内部的にどうなっているかわかると思います。<br>
-端末制御するプログラムの一覧はCommand.controllingTerminalProgramsというEqualableList<String>に入っています。もし追加したい場合はこのリストにプログラム名を追加してください。
+端末制御するプログラムの一覧はCommand.controllingTerminalProgramsというEqualableList&lt;String&gt;に入っています。もし追加したい場合はこのリストにプログラム名を追加してください。
 
 > &gt; vim("MyOwnLibrary2.clc")<br>
 > include "MyOwnLibrary.clc"<br>
