@@ -1480,7 +1480,7 @@ Commandクラスのメソッドの引数には文字列以外にArray, Equalable
 > src/interpreter.c:int main(int argc, char** argv)<br>
 > src/main.c:int main(int argc, char** argv)<br>
 
-p"src/".glob("*.c")の戻り値はSortableList&lt;String&gt;ですが、要素であるStringがそれぞれegrepの引数として渡されています。<br>
+p"src/".glob("\*.c")の戻り値はSortableList&lt;String&gt;ですが、要素であるStringがそれぞれegrepの引数として渡されています。<br>
 
 toString()メソッドで出力されたテキストを文字列に変換できるのでStringのメソッドをCommandの実行結果に使うこともできます。
 
@@ -1933,10 +1933,10 @@ unlinkはファイルを削除します。外部プログラムのrmのほうが
 
 utimeはファイルのアクセスタイムと修正時間を変更します。第一引数がアクセスタイム、第二引数が修正時間です。普段使うことはないでしょう。
 
-> &gt; p"src/main.c".fnmatch("*.c");<br>
+> &gt; p"src/main.c".fnmatch("\*.c");<br>
 > true<br>
 
-> &gt; p"src/main.c".fnmatch("*.c", 0);<br>
+> &gt; p"src/main.c".fnmatch("\*.c", 0);<br>
 > true<br>
 
 fnmatchはグロブによるファイル名の判定を行います。グロブとはファイル名のパターンマッチングで正規表現とはまた違います。シェルを使っている方なら知っていると思います。MS-DOSではワイルドカードと呼ばれました。グロブには以下のようなものがあります。
@@ -1947,7 +1947,7 @@ fnmatchはグロブによるファイル名の判定を行います。グロブ�
 > \[A-Fa-f0-9\] \[ABDEFGabcdef0123456789\]と同じ<br>
 > \[!A\] A以外の一文字にマッチする<br>
 
-p"src/main.c".fnmatch("*.c")は*.cにマッチするためtrueが返っています。fnmatchの二番目の引数はあまり使わないと思いますが以下のようなフラグです。<br>
+p"src/main.c".fnmatch("\*.c")は\*.cにマッチするためtrueが返っています。fnmatchの二番目の引数はあまり使わないと思いますが以下のようなフラグです。<br>
 
 > System.FNM_NOESCAPE このフラグがセットされていると、バックスラッシュ (\\) をエスケープ文字 ではなく通常の文字として扱う。<br>
 > System.FNM_PATHNAME このフラグがセットされていると、 string 中のスラッシュ (/) を pattern にあるスラッシュそのものにだけマッチさせ、 アスタリスク (*) や疑問符 (?) のメタキャラクターや、 スラッシュを含むブラケット表現 ([]) にはマッチさせない。 <br>
@@ -2008,7 +2008,7 @@ chdir()はカレントディレクトリを変更します。シェルでいうc
 
 ディレクトリのファイルの一覧をSortableList&lt;String&gt;型で返します。
 
-> &gt; p"src/".glob("*.c")<br>
+> &gt; p"src/".glob("\*.c")<br>
 > list {src/byte.c,src/exception.c,src/script_ctime.c,...,src/code.c }<br>
 
 グロブにマッチするファイルの一覧をSortableList&lt;String&gt;型で返します。
@@ -2029,12 +2029,12 @@ readdir()はnullを返すまでファイル名の一覧を返し続けます。�
 
 entriesでSortableList&lt;String&gt;型のファイル名の一覧が得られます。第一引数が対象のディレクトリです。
 
-> &gt; Directory.glob("src/", "*.c");<br>
+> &gt; Directory.glob("src/", "\*.c");<br>
 > list {src/byte.c, ..., src/code.c}<br>
 
 globはグロブにマッチするファイル名の一覧が得られます。第一引数は対象のディレクトリです。第二引数がグロブです。
 
-> &gt; Directory.glob("*.cl");<br>
+> &gt; Directory.glob("\*.clc");<br>
 > list {./File.clc,./Container.clc,./Fundamental.clc,./Command.clc,./String.clc,./MyOwnLibrary.clc,./x.clc}<br>
 
 globを一つの引数で使うとカレントディレクトリでグロブにマッチするファイル名の一覧が得られます。
