@@ -2078,6 +2078,26 @@ iclover2というコマンドを実行すると起動されます。対話的に
 と実行すれば一時停止しているプログラムの一覧がリストで返されます。
 つまりサスペンドするとJob型のインスタンスがClover.jobsというリストに追加されているということです。
 もし詳しい動作が見たい方でUNIXのCが分かる方ならCommand.clcというソースファイルを見れば、内部的にどうなっているかわかると思います。<br>
+端末制御するプログラムの一覧はCommand.controllingTerminalProgramsというEqualableList<String>に入っています。もし追加したい場合はこのリストにプログラム名を追加してください。
+
+> &gt; vim("MyOwnLibrary2.clc")<br>
+> include "MyOwnLibrary.clc"<br>
+> class Command<br>
+> {<br>
+> 　　def initialize():static {<br>
+> 　　　　inherit();<br>
+> 　　　　Command.controllingTerminalPrograms.add("mfler4");<br>
+> 　　　　Command.controllingTerminalPrograms.add("xyzsh");<br>
+> 　　}<br>
+> }<br>
+
+などとして追加することができます。<br>
+
+カレントディレクトリのプログラムを実行したい場合はSystem.sysmte()を使ってください。例えば./configure --with-debug --prefix=$HOMEなら
+
+> System.system("./configure --with-debug --prefix=$HOME")<br>
+
+などとします。<br>
 
 TABキーを押すと文脈によって入力の補助（補完）ができ、コマンド名の補完やメソッド名の補完、ファイル名の補完も使うことができます。
 
