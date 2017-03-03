@@ -54,7 +54,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [インターフェース](#インターフェース)
 * [Object](#Object)
 * [モジュール](#モジュール)
-* [Generics](#Generics)
+* [ジェネリクス](#ジェネリクス)
 * [Anonymous型](#Anonymous型)
 * [Globalクラス](#Globalクラス)
 * [dynamic_class](#dynamic_class)
@@ -1431,7 +1431,7 @@ MModuleAをincludeしているのでClassAやClassBではfieldフィールドや
 ClassAではdef equals(right:ClassA):boolが実装されてClassBではdef equals(right:ClassB):boolが実装されます。MEqualsモジュールのSELFの部分はClassAでincludeされたときはClassAにClassBでincludeされたときはClassBに変化するためです。<br>
 モジュールの中では型チェックなどは行われません。単にテキストが張り付けられてコンパイルされるだけです。その時エラーになることはあります。
 
-#Generics
+#ジェネリクス
 
 Clover2のGenericsは主にコレクションを実現するために用意されています。そのため他の言語のGenericsほど、高機能ではありません。定義は以下の様にします。
 
