@@ -55,7 +55,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [Objectインターフェース](#Objectインターフェース)
 * [モジュール](#モジュール)
 * [Generics](#Generics)
-* [Anonymousクラス](#Anonymousクラス)
+* [Anonymous型](#Anonymous型)
 * [Globalクラス](#Globalクラス)
 * [dynamic_class](#dynamic_class)
 * [Commandクラス](#Commandクラス)
@@ -1454,7 +1454,7 @@ Clover2のGenericsは主にコレクションを実現するために用意さ�
 
 Javaと同じでnew T()はできません。Tはインターフェースなので、newできないためです。new T\[\]\(\)もできません。
 
-#Anonymousクラス
+#Anonymous型
 
 Anonymous型はどのクラスにも代入できる型です。逆にAnonymousクラスの変数にはどのクラスの型も代入することができます。ただし、実行結果はユーザー任せです。もしIntegerオブジェクトを代入したのにStringオブジェクトとして使ってしまうと最悪システムが落ちます。実行時のオブジェクトのクラス名はclassName()スペシャルメソッドで確認することができるので、それを使ってクラスに応じた処理を行ってください。Anonymousクラスに対するメソッドコールはインターフェースと同じく動的に処理されます。コンパイル時には型チェックが行われず、どのようなメソッドも呼び出すことができます。もし、実行時にメソッドが見つからなかった場合method not found例外が起きます。すべてのオブジェクトにはtoAnonymous()というAnonymous型に変換するスペシャルメソッドがあるので、他の言語でいうキャストの用途でも使えます。Genericsでは実行時には問題がない場合でもコンパイル時の型チェックの問題で実装できない処理もtoAnonymousを使って実現することが可能です。
 
