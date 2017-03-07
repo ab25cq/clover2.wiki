@@ -97,7 +97,7 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 `make`
 `make install`
 としてください。~/bin/にcclover2やclover2, iclover2が入ると思います。
-(現在--with-optimizeをつけるとcclover2が落ちるバグが見つかっています。--with-optimizeは外してください。今修正中です。)
+(最適化オプションを付ける--with-optimizeは外してください。cclover2が落ちます。原因は不明です。)
 もし管理者権限をお持ちならば
 `./configure`
 `make `
