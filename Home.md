@@ -2136,7 +2136,11 @@ iclover2というコマンドを実行すると起動されます。対話的に
 > 　　}<br>
 > }<br>
 
-などとして追加することができます。<br>
+などとして追加することができます。強制的に端末制御させたい場合は"--controlling-terminal"という引数をつければ可能です。例えば
+
+> &gt; make("--controlling-terminal").toBool() && make("--contorlling-terminal", "install").toBool()<br>
+
+などと実行すればmakeは端末制御をしつつtoBool()で戻り値を得ることができます。<br>
 
 カレントディレクトリのプログラムを実行したい場合はSystem.system()を使ってください。例えば./configure --with-debug --prefix=$HOMEなら
 
