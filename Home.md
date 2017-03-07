@@ -93,12 +93,13 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 で入手することができます。
 `cd clover2`
 として
-`./configure --prefix=$HOME --with-optimize`
+`./configure --prefix=$HOME`
 `make`
 `make install`
 としてください。~/bin/にcclover2やclover2, iclover2が入ると思います。
+(現在--with-optimizeをつけるとcclover2が落ちるバグが見つかっています。--with-optimizeは外してください。今修正中です。)
 もし管理者権限をお持ちならば
-`./configure --with-optimize`
+`./configure`
 `make `
 `sudo make install`
 としてください。/usr/local/binにcclover2やclover2, iclover2が入ります。
