@@ -2142,6 +2142,12 @@ iclover2というコマンドを実行すると起動されます。対話的に
 
 などと実行すればmakeは端末制御をしつつtoBool()で戻り値を得ることができます。<br>
 
+エラー出力はデフォルトでは次のメソッドに渡されませんが、"--getting-stderr"という引数をつければ可能です。例えば
+
+> &gt; make("--getting-stderr").head()<br>
+
+などと実行すればmakeの標準出力とエラー出力両方がhead()で処理されます。<br>
+
 カレントディレクトリのプログラムを実行したい場合はSystem.system()を使ってください。例えば./configure --with-debug --prefix=$HOMEなら
 
 > System.system("./configure --with-debug --prefix=$HOME")<br>
