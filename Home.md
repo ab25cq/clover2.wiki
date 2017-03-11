@@ -2213,13 +2213,11 @@ equalsでBufferオブジェクト同氏を比較できます。
 subBufferで部分バッファがとれます。
 
 > &gt; B"ABCDEF".subBuffer(1,3);<br>
-> AB<br>
+> BC<br>
 > &gt; B"ABCDEF".subBuffer(3,-1);<br>
 > DEF<br>
 
 -1は末尾を表します。<br>
-
-
 
 #ライブラリリファレンス
 
