@@ -97,13 +97,16 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 `./configure --prefix=$HOME`
 `make`
 `make install`
-としてください。~/bin/にcclover2やclover2, iclover2が入ると思います。
+としてください。~/bin/にcclover2やclover2が入ると思います。
 (最適化オプションを付ける--with-optimizeは外してください。cclover2が落ちます。原因は不明です。)
 もし管理者権限をお持ちならば
 `./configure`
 `make `
 `sudo make install`
-としてください。/usr/local/binにcclover2やclover2, iclover2が入ります。
+としてください。/usr/local/binにcclover2やclover2が入ります。
+インタプリタが必要な場合は
+`./configure --with-interpreter`
+としてください。iclover2というインタプリタが入ります。ただし、実行コードは若干遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)
 
 #ライセンス
 GPLです。readlineがGPLなので、それを利用しているclover2もGPLとなっています。
