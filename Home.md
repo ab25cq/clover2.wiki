@@ -2197,11 +2197,11 @@ charsでoffset(先頭メモリからのインデックス)によるデータの�
 > &gt; a:Buffer = B"ABC";<br>
 > ABC<br>
 > &gt; a.chars(0)<br>
-> A<br>
+> 65<br>
 > &gt; a.chars(1)<br>
-> B<br>
+> 66<br>
 > &gt; a.chars(-1)<br>
-> C<br>
+> 67<br>
 
 equalsでBufferオブジェクト同氏を比較できます。
 
