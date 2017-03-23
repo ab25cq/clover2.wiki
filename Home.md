@@ -1772,7 +1772,7 @@ String.matchは文字列が正規表現にマッチするかどうかbool値で�
 > list {}<br>
 > &gt; "ABCABCABC".match(/^A(..)/, group_strings);<br>
 > true<br>
-> group_strings<br>
+> &gt; group_strings<br>
 > list {BC}<br>
 
 /^A(..)/でAの次に来る任意の２文字はBCなのでgroup_stringsにBCが入っています。
@@ -1819,7 +1819,7 @@ subにはlambda式もとることができます。
 次にString.scanを解説します。String.scanは文字列から任意の文字列を取り出すメソッドです。例を見ていただいたほうが早いです。
 
 > &gt; "ABC".scan(/./)<br>
-> list {A,B,C}<br>5
+> list {A,B,C}<br>
 
 scan(/./)によって一文字ずつ文字がとられてlistになっています。/./は任意の一文字を表すためです。scanはgをつけなくても正規表現のマッチを繰り返します。もう一つ例を見てみましょう。
 
