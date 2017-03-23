@@ -1225,7 +1225,7 @@ compile or runtime error<br>
 > &gt; a.className();<br>
 > Integer<br>
 
-最後にAnonymous型に変換するtoAnonymous()があります。
+Anonymous型に変換するtoAnonymous()があります。
 
 > toAnonymous():Anonymous<br>
 
@@ -1244,7 +1244,7 @@ toAnonymous()はユーザーの責任でエラーがないかチェックしな�
 
 > toNull(): Null<br>
 
-nullに変換します。インタプリタで戻り値の表示を抑制したい場合に使ってください。他の使い道は思いつきません。
+nullに変換します。インタプリタで戻り値の表示を抑制したい場合に使ってください。
 
 # インターフェース
 
