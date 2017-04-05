@@ -45,6 +45,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [数の表現](#数の表現)
 * [クラス](#クラス)
 * [クラスフィールドとクラスメソッド](#クラスフィールドとクラスメソッド)
+* [JIT](#JIT)
 * [文字列クラス](#文字列クラス)
 * [配列](#配列)
 * [コンテナライブラリ](#コンテナライブラリ)
@@ -87,8 +88,6 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 詳しくは検索して調べてください。
 ちなみにmathは数学用の関数、iconvは多言語化、pcreは正規表現, readlineはインタプリタのインターフェースです。
 
-☆注意。現在はLLVM-4.0が必要になっています。OSに入っているLLVMは古いことが多いので、LLVMのホームページからパッケージをダウンロードしてインストールして下さい。作者はLLVM-4.0を使っているので、LLVM-4.0が好ましいです。LLVM-5.0では動作確認は行っていません。またLLVMがなくてもコンパイルできるように変更を施しますが、少し待ってください(configureに--with-jitオプションを作る)
-
 # コンパイル
 まずはソースコードを入手してください。
 
@@ -97,18 +96,18 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 で入手することができます。
 `cd clover2`
 として
-`./configure --prefix=$HOME`
+`./configure --prefix=$HOME --with-optimize`
 `make`
 `make install`
 としてください。~/bin/にcclover2やclover2が入ると思います。
-(最適化オプションを付ける--with-optimizeは外してください。cclover2が落ちます。原因は不明です。)
 もし管理者権限をお持ちならば
-`./configure`
+`./configure --with-optimize`
 `make `
 `sudo make install`
 としてください。/usr/local/binにcclover2やclover2が入ります。
 インタプリタが必要な場合は
 `--with-interpreter`オプションを`./configure`に追加してください。iclover2という実行ファイル名でインタプリタが入ります。ただし、実行コードは若干遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)
+開発中ですがMethodのJust In Compileが必要になる場合は`--with-jit`オプションを`./configure`に追加してください。ただし、まだまだ開発中なのでちゃんと動きません。
 
 # ライセンス
 GPLです。readlineがGPLなので、それを利用しているclover2もGPLとなっています。
@@ -593,6 +592,16 @@ clファイル
 > ClassB is deleted<br>
 
 となります。
+
+# JIT
+> class JITTest<br>
+> {<br>
+> 　　def method(): jit int {<br>
+> 　　　　return 1+1;<br>
+> 　　}<br>
+> }<br>
+などとメソッドの戻り値の前にjitとつけるとJITが有効になります。ただし、まだ開発中なので、まともには使えません。
+もう少し待ってください。jitを有効にするためには`/.configure --with-jit`とClover2をコンパイルする必要があります。
 
 # 文字列クラス
 
@@ -2242,6 +2251,9 @@ LLVMでJITをしようとしています。とりあえず、LLVMのtutorialでL
 とりあえず、僕の遅いサーバーでp"src/".glob("*.c").grep(/main/)が3秒程度、3000行のテキストのsplitが1秒以下を目指しています。
 あとはヒープのアルゴリズムの改良とかですかね。とにかく、処理速度が遅いので、改善したいと思います。
 インタプリタが便利なので、ぜひ--with-interpreterをつけてコンパイルしてください。もしかするとシェルの代わりとして使えるかもしれません。Signal Interruptの判定コードが付加されますが、それほどの速度低下はありません。
+
+2017/04/05<br>
+LLVMでJITできるように開発を進めています。./configure --with-jitとするとJITが有効になりますが、まだ加算や文字列の生成くらいしか実装していません。あと./configure --with-optimizeがバグってましたが、修正しています。--with-optimizeが有効になるとLLVMを使わなくても3000行のテキストのsplitが1秒以下になりました。最適化万歳。p"src/".glob("*.c").grep(/main/)は相変わらず13秒程度かかります。JITに期待ですね。JITの開発は軌道に乗ってきています。method定義にjitオプションをつけるとmethodがJITされるようになります。
 
 # 作者の情報
 湊 大典 京都府亀岡市在住 会津大学出身 介護福祉士 昭和53年2月21日生まれ 既婚。
