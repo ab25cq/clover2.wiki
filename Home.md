@@ -2249,6 +2249,10 @@ subBufferで部分バッファがとれます。
 それではenjoy programing!<br>
 
 # 現在
+
+開発日誌書いてます。
+* [Clover2開発日記](#http://daisukeminato.hatenablog.jp/)
+
 2017/03/21<br>
 LLVMでJITをしようとしています。とりあえず、LLVMのtutorialでLLVMを学んでいます。1年くらいかけるつもりで、のんびりと進めていきます。
 とりあえず、僕の遅いサーバーでp"src/".glob("*.c").grep(/main/)が3秒程度、3000行のテキストのsplitが1秒以下を目指しています。
