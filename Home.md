@@ -2251,7 +2251,7 @@ subBufferで部分バッファがとれます。
 # 現在
 
 開発日誌書いてます。
-* [Clover2開発日記](#http://daisukeminato.hatenablog.jp/)
+<a href="http://daisukeminato.hatenablog.jp">Clover2開発日記</a><br>
 
 2017/03/21<br>
 LLVMでJITをしようとしています。とりあえず、LLVMのtutorialでLLVMを学んでいます。1年くらいかけるつもりで、のんびりと進めていきます。
