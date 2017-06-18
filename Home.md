@@ -24,7 +24,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 とless外部コマンドで表示される。
 メソッド名や外部コマンド名、ファイル名の補完もされます。
 
-7. --with-jit指定を./configureにつけるとLLVMによるJITが有効になります。処理速度が向上します。(ただし、微妙に）
+7. --with-jit指定を./configureにつけるとLLVMによるJITが有効になります。処理速度が向上します。
 
 # 目次
 
@@ -112,6 +112,7 @@ configureオプションに--with-jitしてジャストインコンパイルを�
 インタプリタが必要な場合は
 `--with-interpreter`オプションを`./configure`に追加してください。iclover2という実行ファイル名でインタプリタが入ります。ただし、実行コードは若干遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)
 MethodのJust In Compileが必要になる場合は`--with-jit`オプションを`./configure`に追加してください。
+只今、JITのコードを書き直し中です。--with-jitは付けないでください。
 
 # ライセンス
 GPLです。readlineがGPLなので、それを利用しているclover2もGPLとなっています。
