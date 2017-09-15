@@ -613,9 +613,9 @@ C言語での定数はクラスフィールドとして定義してinitializeク
 <br>
 後参考になるソースとしてはcode/ext.clc, code/ext.cl, ext/hello.cがあります。テストコードですが簡単な拡張ライブラリの書き方として参考になるかと思います。<br>
 <br>
-もう一つの注意点はnative methodはstaticでしか作れない点です。クラスメソッドしか定義出ません。native methodはC言語の関数の薄いラッパーとして定義することを想定しているので。<br>
+もう一つの注意点はnative methodはstaticでしか作れない点です。クラスメソッドしか定義出ません。native methodはC言語の関数の薄いラッパーとして定義することを想定しているためです。一度C言語のラッパーメソッドさえ用意してしまえば、あとはClover2側のクラスでそれを使って処理を書いてしまえばいいという考え方です。<br>
 <br>
-一応ちょっとだけ詳しく書いておきます。まずはC言語でext/hello.cを参考に関数を書いてください。そして、その関数を含むダイナミックライブラリを作ってください。ダイナミックライブラリの作り方はMakefileにダイナミックライブラリを作っているコマンドがあるはずなので、それを参考にしてください。それをnative methodを定義したいクラスのクラスメソッドinitializeでSystem.dlopenでダイナミックライブラリをロードしてSystem.dlsymで関数のポインタを得てdef put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer): static native;メソッドでClover2に登録します。put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer)の引数にはpathは例えばTestAクラスのfun(a:int, b:int)メソッドなら"Test.fun(int,int)"という文字列を渡します。この"Test.fun(int,int)"には空白があってはいけません。引数がない場合は"Test.fun()"などとなります。fun_nameは"Teset_fun"とします。そしてC言語ではTest_funという関数を定義するとクラスのnative methodとして使うことが出来ます。C言語の関数をClover2のメソッドとする登録の仕方はcode/ext.clcを参考にしてください。<br>
+一応ちょっとだけ詳しく書いておきます。まずはC言語でext/hello.cを参考に関数を書いてください。そして、その関数を含むダイナミックライブラリを作ってください。ダイナミックライブラリの作り方はMakefileにダイナミックライブラリを作っているコマンドがあるはずなので、それを参考にしてください。それをnative methodを定義したいクラスのクラスメソッドinitializeのなかで、まず、System.dlopenでダイナミックライブラリをロードします。そしてSystem.dlsymで関数のポインタを得ます。得た関数のポインタをdef put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer): static native;メソッドでClover2に登録します。put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer)の引数のpathは例えばTestAクラスのfun(a:int, b:int)メソッドなら"Test.fun(int,int)"という文字列を渡します。この"Test.fun(int,int)"には空白があってはいけません。引数がない場合は"Test.fun()"などとなります。2番めの引数のfun_nameは"Teset_fun"とします。そしてC言語ではTest_funという関数を定義すると終わりです。C言語の関数をClover2のメソッドとする登録の仕方はcode/ext.clcを参考にしてください。<br>
 <br>
 説明が下手ですみません。詳しくはcode/ext.clc, code/ext.cl, ext/hello.cを見て大まかな書き方を学んで、src/class_system.cでC言語の関数の書き方を学んでくださいしか言えません。申し訳ないです。<br>
 <br>
