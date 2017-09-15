@@ -608,13 +608,13 @@ JITを有効にする場合はconifgureに--with-jitオプションを付けて�
 
 Clover2の拡張ライブラリの作成は結構複雑です。C言語でのソースの書き方はsrc/class_system.cを参考にすればいいと思います。注意点はオブジェクトは必ずスタック上に存在しないといけないということです。そうでないとGCでゴミオブジェクトと判定されて削除されてしまいます。GCが呼び出されるタイミングはオブジェクトを作る関数全般です。この時スペースが無ければGCが呼び出されます。難しいと思いますがsrc/class_system.cを参考に書いてください。<br>
 <br>
-Clover2の拡張ライブラリの作成は複雑ですが、主にC言語の関数の薄いラッパーとして実装することを想定しています。そうすれば、それほど複雑にせずに作成することが出来ます。一応C言語のデータはClover2でも構造体以外は対応するものを用意しています。構造体もポインタである場合はpointer型として扱うと特に問題がないです。問題は構造体を直接使っている場合この場合にはラッパー関数として書くことができません。また気が向いたら対応を考えておきます。C言語での定数はクラスフィールドとして定義してinitializeクラスメソッドで初期化してください。初期化の仕方はsrc/class_system.cやFundamental.clc, String.clc, Container.clcなどが参考になるでしょう。C言語でのマクロはメソッドとして定義してしまえば特に問題がないです。<br>
+Clover2の拡張ライブラリの作成は複雑ですが、主にC言語の関数の薄いラッパーとして実装することを想定しています。そうすれば、それほど複雑にせずに作成することが出来ます。一応C言語のデータはClover2でも構造体以外は対応するものを用意しています。構造体もポインタである場合はpointer型として扱うと特に問題がないです。問題は構造体を直接使っている場合です。この場合にはラッパー関数として書くことができません。また気が向いたら対応を考えておきます。C言語での定数はクラスフィールドとして定義してinitializeクラスメソッドで初期化してください。初期化の仕方はsrc/class_system.cやFundamental.clc, String.clc, Container.clcなどが参考になるでしょう。C言語でのマクロはメソッドとして定義してしまえば特に問題がないです。<br>
 <br>
 後参考になるソースとしてはcode/ext.clc, code/ext.cl, ext/hello.cがあります。テストコードですが簡単な拡張ライブラリの書き方として参考になるかと思います。<br>
 <br>
 もう一つの注意点はnative methodはstaticでしか作れない点です。クラスメソッドしか定義出ません。native methodはC言語の関数の薄いラッパーとして定義することを想定しているので。<br>
 <br>
-一応詳しく書いておきますと、まずはC言語でext/hello.cを参考に関数を書いてください。その関数をlib[クラス名].so.1.0.0とlib[クラス名].soとしてダイナミックライブラリを作ってください。Makefileにダイナミックライブラリを作っているコマンドがあるはずなので、それを参考にしてください。それをnative methodを定義したいクラスのクラスメソッドinitializeでdlopen、dlsymして関数のポインタを得てdef put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer): static native;メソッドでClover2に登録します。put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer)の引数にはpathは例えばTestAのfun(a:int, b:int)クラスメソッドなら"Test.fun(int,int)"という文字列を渡します。この"Test.fun(int,int)"には空白があっては行けません。引数がない場合は"Test.fun()"となります。fun_nameは"Teset_fun"です。そしてC言語ではTest_funという関数を定義するとクラスのnative methodとして使うことが出来ます。<br>
+一応詳しく書いておきます。まずはC言語でext/hello.cを参考に関数を書いてください。その関数をlib[クラス名].so.1.0.0とlib[クラス名].soとしてダイナミックライブラリを作ってください。Makefileにダイナミックライブラリを作っているコマンドがあるはずなので、それを参考にしてください。それをnative methodを定義したいクラスのクラスメソッドinitializeでSystem.dlopen、System.dlsymして関数のポインタを得てdef put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer): static native;メソッドでClover2に登録します。put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer)の引数にはpathは例えばTestAのfun(a:int, b:int)クラスメソッドなら"Test.fun(int,int)"という文字列を渡します。この"Test.fun(int,int)"には空白があっては行けません。引数がない場合は"Test.fun()"となります。fun_nameは"Teset_fun"です。そしてC言語ではTest_funという関数を定義するとクラスのnative methodとして使うことが出来ます。<br>
 <br>
 説明が下手ですみません。詳しくはcode/ext.clc, code/ext.cl, ext/hello.cを見てくださいとしか言えません。申し訳ないです。また気が向いたら詳しく書きます。<br>
 <br>
