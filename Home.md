@@ -1714,18 +1714,15 @@ pointerクラスには加算と減算が使えます。例えばb++とすると
 メソッドの引数となるlambdaオブジェクトを作る場合記述が煩雑になる場合があります。その為糖衣構文が用意されています。以下は同じことを記述したことになります。
 
 > 3.times(lambda() { println("HO!"); });<br>
-<br>
 > 3.times() { println("HO!"); }<br>
 <br>
 > sum := 0; list { 1, 2, 3 }.each(lambda(n:Integer) { sum += n; });<br>
-<br>
 > sum := 0; list { 1, 2, 3 }.each() {|n:Integer| sum + = n }<br>
 <br>
 > list { 1, 2, 3 }.map(lambda(n:Integer):Anonymous { return n.toString(); }<br>
 <br>
 > str := ""; list { 1, 2, 3 }.map(lambda(n:Integer):Anonymous { return n.toString(); }.each(lambda(n:Anonymous) { str.append(n.cast("String")); })<br>
-<br>
-> str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() { str.append(n.cast("String")); }<br>
+> str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() {|n:Anonymous| str.append(n.cast("String")); }<br>
 <br>
 
 # 型推論
