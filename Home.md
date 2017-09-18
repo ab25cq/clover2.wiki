@@ -66,6 +66,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [オープンクラスとincludeとmixin-layersスタイルコーディング](#オープンクラスとincludeとmixin-layersスタイルコーディング)
 * [pointerクラス](#pointerクラス)
 * [lambdaクラス](#lambdaクラス)
+* [lambdaクラスの糖衣構文](#lambdaクラスの糖衣構文)
 * [関数](#関数)<br>
 * [型推論](#型推論)<br>
 * [regexクラス](#regexクラス)
@@ -1708,56 +1709,24 @@ pointerクラスには加算と減算が使えます。例えばb++とすると
 
 += 4ulでbのアドレスに4バイトが加算されています。ポインタの演算の右辺値にはulong型を使います。64bitのPCの場合アドレスは64bitであるulong型のためです。アドレスは不正防止のため、毎回値が違います。昔はアドレスが固定で毎回同じだったため不正なハックの温床であったためです。MS-DOSがデファクトスタンダードだったころは他のプログラム（プロセス）のアドレスにさえアクセスできたため、いくらでも他のプログラムに悪いことができました。まあ、あの頃はパソコンは一部の人の遊びみたいなもんで、今ほどセキュリティにうるさくなかったためです。インターネットが始まりクレジットカード絡みで不正に他人のお金を使ったりできるようになったため、セキュリティも大事になりました。最近はプロセス単位でアドレスは独立しており、他のプログラムのアドレスにはアクセスできない上に、毎回アドレスの値も違うため、不正なプログラムは作りにくくなっています。
 
-# lambdaクラス
+# lambdaクラスの糖衣構文
 
-lambdaとはコードの塊をオブジェクトして扱えるようにしたものです。関数型プログラミング言語ではおなじみの機能です。lambdaにはclosureというものもあり、lambdaは親の変数にアクセスできませんがclosureは親の変数にもアクセスできます。例を見たほうが早いと思います。
+メソッドの引数となるlambdaオブジェクトを作る場合記述が煩雑になる場合があります。その為糖衣構文が用意されています。以下は同じことを記述したことになります。
 
-> &gt; a:lambda(int) = lambda(num:int) {<br>
-> 　　for(i:=0; i&lt;num; i++) {<br>
-> 　　　　println("HO!");<br>
-> 　　}<br>
-> }<br>
-> &gt; a(3)<br>
-> HO!<br>
-> HO!<br>
-> HO!<br>
-
-> &gt; n:int = 3;<br>
-> &gt; b:lambda() = closure() {<br>
-> 　　for(i:=0; i&lt;n; i++) {<br>
-> 　　　　println("HO!");<br>
-> 　　}<br>
-> 　　n = 999;
-> }<br>
-> &gt; b()<br>
-> HO!<br>
-> HO!<br>
-> HO!<br>
-> &gt; n<br>
-> 999<br>
-
-closureはlambdaの一種なので型名はlambdaで書くことになっています。closureのほうは親のnという変数にアクセスできています。また、親の変数を書き換えることも可能です。
-戻り値も作ることができます。以下を見てください。
-
-> &gt; a:lambda(int):int = lambda(n:int):int {<br>
-> 　　return n * 2;<br>
-> }<br>
-> &gt; a(123)<br>
-> 246<br>
-
-lambda(n:int):intでintをnを引数として戻り値がint型のlambdaを作っています。この場合中身は引数の2倍を返すlambdaなのでa(123)とすると246が返されています。
-
-# 関数
-
-> def fun(a:int, b:int):int { return a + b; }<br>
-
-などと定義して
-
-> fun(123, 234)<br>
-
-などと呼びます。
-関数は単なるlamdaオブジェクトをローカル変数に代入しただけのものです。その為ブロックオブジェクトとして扱うことが出来ます。
-メインスクリプトやメソッド定義の中でも関数を作ることが出来ます。型さえ合えばブロックオブジェクトを取る引数にも代入できます。
+> 3.times(lambda() { println("HO!"); });<br>
+<br>
+> 3.times() { println("HO!"); }<br>
+<br>
+> sum := 0; list { 1, 2, 3 }.each(lambda(n:Integer) { sum += n; });<br>
+<br>
+> sum := 0; list { 1, 2, 3 }.each() {|n:Integer| sum + = n }<br>
+<br>
+> list { 1, 2, 3 }.map(lambda(n:Integer):Anonymous { return n.toString(); }<br>
+<br>
+> str := ""; list { 1, 2, 3 }.map(lambda(n:Integer):Anonymous { return n.toString(); }.each(lambda(n:Anonymous) { str.append(n.cast("String")); })<br>
+<br>
+> str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() { str.append(n.cast("String")); }<br>
+<br>
 
 # 型推論
 
