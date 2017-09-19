@@ -1613,7 +1613,6 @@ Commandクラスのメソッドが一つの場合シェルのような記述が�
 
 > &gt; ls -al src/main.c<br>
 > -rw-rw-r--. 1 ab25cq ab25cq 1098  9月 18 08:01 src/main.c<br>
-<br>
 > &gt; vim src/main.c<br>
 
 パイプでつなげる記述はありません。パイプのようなことがしたい場合はls("-al", "src/main.c").less()などと通常のClover2の文法通り記述してください。
