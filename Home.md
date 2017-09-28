@@ -2277,7 +2277,7 @@ cd, fg, jobsなどのシェルのコマンドも入ってます。Commandクラ�
 
 グロブも使えます。
 
-> &gt; egrep main src/*.c<br>
+> &gt; egrep main src/\*.c<br>
 > src/compiler.c:int main(int argc, char** argv)<br>
 > src/interpreter.c:int main(int argc, char** argv)<br>
 > src/main.c:int main(int argc, char** argv, char* const * envp)<br>
