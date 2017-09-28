@@ -753,7 +753,7 @@ printlnは改行付きの出力です。printは改行はしません。printf�
 # 文字列への式の埋め込み
 
 > a:int = 123;<br>
-> b:String = "abc\{a.toString()}def";<br>
+> b:String = "abc\\{a.toString()}def";<br>
 
 のようにします。Path, Regex, Bufferへの式の埋め込みも同様です。
 
