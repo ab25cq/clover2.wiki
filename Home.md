@@ -2288,6 +2288,17 @@ cd, fg, jobsなどのシェルのコマンドも入ってます。Commandクラ�
 
 内部的には全てCommandクラスのメソッドに変換されています。単なる糖衣構文です。
 
+> &gt; echo $HOME<br>
+> /home/ab25cq<br>
+
+環境変数の展開もします。
+
+> &gt; egrep "str str" src/*.c<br>
+> &gt; egrep str\ str src/*.c<br>
+> &gt; egrep 'str str& src/*.c<br>
+
+クォートもあります。
+
 # バッファークラス
 
 Stringクラスは文字列を表すクラスですがバッファークラスはバイト列を表すクラスです。内部的にはpointerオブジェクトにmallocしてメモリを確保しています。使い方は以下です。
