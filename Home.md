@@ -2295,7 +2295,7 @@ cd, fg, jobsなどのシェルのコマンドも入ってます。Commandクラ�
 
 > &gt; egrep "str str" src/*.c<br>
 > &gt; egrep str\ str src/*.c<br>
-> &gt; egrep 'str str& src/*.c<br>
+> &gt; egrep 'str str' src/*.c<br>
 
 クォートもあります。
 
