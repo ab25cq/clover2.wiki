@@ -84,6 +84,9 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 
 # サンプルコード
 
+> "A,B,C".split(/,/) {|str:String| return str.append("X"); }
+{ AX, BX, CX }
+
 # 動作環境
 64bitと32bitのINTELのCPUで動きます。ARMは筆者が環境を持っていないので動くかどうか分かりません。
 あとはコンパイラにclangを使ってください。gccでも動作確認を行ってません。多少のCの知識があればgccでコンパイルさせることは
