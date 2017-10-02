@@ -423,8 +423,8 @@ for文に移ります。
 > def fun2(str:String@Nullable, p:pointer@int[]) {<br>
 > /* 処理 */<br>
 > }<br>
-<br>
-> fun2(null, new int[123]);<br>
+> a := new int[123];<br>
+> fun2(null, &a);<br>
 
 このように使います。
 
