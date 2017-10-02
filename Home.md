@@ -420,7 +420,6 @@ for文に移ります。
 >     return str.append(number.toString());<br>
 > }<br>
 > fun("ABC"@str, 123@number);<br>
-<br>
 > def fun2(str:String@Nullable, p:pointer@int[]) {<br>
 > /* 処理 */<br>
 > }<br>
