@@ -1964,7 +1964,7 @@ lambda式の戻り値がscanの戻り値のListの要素一つ一つになりま
 
 splitにもlambda式を取ることができます。
 
-> &gt; "ABC,DEF,GHI".split(/,/, lambda(match_string:String, group_strings:EqualableList&lt;String&gt;):String {<br>
+> &gt; "ABC,DEF,GHI".split(/,/, lambda(match_string:String):String {<br>
 > 　　return match_string.chars(0).toString();<br>
 > });<br>
 > list {A,D,G}<br>
