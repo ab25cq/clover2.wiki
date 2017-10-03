@@ -2331,7 +2331,7 @@ cd, fg, jobsなどのシェルのコマンドも入ってます。Commandクラ�
 
 > &gt; make &amp;&amp; make install &amp;&amp; make test<br>
 
-&amp;&ampや||などもあります。
+&amp;&amp;や||などもあります。
 
 > &gt; ./configure --with-optimize<br>
 
