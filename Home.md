@@ -39,7 +39,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [動作環境](#動作環境)<br>
 * [依存ライブラリ](#依存ライブラリ)<br>
 * [コンパイル](#コンパイル)<br>
-* [HelloWorld](#HelloWorld)<br>
+* [とりあえず動かしてみよう](#とりあえず動かしてみよう)<br>
 * [ライセンス](#ライセンス)<br>
 * [ソースコード](#ソースコード)<br>
 * [クラスファイルの登録](#クラスファイルの登録)<br>
@@ -142,7 +142,7 @@ MethodのJust In Compileが必要になる場合は`--with-jit`オプション�
 # ライセンス
 GPLです。readlineがGPLなので、それを利用しているclover2もGPLとなっています。
 
-# HelloWorld
+# とりあえず動かしてみよう
 
 > &gt; vim HelloWorld.cl<br>
 > println("HELLO WORLD");<br>
