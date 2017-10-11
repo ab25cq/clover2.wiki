@@ -112,6 +112,10 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 configureオプションに--with-jitしてジャストインタイムコンパイルを有効にする場合はLLVMが必要になります。筆者の環境では3.8です。4.0や5.0で動くかはわかりません。
 
 ubuntuでは
+sudo apt-get install clang
+sudo apt-get libpcre3-dev
+sudo apt-get install ctags
+辺りが必要です。
 
 # コンパイル
 まずはソースコードを入手してください。
