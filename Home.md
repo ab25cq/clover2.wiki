@@ -158,7 +158,7 @@ GPLです。readlineがGPLなので、それを利用しているclover2もGPL�
 > println("HELLO WORLD");<br>
 > }<br>
 > }<br>
-> &gt; cclover2 -class HelloWorld.clc<br>
+> &gt; cclover2 HelloWorld.clc<br>
 > &gt; vim HelloWorld.cl<br>
 > HelloWorld.fun();<br>
 > &gt; cclover2 HelloWorld.cl<br>
@@ -169,8 +169,6 @@ GPLです。readlineがGPLなので、それを利用しているclover2もGPL�
 # ソースコード
 
 clover2のソースコードには2種類あります。一つがクラスを定義したソースファイルで拡張子はclcとしてください。
-もう一つは実行用のソースコードで拡張子はclとしてください。拡張子がclcファイルは`cclover2 -class hoge.clc`とコンパイルして
-拡張子がclファイルのファイルは`cclover2 hoge.cl`とコンパイルします。例えば
 <br>
 > &gt; vim HelloWorld.clc<br>
 > class HelloWorld {<br>
@@ -178,7 +176,7 @@ clover2のソースコードには2種類あります。一つがクラスを定
 > 　　　　println("HELLO WORLD");<br>
 > 　　}<br>
 > }<br>
-> &gt; cclover2 -class HelloWorld.clc<br>
+> &gt; cclover2 HelloWorld.clc<br>
 <br>
 > &gt; vim HelloWorld.cl<br>
 > HelloWorld.printHelloWorld();<br>
@@ -186,7 +184,7 @@ clover2のソースコードには2種類あります。一つがクラスを定
 > &gt; clover2 HelloWorld.clo<br>
 > HELLO WORLD<br>
 
-のようになります。`cclover2 -class HelloWorld.clc`はHelloWorld.clclというクラスファイルを作ります。
+のようになります。`cclover2 HelloWorld.clc`はHelloWorld.clclというクラスファイルを作ります。
 `cclover2 HelloWorld.cl`はHelloWorld.cloという仮想マシン用の実行形式のファイルを作ります。
 実行形式であるHelloWorld.cloを引数にclover2を実行すると実行されます。
 2種類あるので、めんどくさいと思われるかもしれませんが、複雑なアプリケーションを作る場合はclcファイルを編集してクラスを作り
@@ -623,7 +621,7 @@ printfの第二引数にはArray&lt;Object&gt;を取るためです。とりあ�
 前述のとおりStudentクラスの定義はStudent.clcなどとファイル名を付けて保存してください。そのStudentクラスを使うスクリプト本体は
 Student.clなどとしてください。コンパイルは
 
-> &gt; cclover2 -class Student.clc
+> &gt; cclover2 Student.clc
 > &gt; cclover2 Student.cl
 
 とします。コンパイル後はStudent.clclという学生のデータ用のクラスファイルとStudent.cloという仮想マシン上で実行するための
@@ -1775,7 +1773,7 @@ d.clでフィールドが追加されてメソッドが上書きされていま�
 一つ注意点はこの場合コンパイル時に-no-load-fundamental-classesというオプションが必要になることです。
 例えば、StringやHashを機能拡張したソースファイルの名前がMyOwnLibrary2.clcだとすると
 
-> &gt; cclover2 -no-load-fundamental-classses -class MyOwnLibrary2.clc
+> &gt; cclover2 -no-load-fundamental-classses MyOwnLibrary2.clc
 
 とコンパイルします。作られたオリジナルのString.clclなりArray.clclは$HOME/.clover2にコピーしてください。カレントディレクトリに関係なく、そのStringやArrayを使えるようになります。
 
