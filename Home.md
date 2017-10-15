@@ -897,7 +897,7 @@ Tupleは要素の型がそれぞれ違う場合に便利に使えます。他の
 
 Arrayは配列のラッパークラスです。配列にメソッドコールを行うとArrayにboxingされます。
 
-> &gt; a:int[] = { 1, 2, 3 }<br>
+> &gt; a:int[] = [ 1, 2, 3 ]<br>
 > 3 length array of Integer<br>
 > &gt; a.each(lambda(n:Integer) { n.println(); });<br>
 > 1<br>
