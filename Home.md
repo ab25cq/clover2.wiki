@@ -153,10 +153,11 @@ GPLです。readlineがGPLなので、それを利用しているclover2もGPL�
 クラスバージョンでは<br>
 
 > &gt; vim HelloWorld.clc<br>
-> class HelloWorld {<br>
-> 　　　　def fun():static {<br>
-> 　　　　　　　　　println("HELLO WORLD");<br>
-> 　　　　　}<br>
+> class HelloWorld<br> 
+> {<br>
+>　　　　def fun():static {<br>
+> 　　　　println("HELLO WORLD");<br>
+> 　　}<br>
 > }<br>
 > &gt; cclover2 HelloWorld.clc<br>
 > &gt; vim HelloWorld.cl<br>
