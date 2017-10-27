@@ -1771,10 +1771,10 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
 d.clでフィールドが追加されてメソッドが上書きされています。上書きされたshowはメソッドコールのメソッド検索時にd.clのものが優先されます。showの中でinherit();が呼ばれているため、元のc.clのshow()が呼び出されてフィールドは両方のものが表示されます。上書されるメソッドに引数がある場合はinheritに引数をつけてください。<br>
 
 組み込みクラスのStringやHashなどにメソッドやフィールドを追加したい場合はClover2のソースファイルに含まれる。MyOwnLibrary.clcをincludeしてください。このMyOwnLibrary.clcにはFundamental.clc→Container.clc→String.clc→File.clc→Command.clc→MyOwnLibrary.clcの順でレイヤーが重ねられているため、これらのソースファイルも必要です。
-一つ注意点はこの場合コンパイル時に-no-load-fundamental-classesというオプションが必要になることです。
+一つ注意点はこの場合コンパイル時に-coreというオプションが必要になることです。
 例えば、StringやHashを機能拡張したソースファイルの名前がMyOwnLibrary2.clcだとすると
 
-> &gt; cclover2 -no-load-fundamental-classses MyOwnLibrary2.clc
+> &gt; cclover2 -core MyOwnLibrary2.clc
 
 とコンパイルします。作られたオリジナルのString.clclなりArray.clclは$HOME/.clover2にコピーしてください。カレントディレクトリに関係なく、そのStringやArrayを使えるようになります。
 
