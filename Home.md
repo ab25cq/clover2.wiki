@@ -1593,7 +1593,7 @@ Javaと同じでnew T()はできません。Tはインターフェースなの�
 
 # メソッドジェネリクス
 
-> def <T:Object, R:AnInterface> method(a:T, b:R):List<T> {<br>
+> def <T:Object, R:AnInterface> method(a:T, b:R):List&lt;T&gt; {<br>
 > }<br>
 
 のように定義します。戻り値の型は引数の型によって変化します。
