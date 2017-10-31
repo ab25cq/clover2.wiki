@@ -1078,7 +1078,7 @@ Anonymousクラスはどんな型のクラスも代入することができる�
 
 > a:List&lt;String&gt; = list { 1, 2, 3 }.map() {|n:Integer| reutrn n.toString() }<br>
 
-まあ、これが通って当たり前ですね。KotlinのList.mpaの定義を参考にしてます。内部的にはmethod genericsが使われています。詳しくはContainer.clcの<br>
+まあ、これが通って当たり前ですね。KotlinのList.mpaの定義を参考にしてます。内部的にはmethod genericsが使われています。詳しくはContainer.clcのList.mapの定義を見てください。<br>
 ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー<br>
 
 selectは各要素である条件を満たすものを選んで新たなリストを作ります。
