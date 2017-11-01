@@ -1917,6 +1917,10 @@ str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.
 <br>
 Ruby風の書き方となっております。最後の引数にブロックを取るメソッドはこのように記述できます。
 
+この場合メソッドの()は省略することができます。
+
+> 3.times {|n:Integer| println(n.toString()) }<br>
+
 # 型推論
 
 Cloverの型推論にはローカル変数の型推論、ブロックオブジェクトへの型推論の2種類があります。まずはローカル変数の型推論です。
