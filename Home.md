@@ -1510,16 +1510,16 @@ Objectクラスは空のインターフェースです。そのため、どの�
 > 　　def initialize() {}<br>
 > 　　def show() {<br>
 >  　　println("HELLO delegate");<br>
->  }<br>
->  def get():int {<br>
+> 　　}<br>
+> 　　def get():int {<br>
 >　　　　　　return 123;<br>
 > 　　}<br>
 > }<br>
 
 > class ClassA<br>
 > {<br>
->   b:delegate ClassB;<br>
->   def initialize() { self.b = new ClassB() }<br>
+> 　　　　b:delegate ClassB;<br>
+>　　  def initialize() { self.b = new ClassB() }<br>
 > }<br>
 
 > a := new ClassA();<br>
