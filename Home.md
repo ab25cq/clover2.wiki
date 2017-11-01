@@ -82,6 +82,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [lambdaクラスの糖衣構文](#lambdaクラスの糖衣構文)
 * [関数](#関数)<br>
 * [型推論](#型推論)<br>
+* [return文の省略](#return文の省略)<br>
 * [regexクラス](#regexクラス)
 * [ファイルクラス](#ファイルクラス)
 * [パスクラス](#パスクラス)
@@ -1933,6 +1934,19 @@ Cloverの型推論にはローカル変数の型推論、ブロックオブジ�
 > a:lambda(int,int):int = lambda (a:int, b:int) { return a + b }<br>
 
 returnされた型に応じてブロックオブジェクトの戻り値の型が決定されます。（戻り値の:intを省略できる)<br>
+
+# return文の省略
+
+メソッドのreturn文は省略することが出来ます。最後に実行された値がreturnされます。
+lambdaのreutrn文も戻り値の型を明示した場合は省略することができます。
+
+> def get():int { 123 }<br>
+
+getは123を返します。
+
+> a:lambda():int = lambda(): int { 123 }<br>
+
+a()は123を返します。ただしlambda()の後のintを省略した場合はlambdaの戻り値の方が特定できないためreturn 123とする必要があります。
 
 # regexクラス
 
