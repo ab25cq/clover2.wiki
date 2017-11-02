@@ -1919,7 +1919,7 @@ Ruby風の書き方となっております。最後の引数にブロックを�
 
 この場合メソッドの()は省略することができます。
 
-> 3.times {|n:Integer| println(n.toString()) }<br>
+> list { 1,2,3}.each {|n:Integer| println(n.toString()) }<br>
 
 # 型推論
 
