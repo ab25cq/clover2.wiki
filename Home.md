@@ -1466,7 +1466,7 @@ nullに変換します。インタプリタで戻り値の表示を抑制した�
 
 > interface MyInterface2<br> 
 > {<br>
-> 　　def equals(right:Self);<br>
+> 　　def equals(right:Self):bool;<br>
 > }<br>
 
 このインターフェスは以下の様に実装します。
@@ -1477,7 +1477,7 @@ nullに変換します。インタプリタで戻り値の表示を抑制した�
 > 　　def initialize(value:int) {<br>
 > 　　　　self.value = value;<br>
 > 　　}<br>
-> 　　def equals(right:MyClassA) {<br>
+> 　　def equals(right:MyClassA):bool {<br>
 > 　　　　return self.value == right.value;<br>
 > 　　}<br>
 > }<br>
