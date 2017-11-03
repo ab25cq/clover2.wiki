@@ -1950,7 +1950,7 @@ getは123を返します。
 
 > a:lambda():int = lambda(): int { 123 }<br>
 
-a()は123を返します。ただしlambda()の後のintを省略した場合はlambdaの戻り値の方が特定できないためreturn 123とする必要があります。
+a()は123を返します。ただしlambda()の後のintを省略した場合はlambdaの戻り値の型が特定できないためreturn 123とする必要があります。
 
 # regexクラス
 
