@@ -83,6 +83,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 * [関数](#関数)<br>
 * [型推論](#型推論)<br>
 * [return文の省略](#return文の省略)<br>
+* [メソッドブロックの型推論](#メソッドブロックの型推論)<br>
 * [regexクラス](#regexクラス)
 * [ファイルクラス](#ファイルクラス)
 * [パスクラス](#パスクラス)
@@ -1239,6 +1240,7 @@ equalsで値が同一か比較することができます。TupleのGenericsで�
 
 以上でコレクションは終わりです。
 
+後からの追加ですがsortable_list{1,2,3}はslist{1,2,3}, equalable_list{1,2,3}はelist{1,2,3},sortalbe_array{1,2,3}はsarray{1,2,3}, equalable_array{1,2,3}はearray{1,2,3}と省略して宣言することができます。
 
 # boxingとunboxing
 
@@ -1948,9 +1950,22 @@ lambdaのreutrn文も戻り値の型を明示した場合は省略すること�
 
 getは123を返します。
 
-> a:lambda():int = lambda(): int { 123 }<br>
+> a:lambda():int = lambda() { 123 }<br>
 
-a()は123を返します。ただしlambda()の後のintを省略した場合はlambdaの戻り値の型が特定できないためreturn 123とする必要があります。
+a()は123を返します。
+
+#メソッドブロックの型推論
+
+メソッドブロックでは引数と戻り値を省略できます。引数はit,it2,it3,....として宣言されます。
+
+> slist{1,2,3}.each { it.toString().println() }<br>
+1<br>
+2<br>
+3<br>
+
+> a:SortableList<String> = slist{1,2,3}.map { it.toString() }<br>
+
+となります。
 
 # regexクラス
 
