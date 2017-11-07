@@ -42,6 +42,7 @@
     * [糖衣構文](syntax#糖衣構文)
         * [文字列への式の埋め込み](syntax#文字列への式の埋め込み)
         * [lambdaクラスの糖衣構文](syntax#lambdaクラスの糖衣構文)
+        * [return文の省略](syntax#return文の省略)
 
 * [型推論](typing)<br>
     * [型推論](typing#型推論)<br>
