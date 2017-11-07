@@ -35,7 +35,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 
 9.メソッドブロックで引数や戻り値の型推論を行います。以下のようなコードが動きます。
 
-> &gt; a:SortableList<String> = slist{1,2,3}.map { it.toString(); }<br>
+> &gt; a:SortableList&lt;String&gt; = slist{1,2,3}.map { it.toString(); }<br>
 
 # 目次
 
