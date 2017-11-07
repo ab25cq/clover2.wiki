@@ -858,12 +858,12 @@ Javaと同じでnew T()はできません。Tはインターフェースなの�
 
 メソッドの引数となるlambdaオブジェクトを作る場合記述が煩雑になる場合があります。その為糖衣構文が用意されています。以下の様に書きます。
 
-3.times() { println("HO!"); };<br>
-<br>
-sum := 0; list { 1, 2, 3 }.each() {|n:Integer| sum + = n }<br>
-<br>
-str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() {|n:Anonymous| str.append(n.cast("String")); }<br>
-<br>
+> 3.times() { println("HO!"); };<br>
+> <br>
+> sum := 0; list { 1, 2, 3 }.each() {|n:Integer| sum + = n }<br>
+> <br>
+> str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() {|n:Anonymous| str.append(n.cast("String")); }<br>
+
 Ruby風の書き方となっております。最後の引数にブロックを取るメソッドはこのように記述できます。
 
 この場合メソッドの()は省略することができます。
