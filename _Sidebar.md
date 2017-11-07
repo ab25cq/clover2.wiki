@@ -37,7 +37,6 @@
     * [モジュール](syntax#モジュール)
     * [ジェネリクス](syntax#ジェネリクス)
     * [メソッドジェネリクス](syntax#メソッドジェネリクス)
-    * [オープンクラスとincludeとmixin-layersスタイルコーディング](syntax#オープンクラスとincludeとmixin-layersスタイルコーディング)
     * [関数](syntax#関数)<br>
     * [糖衣構文](syntax#糖衣構文)
         * [文字列への式の埋め込み](syntax#文字列への式の埋め込み)
