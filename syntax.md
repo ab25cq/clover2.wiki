@@ -495,7 +495,10 @@ ubyte → UByte<br>
 short → Short<br>
 ushort → UShort<br>
 long → Long<br>
-ulong →
+ulong →　ULong<br>
+float → Float<br>
+double →　Double<br>
+pointer →<br>
 
 ## プリミティブ型とスペシャルフィールド
 
