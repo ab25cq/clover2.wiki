@@ -124,17 +124,3 @@ printlnは改行付きの出力です。printは改行はしません。printf�
 
 <br>
 文字列はプリミティブ型じゃないため、メソッドしか受け取りません。演算子の対象にすることはできません。
-
-# 文字列への式の埋め込み
-
-> a:int = 123;<br>
-> b:String = "abc\\{a.toString()}def";<br>
-
-のようにします。Path, Regex, Bufferへの式の埋め込みも同様です。
-
-追記。toString()は省略できるようになりました。
-
-> a:int = 123;<br>
-> b:String = "abc\\{a}def";<br>
-
-は上記と同等のコードです。
