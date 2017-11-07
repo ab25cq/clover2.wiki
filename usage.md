@@ -2,46 +2,46 @@
 
 ## HELLO WORLD
 
-> &gt; vim HelloWorld.cl<br>
-> println("HELLO WORLD");<br>
-> &gt; cclover2 HelloWorld.cl<br>
-> &gt; clover2 HelloWorld.clo<br>
-> HELLO WORLD<br>
+    > vim HelloWorld.cl
+    println("HELLO WORLD");
+    > cclover2 HelloWorld.cl
+    > clover2 HelloWorld.clo
+    HELLO WORLD
 
-クラスバージョンでは<br>
+クラスバージョンでは
 
-> &gt; vim HelloWorld.clc<br>
-> class HelloWorld<br> 
-> {<br>
->　   def fun():static {<br>
-> 　　　　  println("HELLO WORLD");<br>
-> 　　  }<br>
-> }<br>
-> &gt; cclover2 HelloWorld.clc<br>
-> &gt; vim HelloWorld.cl<br>
-> HelloWorld.fun();<br>
-> &gt; cclover2 HelloWorld.cl<br>
-> &gt; clover2 HelloWorld.clo<br>
+    > vim HelloWorld.clc
+    class HelloWorld 
+    {
+        def fun():static {
+            println("HELLO WORLD");
+        }
+    }
+    > cclover2 HelloWorld.clc
+    > vim HelloWorld.cl
+    HelloWorld.fun();
+    > cclover2 HelloWorld.cl
+    > clover2 HelloWorld.clo
 
 です。
 
 ## ソースコード
 
 clover2のソースコードには2種類あります。一つがクラスを定義したソースファイルで拡張子はclcとしてください。
-<br>
-> &gt; vim HelloWorld.clc<br>
-> class HelloWorld {<br>
-> 　　def printHelloWorld(): static {<br>
-> 　　　　println("HELLO WORLD");<br>
-> 　　}<br>
-> }<br>
-> &gt; cclover2 HelloWorld.clc<br>
-<br>
-> &gt; vim HelloWorld.cl<br>
-> HelloWorld.printHelloWorld();<br>
-> &gt; cclover2 HelloWorld.cl<br>
-> &gt; clover2 HelloWorld.clo<br>
-> HELLO WORLD<br>
+
+    > vim HelloWorld.clc
+    class HelloWorld {
+        def printHelloWorld(): static {
+            println("HELLO WORLD");
+        }
+    }
+    > cclover2 HelloWorld.clc
+
+    > vim HelloWorld.cl
+    HelloWorld.printHelloWorld();
+    > cclover2 HelloWorld.cl
+    > clover2 HelloWorld.clo
+    HELLO WORLD
 
 のようになります。`cclover2 HelloWorld.clc`はHelloWorld.clclというクラスファイルを作ります。
 `cclover2 HelloWorld.cl`はHelloWorld.cloという仮想マシン用の実行形式のファイルを作ります。
@@ -50,12 +50,12 @@ clover2のソースコードには2種類あります。一つがクラスを定
 簡単なスクリプトを作りたいときはclファイルだけ編集することを想定してます。
 なので、この例でいえば単にHELLO WORLDしたいだけなので
 
-> &gt; vim HelloWorld.cl<br>
-> println("HELLO WORLD");<br>
-<br>
-> &gt; cclover2 HelloWorld.cl<br>
-> &gt; clover2 HelloWorld.clo<br>
-> HELLO WORLD<br>
+    > vim HelloWorld.cl
+    println("HELLO WORLD");
+
+    > cclover2 HelloWorld.cl
+    > clover2 HelloWorld.clo
+    HELLO WORLD
 
 で大丈夫です。
 
@@ -63,58 +63,58 @@ clover2のソースコードには2種類あります。一つがクラスを定
 
 Clover2はオープンクラスなのでクラスの定義後フィールドやメソッドを追加することができます。やり方は単に元のクラスが定義されたソースファイルをincludeして、クラスを定義するだけです。
 
-> &gt; vim("a.cl");<br>
-> class ClassA<br>
-> {<br>
-> 　　field1:int;<br>
-> 　　def initialize(value1:int) {<br>
-> 　　　　self.field1 = value1;<br>
-> 　　}<br>
-> 　　def setField1(value:int) {<br>
-> 　　　　self.field1 = value;<br>
-> 　　}<br>
-> }<br>
-> &gt; vim("b.cl");<br>
-> include "a.cl"<br>
-> class ClassA<br>
-> {<br>
-> 　　field2:String;<br>
-> 　　def initialize(value1:int, value2:String) {<br>
-> 　　　　self.field1 = value1;<br>
-> 　　　　self.field2 = value2;<br>
-> 　　}<br>
-> 　　def setField2(value:String) {<br>
-> 　　　　self.field2 = value;<br>
-> 　　}<br>
-> }<br>
+    > vim("a.cl");
+    class ClassA
+    {
+        field1:int;
+        def initialize(value1:int) {
+            self.field1 = value1;
+        }
+        def setField1(value:int) {
+            self.field1 = value;
+        }
+    }
+    > vim("b.cl");
+    include "a.cl"
+    class ClassA
+    {
+        field2:String;
+        def initialize(value1:int, value2:String) {
+            self.field1 = value1;
+            self.field2 = value2;
+        }
+        def setField2(value:String) {
+            self.field2 = value;
+        }
+    }
 
 これでClassAにはフィールドがfield1とfield2がありメソッドはsetField1とsetField2があるようになります。コンパイルはこの場合はb.clだけで大丈夫です。もし、a.clにb.clで定義されていないクラスがある場合はa.clのコンパイルも必要です。同名のメソッドがある場合後ろに定義されたメソッドが優先されます。その時、inherit(...)でひとつ前の定義のメソッドを呼び出すことができます。うまく使うとmixin-layersというレイヤーを重ねるようにコーディングするスタイルでプログラムが書けます。
 
-> &gt; vim("c.cl")<br>
-> class ClassB<br>
-> {<br>
-> 　　field1:int;<br>
-> 　　def initialize(value1:int) { <br>
-> 　　　　self.field1 = value1;<br>
-> 　　}<br>
-> 　　def show() {<br>
-> 　　　　self.field1.toString().println();<br>
-> 　　}<br>
-> }<br>
-> &gt; vim("d.cl")<br>
-> include "c.cl"<br>
-> class ClassB<br>
-> {<br>
-> 　　field2:String;<br>
-> 　　def initialize(value1:int, value2:String) {<br>
-> 　　　　self.field1 = value1;<br>
-> 　　　　self.field2 = value2;<br>
-> 　　}<br>
-> 　　def show() {<br>
-> 　　　　inherit();<br>
-> 　　　　self.field2.println();<br>
-> 　　}<br>
-> }<br>
+    > vim("c.cl")
+    class ClassB
+    {
+        field1:int;
+        def initialize(value1:int) { 
+            self.field1 = value1;
+        }
+        def show() {
+            self.field1.toString().println();
+        }
+    }
+    > vim("d.cl")
+    include "c.cl"
+    class ClassB
+    {
+        field2:String;
+        def initialize(value1:int, value2:String) {
+            self.field1 = value1;
+            self.field2 = value2;
+        }
+        def show() {
+            inherit();
+            self.field2.println();
+        }
+    }
 
 d.clでフィールドが追加されてメソッドが上書きされています。上書きされたshowはメソッドコールのメソッド検索時にd.clのものが優先されます。showの中でinherit();が呼ばれているため、元のc.clのshow()が呼び出されてフィールドは両方のものが表示されます。上書されるメソッドに引数がある場合はinheritに引数をつけてください。<br>
 
@@ -122,7 +122,9 @@ d.clでフィールドが追加されてメソッドが上書きされていま�
 一つ注意点はこの場合コンパイル時に-coreというオプションが必要になることです。
 例えば、StringやHashを機能拡張したソースファイルの名前がMyOwnLibrary2.clcだとすると
 
-> &gt; cclover2 -core MyOwnLibrary2.clc
+````
+> cclover2 -core MyOwnLibrary2.clc
+````
 
 とコンパイルします。作られたオリジナルのString.clclなりArray.clclは$HOME/.clover2にコピーしてください。カレントディレクトリに関係なく、そのStringやArrayを使えるようになります。
 
