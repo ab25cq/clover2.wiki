@@ -19,8 +19,8 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 5. オープンクラスです。組み込みのクラスを含む全てのクラスに後からメソッドやフィールドを追加することができます。同名のメソッドを定義することができ、mixin-layersスタイルのような差分プログラミングをすることができます。
 6. インタプリタもあります。外部コマンドも簡単に実行でき、clover2のメソッドとも簡単に混ぜることができます。
 
-> &gt; ls().grep("main.c").toString().scan(/./).join("+").toCommand().less()<br>
-> m+a+i+n+.+c<br>
+    > ls().grep("main.c").toString().scan(/./).join("+").toCommand().less()
+    > m+a+i+n+.+c
 
 とless外部コマンドで表示される。
 メソッド名や外部コマンド名、ファイル名の補完もされます。JavaのIDEやPowerShellと同じく文脈に沿った補完を行います。
@@ -29,25 +29,25 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 
 8. シェルのような記述もできREPLをシェルの代わりに使うことができます。補完もシェルと同等の機能があります。ジョブコントロールも行うためfgやjobsなども動きます。ただしシェルよりは機能は限定的です。
 
-> &gt; ls -al | less<br>
-> &gt; egrep str src/*.c<br>
-> &gt; make && make install && make test<br>
-> &gt; ./configure --prefix=$HOME --with-optimize --with-interpreter<br>
+    > ls -al | less
+    > egrep str src/*.c
+    > make && make install && make test
+    > ./configure --prefix=$HOME --with-optimize --with-interpreter
 
 9. メソッドブロックの型推論が出来ます。以下のようなコードが動きます。
 
-> &gt; a:SortableList&lt;String&gt; = slist{1,2,3}.map { it.toString() }<br>
+    > a:SortableList<String> = slist{1,2,3}.map { it.toString() }
 
 
 # サンプルコード
 
-> &gt; "A,B,C".split(/,/) {it.append("X"); }<br>
-> { AX, BX, CX }
+    "A,B,C".split(/,/) {it.append("X"); }
+    { AX, BX, CX }
 
-> &gt; slist{1,2,3}.each {it.toString().printf("[%s]\n"); }<br>
-[1]<br>
-[2]<br>
-[3]<br>
+    slist{1,2,3}.each {it.toString().printf("[%s]\n"); }
+    [1]
+    [2]
+    [3]
 
 # 動作環境
 
@@ -72,27 +72,35 @@ Fedoraでしたら、ライブラリ名-develが開発版になります。Debia
 configureオプションに--with-jitしてジャストインタイムコンパイルを有効にする場合はLLVMが必要になります。筆者の環境では3.8です。4.0や5.0で動くかはわかりません。
 
 ubuntuでは
-sudo apt-get install clang<br>
-sudo apt-get libpcre3-dev<br>
+
+    sudo apt-get install clang
+    sudo apt-get libpcre3-dev
+
 辺りが必要です。
 
 ## コンパイル
 
 まずはソースコードを入手してください。
 
-`git clone https://github.com/ab25cq/clover2.git`
+    git clone https://github.com/ab25cq/clover2.git
 
 で入手することができます。
-`cd clover2`
+
+    cd clover2
+
 として
-`./configure --prefix=$HOME --with-optimize`
-`make`
-`make install`
+
+    ./configure --prefix=$HOME --with-optimize
+    make
+    make install
+
 としてください。~/bin/にcclover2やclover2が入ると思います。
 もし管理者権限をお持ちならば
-`./configure --with-optimize`
-`make `
-`sudo make install`
+
+    ./configure --with-optimize
+    make
+    sudo make install
+
 としてください。/usr/local/binにcclover2やclover2が入ります。
 インタプリタが必要な場合は
 `--with-interpreter`オプションを`./configure`に追加してください。iclover2という実行ファイル名でインタプリタが入ります。ただし、実行コードは微妙に遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)。正直誤差の範囲だと思いますが。
