@@ -33,6 +33,10 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 > &gt; make && make install && make test<br>
 > &gt; ./configure --prefix=$HOME --with-optimize --with-interpreter<br>
 
+9.メソッドブロックで引数や戻り値の型推論を行います。以下のようなコードが動きます。
+
+> &gt; a:SortableList<String> = slist{1,2,3}.map { it.toString(); }<br>
+
 # 目次
 
 * [サンプルコード](#サンプルコード)<br>
