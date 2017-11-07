@@ -44,7 +44,7 @@
         * [lambdaクラスの糖衣構文](syntax#lambdaクラスの糖衣構文)
 
 * [型推論](typing)<br>
-    * [return文の省略](typing#return文の省略)<br>
+    * [型推論](typing#型推論)<br>
     * [メソッドブロックの型推論](typing#メソッドブロックの型推論)<br>
 
 * [ライブラリリファレンス](libraries)
