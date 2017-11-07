@@ -103,8 +103,8 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 
 # サンプルコード
 
-> &gt; "A,B,C".split(/,/) {|str:String| return str.append("X"); }<br>
-> { AX, BX, CX }
+> &gt; "A,B,C".split(/,/) { it.append("X"); }<br>
+> { AX, BX, CX }<br>
 
 # 動作環境
 64bitと32bitのINTELのCPUで動きます。ARMは筆者が環境を持っていないので動くかどうか分かりません。
