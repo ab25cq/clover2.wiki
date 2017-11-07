@@ -946,7 +946,7 @@ Ruby風の書き方となっております。最後の引数にブロックを�
 
 のようにします。Path, Regex, Bufferへの式の埋め込みも同様です。
 
-追記。toString()は省略できるようになりました。
+`toString()` は省略できます:
 
     a:int = 123;
     b:String = "abc\\{a}def";
