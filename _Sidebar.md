@@ -12,6 +12,7 @@
 * [使い方](usage)<br>
     * [HELLO WORLD](usage#hello-world)<br>
     * [ソースコード](usage#ソースコード)<br>
+    * [オープンクラスとincludeとmixin-layersスタイルコーディング](usage#オープンクラスとincludeとmixin-layersスタイルコーディング)
     * [クラスファイルの登録](usage#クラスファイルの登録)<br>
 
 * [構文](syntax)
