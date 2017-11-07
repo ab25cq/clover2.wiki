@@ -28,6 +28,7 @@
     * [アノテーション](syntax#アノテーション)
     * [プリミティブクラス](syntax#プリミティブクラス)
         * [数の表現](syntax#数の表現)
+    * [配列](syntax#配列)
     * [クラス](syntax#クラス)
     * [クラスフィールドとクラスメソッド](syntax#クラスフィールドとクラスメソッド)
     * [boxingとunboxing](syntax#boxingとunboxing)
@@ -62,7 +63,6 @@
     * [パスクラス](path)
     * [ディレクトリクラス](directory)
     * [バッファークラス](buffer)
-    * [配列](array)
     * [コンテナライブラリ](collection)
 
 * [高度な使い方](usage2)
