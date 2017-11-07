@@ -34,10 +34,14 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 > &gt; make && make install && make test<br>
 > &gt; ./configure --prefix=$HOME --with-optimize --with-interpreter<br>
 
+9. メソッドブロックの型推論が出来ます。以下のようなコードが動きます。
+
+> &gt; a:SortableList<String> = slist{1,2,3}.map { it.toString() }<br>
+
 
 # サンプルコード
 
-> &gt; "A,B,C".split(/,/) {|str:String| return str.append("X"); }<br>
+> &gt; "A,B,C".split(/,/) {it.append("X"); }<br>
 > { AX, BX, CX }
 
 # 動作環境
