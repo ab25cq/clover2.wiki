@@ -870,6 +870,20 @@ Ruby風の書き方となっております。最後の引数にブロックを�
 
 > list { 1,2,3}.each {|n:Integer| println(n.toString()) }<br>
 
+# 文字列への式の埋め込み
+
+> a:int = 123;<br>
+> b:String = "abc\\{a.toString()}def";<br>
+
+のようにします。Path, Regex, Bufferへの式の埋め込みも同様です。
+
+追記。toString()は省略できるようになりました。
+
+> a:int = 123;<br>
+> b:String = "abc\\{a}def";<br>
+
+は上記と同等のコードです。
+
 ### return文の省略
 
 メソッドのreturn文は省略することが出来ます。最後に実行された値がreturnされます。
