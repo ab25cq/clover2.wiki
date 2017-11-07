@@ -11,11 +11,13 @@ C言語での定数はクラスフィールドとして定義してinitializeク
 
 一応ちょっとだけ詳しく書いておきます。まずはC言語でext/hello.cを参考に関数を書いてください。そして、その関数を含むダイナミックライブラリを作ってください。ダイナミックライブラリの作り方はMakefileにダイナミックライブラリを作っているコマンドがあるはずなので、それを参考にしてください。それをnative methodを定義したいクラスのクラスメソッドinitializeのなかで、System.dlopenを使ってロードします。そしてSystem.dlsymで関数のポインタを得ます。得た関数のポインタを
 
-    def put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer): static native;
+    def put_fun_to_hash_for_native_method(
+        path:String, fun_name:String, native_method:pointer): static native;
 
 メソッドでClover2に登録します。
 
-    put_fun_to_hash_for_native_method(path:String, fun_name:String, native_method:pointer)
+    put_fun_to_hash_for_native_method(
+        path:String, fun_name:String, native_method:pointer)
 
 の引数のpathは例えばTestAクラスのfun(a:int, b:int)メソッドなら"Test.fun(int,int)"という文字列を渡します。この"Test.fun(int,int)"には空白があってはいけません。引数がない場合は"Test.fun()"などとなります。2番めの引数のfun_nameは"Teset_fun"とします。そしてC言語ではTest_funという関数を定義すると終わりです。C言語の関数をClover2のメソッドとする登録の仕方はext.clcを参考にしてください。
 
