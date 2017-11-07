@@ -7,7 +7,7 @@
     * [インストール](Home#インストール)
         * [依存ライブラリ](Home#依存ライブラリ)<br>
         * [コンパイル](Home#コンパイル)<br>
-    * [リリースノート](リリースノート)<br>
+    * [リリースノート](release_note)<br>
 
 * [使い方](usage)<br>
     * [HELLO WORLD](usage#hello-world)<br>
