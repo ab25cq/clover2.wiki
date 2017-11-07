@@ -1,0 +1,886 @@
+# 構文
+
+## フリーフォーマット
+
+clover2はフリーフォーマットです。特に改行や空白には意味がありません。自由に改行や空白を入れてください。
+
+## 変数と関数について
+
+変数とはデータの入れ物です。アセンブラというコンピュータが直接理解できる機械語レベルではメモリを表します。
+コンピュータとはもともと人間の知能を模すため作られたものですが（子供がいなかったイギリスのバベッジ夫妻が考えました）
+人間にも記憶があるようにコンピュータにも記憶する場所があります。機械語レベルではメモリがそれを表します。
+メモリとは記憶を格納するための場所でアドレスという番地（住所みたいなもの）に1か0かが格納されています。
+1か0かが格納できればメモリと呼べます。今は電子的に1か0かを格納していますが、最初は歯車で表していたそうです。
+変数はこのメモリのようにデータを記憶する場所で例えば
+
+> a:int = 256;<br>
+
+とclover2では書きますが、この場合aという名前の変数に256という数値が格納されます。
+機械語レベルではaはある番地(8bitのコンピュータの場合16進数でいえば0x0000から始まり0xFFFFで終わります。)の別名で
+そこに256という数値が格納されます。人間でいうとaという名前に256という数値を記憶するようなものです。
+メモリは1か0かしか格納できないのですが、256は16進数では0xFFで2進数でいえば11111111で1か0かでも表現することができます。
+intというのはデータの型で簡単にいうとデータの種類のことです。例えば文字列の場合
+
+> b:String = "ABC"<br>
+
+などと書き、文字列データ"ABC"をbという変数に格納します（記憶します）。
+記憶すると何がうれしいかというとデータを処理するときに統一的に処理することができます。
+例を出す前に関数のことも説明しておきます。関数とは手続きの単位です。ある定型処理に名前を付けて何度も使いまわしてやろうというものです。
+例えば
+
+> def show(name:String, age:int) {<br>
+> 　　println(name);<br>
+> 　　println(age.toString());<br>
+> }<br>
+
+と関数を定義すると
+
+> show("Daisuke Minato", 39);<br>
+> show("Yuka Minato", 38)<br>
+
+などと呼び出すと一回showを作るだけで別のデータを何度も出力することができます。
+関数には引数を取ることができ、引数は変数に格納されます。
+上の例でいえばnameが第一引数で文字列型、ageが第二引数で数値型を表します。
+printlnは文字列を表示する関数でnameという名前のデータをまず表示しています。
+次にage、年齢を表示しています。.toString()は型変換を行うもので数値型を文字列型に変換しています。
+ここでは深く考えないでください。
+このプログラムの実行結果は
+
+> Daisuke Minato<br>
+> 39<br>
+> Yuka Minato<br>
+> 38<br>
+
+です。プログラムはこのように変数と関数で出来上がっていています。このようなプログラミング方法を構造化プログラミングと呼びます。
+その前は関数がなく、機械語を直接書いて上から下に処理する方式がとられていました。僕も最初はそのような言語から
+プログラムを覚えました。最近の言語は構造化プログラミングが最低条件でもっと新しいパラダイムが出ています。
+それがオブジェクト指向でclover2はオブジェクト指向言語です。
+オブジェクト指向は関数やデータをクラスという一つまとめにして扱おうという考え方でできています。
+あるデータというのは密接な関係をもつ関数が必ずあります。そのため、それをクラスでまとめてしまって
+プログラムを書きやすくしたり読みやすくしようというものです。
+
+## 条件分岐と演算子
+
+変数には値が格納できると説明しましたが、ある値に対して特別な処理を行いたい場合条件分岐を使います。
+
+> age:int = 39;<br>
+> if(age >= 40) {<br>
+> 　　println("40 age over");<br>
+> }<br>
+> elif(age >= 30) {<br>
+> 　　println("30 age over");<br>
+> } <br>
+> else { <br>
+> 　　println("You are young");<br>
+> } <br>
+> println("END");<br>
+
+上記のようにif文を使います。ageという年齢を表す変数に39という数値型を入れてます。
+もしこのageの値が40歳以上なら40 age overと出力されます。
+30歳以上なら30 age overです。それ以外だとYou are youngと表示されます。この場合ageには39が入っているので30 age overと
+表示されるはずです。
+ageの後の>=は比較演算子で左右を比較して左のほうが大きければtrueを返します。もしif文の()の中がtrue(真)なら、そのあとの{}の中身が
+実行されます。{}を実行したあとはelif, elseの部分は飛ばされて最後のprintln("END");の部分が実行されます。
+もし、ageの値が41であれば、40 age overが実行されて、最後のprintln("END");が実行されます。elseはどのif文やelif文がtrueに
+ならない場合(すべてがfalse(偽）の場合)に実行されます。
+比較演算子には以下のものがあります。
+
+> --- 比較演算子 ---<br>
+> 演算子<br>
+> a < b aはbより小さい<br>
+> a <= b aはb以下<br>
+> a > b aはbより大きい<br>
+> a >= b aはb以上<br>
+> a == b aとbは等しい<br>
+> a != b aとbは異なる<br>
+
+次は算術演算子の説明に入ります。算術演算子とは足し算や引き算のことで数値型の変数や値に対して計算を行うことができます。
+
+> age:int = 39 + 10;<br>
+> if(age >= 40) {<br>
+> 　　println("40 age over");<br>
+> }<br>
+> elif(age >= 30) {<br>
+> 　　println("30 age over");<br>
+> } <br>
+> else { <br>
+> 　　println("You are young");<br>
+> } <br>
+> println("END");<br>
+
+上の例をもう一度出してageの39に+ 10しています。そうするとageには49が入り、今度は40 age overが表示されるはずです。
+
+> --- 算術演算子 ---<br>
+> a + b aとbの足し算<br>
+> a - b aからbを引いた結果を返す<br>
+> a * b aとbの掛け算の結果を返す<br>
+> a / b aとbの割り算<br>
+> a % b aをb割り算してあまりの値<br>
+
+ちなみに行末の;はclover2ではあってもなくても大丈夫です。ただC言語とか他の言語の場合、必要になることがあるので
+慣習的に;をつける癖をつけておくほうが無難です。
+
+if文には戻り値があります。以下のようなものです。
+
+> &gt; a: int = if(true) { 123 };<br>
+> 123<br>
+> &gt; a<br>
+> 123<br>
+
+最後に実行された値を返します。
+
+## 論理演算子
+
+if文に2つの条件を付けたい場合などでは論理演算子を使います。
+
+> age:int = 39 + 10;<br>
+> if(age >= 40 && age <= 49) {<br>
+> 　　println("forty (years of age)");<br>
+> }<br>
+> elif(age >= 30 && age <= 39) {<br>
+> 　　println("thirty (years of age)");<br>
+> } <br>
+> else { <br>
+> 　　println("You are young or old");<br>
+> } <br>
+> println("END");<br>
+
+> a && b aとbが共に真の場合「真」<br>
+> a || b aまたはbが真の場合「真」<br>
+> !a aが偽の場合「真」、aが真の場合「偽」<br>
+
+上の例だとage >= 30 && age <=39でage >= 30がtrueかつage <= 39がtrueになると式全体がtrueとなります。
+
+## ビット演算子
+
+ビット演算子はビット単位でデータを操作する演算子です。操作できる型は整数です。
+
+> a & b aとbのビット単位のAND<br>
+> a | b aとbのビット単位のOR<br>
+> a ^ b aとbのビット単位の排他的OR<br>
+> << 左シフト<br>
+> a << b aをbビット分、左へシフト<br>
+> a >> b aをbビット分、右へシフト<br>
+> ~a aの各ビットを反転<br>
+
+ビット演算子はローレベルの整数の処理を行う場合に使われます。あまり最初のうちは使わないでしょう。
+バイナリファイルの処理やフラグの処理に使われます。
+ANDは数値にビットが含まれているかどうかでよく使います。
+ORは数値にビットを含める場合によく使います。
+ビットの反転に&0xFFなどを取ればあるビットをなくすことができます。
+
+## 条件演算子
+
+> a ? b : c aが真ならbが実行、aが偽ならcが実行。<br>
+
+> value:int = 128;<br>
+> a:String = (value == 128?"ABC":"DEF);<br>
+> a.println();<br>
+
+"ABC"が出力されます。
+
+## ループ
+
+ループとはプログラムの流れを制御するためのものです。繰り返し処理を行いたい場合に使われます。
+clover2にはwhile文とfor文があります。とりあえず、例を出します。
+
+> i:int = 1;<br>
+> while(i < 3) {<br>
+> 　　println("HELLO LOOP");<br>
+> 　　i++;<br>
+> }<br>
+> println("END");<br>
+
+このプログラムはまず、変数iに1が入ります。そしてwhile文に入る前にwhile文のi < 3が実行されます。これがtrueなら
+ループの中に入ります。{}の中のことです。そして、println("HELLO LOOP");でHELLO LOOPが実行されます。その後i++で
+iに2が入ります。++とはインクリメント演算子で変数の値をプラス1します。その後はまたループの最初に戻ります。
+i < 3が真ならもう一度ループを実行します。この場合iは2なので、もう一度実行されるでしょう。
+ループの中をもう一度実行すると、こんどはiは3となっているはずです。今度のi < 3はfalseとなるのでループの中は実行されません。
+最後のprintln("END");が実行されます。結局HELLO WORLDが3回表示されて、最後にENDが表示されるということですね。<br>
+for文に移ります。
+
+> for(i:int = 0; i<3; i++) {<br>
+> 　　println("HELLO LOOP");<br>
+> }<br>
+> println("END");<br>
+
+このプログラムの結果はさっきと全く一緒です。HELLO LOOPが3回表示されてENDが最後に表示されます。詳しく追っていくと、まずforの中のi:int = 0;が実行されます。そしてi<3が真ならループの中が実行されます。ループを実行した後はi++が実行されます。そしてi<3がtrueならまたループを実行します。i<3がfalseになったら、ループを抜けます。
+<br>
+ループの中でループを脱出したくなるときはbreak文を使います。僕がよく使うのは無限ループとbreak文です。while文の条件式に条件を明記しないことはあまりよくないと言われますが、僕は無限ループとbreak文のほうが読みやすいプログラムがある場合もあると考えてます。
+
+> i:int = 0;<br>
+> while(true) {<br>
+> 　　if(i == 3) {<br>
+> 　　　　break;<br>
+> 　　}<br>
+> 　　else {<br>
+> 　　　　println("HELLO LOOP");<br>
+> 　　　　i++;<br>
+> 　　}<br>
+> }<br>
+> println("END");<br>
+
+このプログラムも前のループの例と実行結果は全く同じでHELLO LOOPを3回表示して最後にENDを表示して終わります。このプログラムを説明します。まず、iに0が入ります。その後while文の条件式trueにきます。これが真ならループを実行します。もちろんtrueなので何度判定しても真です。if文の条件式i==3が実行されます。iは0なので偽ですのでelseの部分が実行されます。println("HELLO LOOP"); i++;です。iが1になりました。その後はまたwhile文の条件式にきます。trueなので、もう一度ループが実行されます。今度もiは1なのでelse文が実行されます。HELLO LOOPが表示されてiが2になります。そしてまたwhile文の条件式にきます。trueなので、もう一度ループが実行されます。iは2なのでelse文が実行されます。HELLO LOOPが表示されてiが3になります。今度もwhile文はtrueなのでもう一度ループが実行されます。if文のi == 3はtrueなのでif文のブロックが実行されます。break;です。すると今度はwhile文から脱出して、最後のprintln("END");が実行されます。このようにbreakは実行されるとループから脱出します。ちなみにC言語にはcontinue文というのもあるのですが、clover2にはありません。長らくC言語を使ってますが、僕は一度程度しかcontinue文を使ったことがないので、入れませんでした。ほとんどの場合はwhile,for,if,breakでプログラムの流れは制御できると思います。昔は行番号やラベルというものがあり、上から下にプログラムは実行されてループがなく、GOTO文というある特定の行番号へ移動する命令を使って流れを制御していました。現在はGOTO文の代わりにwhile,for,if,breakでプログラムの流れは制御できることが分かりGOTO文と行番号は廃止されてます。C言語にはラベルとgotoがありますが、clover2にはありません。goto文を使いたい場面はないことはないです。ループが2重にも3重にもなっていいて、その一番奥のループから脱出したい場合です。clover2にはgoto文がないので、この場合は困るかもしれません。一応以下のようにフラグを使って多重のループを脱出する方法があるので、そうしてください。
+
+> flg_loop_out:bool = false;<br>
+> value1:int = 128;
+> for(i:int =0; i<3; i++) {<br>
+> 　　for(j:int =0; j<3; j++) {<br>
+> 　　　　for(k:int =0; k<3; k++) {<br>
+> 　　　　　　if(value == 128) {<br>
+> 　　　　　　　　flg_loop_out = true;<br>
+> 　　　　　　　　break;<br>
+> 　　　　　　}<br>
+> 　　　　}<br>
+> 　　　　if(flg_loop_out) {<br>
+> 　　　　　　　break;<br>
+> 　　　　}<br>
+> 　　}<br>
+> 　　if(flg_loop_out) {<br>
+> 　　　　break;<br>
+> 　　}<br>
+> }<br>
+
+ちょっとわかりずらいですがflg_loop_outがtrueになるとすべてのfor文から脱出ができます。
+
+## ブロック
+
+一つの式で幾つかの式を実行したい場合ブロックが便利です。以下のように使います。
+
+> &gt; { println("HELLO"); println("HELLO"); println("HELLO"); }<br>
+> HELLO<br>
+> HELLO<br>
+> HELLO<br>
+
+最後に実行された値がブロックの戻り値です。
+
+> &gt; a: int = { 123 };<br>
+> 123<br>
+> &gt; a<br>
+> 123<br>
+
+## コメント
+
+/\*と\*/で囲まれた部分（複数行可能）がコメントになります。
+あと一行のコメントは#から始まり行末(\n)までです。
+
+> /\*<br>
+>    Output Hello World Program<br>
+> \*/<br>
+> <br>
+> println("HELLO WORLD");       # output HELLO WORLD<br>
+
+コメントは実行されません。コンパイル時に削除されます。
+
+## アノテーション
+
+型名のあととメソッドの引数の後には@をつけることによってアノテーションをつけることが出来ます。
+アノテーションはコメントの一種です。メソッドの引数に分かりやすいようにコメントをつけることが出来ます。
+アノテーションは英数字と_を使うことが出来ます。
+
+> def fun(str:String, number:int) {<br>
+>     return str.append(number.toString());<br>
+> }<br>
+> fun("ABC"@str, 123@number);<br>
+> def fun2(str:String@Nullable, p:pointer@int[]) {<br>
+> /* 処理 */<br>
+> }<br>
+> a := new int[123];<br>
+> fun2(null, &a);<br>
+
+このように使います。
+
+## プリミティブクラス
+
+> byte: 8bit符号付き数値型<br>
+> ubyte: 8bit符号なし数値型<br>
+> short: 16bit符号付き数値型<br>
+> ushort: 16bit符号なし数値型<br>
+> int: 32bit符号付き数値型<br>
+> uint: 32bit符号なし数値型<br>
+> long: 64bit符号付数値型<br>
+> ulong: 64bit符号なし数値型<br>
+
+数値型にはたくさん種類があります。主にデータの大きさによって判別できます。byte型は8bitで扱えるデータの大きさの数値型を扱うことができます。byteは符号付なので-128～127の数値を扱うことができます。ubyteは符号なしの8bitなので0～256の数値を扱うことができます。8bitとは何かというとメモリは1か0しか扱えないと言いましたが、8bitだと、このメモリを8つ使って数値を表現するという意味です。2進数でいうと11111111や01010101など8桁の数値を扱えるということです。ubyteだと最小値は00000000で最大値は11111111なので、これを16進数で表すと0x00から0xFFなので、扱える数は0～256まで扱えるということです。負数の表現はコンピュータによって違うことがあるかもしれませんが大体は最上位のビットが1なら負の数として扱うことが普通です。byteなら最小値が10000000で-128となり最大値が011111111が127となります。なのでbyteは-128～127までの数値を扱うことができるということです。
+
+> float: 32bit符号付浮動小数点<br>
+> double: 64bit符号付小数点<br>
+
+floatは浮動小数点の型です。小数を使うことができます。doubleは64bit分のより細かな小数を使うことができます。値の表現はfloatは0.1fなど、doubleは0.11などです。floatの場合は小数にfをつけないといけません。
+
+> pointer: アドレスを格納する型<br>
+
+詳しくはまた後で説明しますがアドレスを扱うことができるプリミティブクラスです。clover2はポインタがあります。ポインタ操作はメモリが保護されていないので不正なアドレス操作はスクリプト自体がSegmentation Faultを起こし落ちます。（デバッグが難しいので修正は大変です）
+バイナリ操作など以外では使わないほうが無難です。ただし、引数で関数の呼び出し側の値を変えたい場合（関数に2つ以上の戻り値が欲しい場合）などでは便利に使えます。例えば
+
+> def fun(a:pointer@int):int {<br>
+> 　　a->int = 345;<br>
+> 　　return 123;<br>
+> }<br>
+> <br>
+> value1:int = 0;<br>
+> value2:int = 0;<br>
+> value1 = fun(&value2)<br>
+> value1.toString().println();<br>
+> value2.toString().println();<br>
+
+型の後の@はアノテーションといい単なるコメントです。この場合はpointerクラスは型チェックをしないのでint型のアドレスを渡してほしいという意味でアノテーションをつけています。このプログラムの出力は123と345になります。&value2でvalue2のアドレスを得ています。そのアドレスを関数に渡しa->intでint型の値として345を代入しています。するとfunに渡したvalue2に345が代入されます。value1は単に関数の戻り値を代入しているだけなので123が代入されます。この引数の渡し方をcall by refferenceといいます。普通の引数の渡し方はcall by valueといいます。
+
+> char: 文字列型を格納する型<br>
+
+文字を表す値を型です。値の表現は'A'や'あ'などです。clover2は文字や文字列をUTF32で表すため日本語の一文字もchar型として扱うことができます。
+
+> a:char = 'A';<br>
+> b:char = 'あ';<br>
+
+> bool: 真偽値を格納する型<br>
+
+真偽値を表す型です。trueかfalseが入ります。
+
+プリミティブ型にメソッドコールを送ることはできません。演算子のみが対象となります。
+もしプリミティブ型にメソッドコールを送ると後述するboxingという機能が働きラッパークラス（包み込むクラス）
+にメソッドコールが送られます。
+逆に非プリミティブ型に演算子を使うとunboxingされてプリミティブ型として演算されます。
+
+### 数の表現
+
+> 数値 123, 256など。10進数で数を表現します。<br>
+> 0x数値 OxFF,0x11など。16進数で数を表現します。<br>
+> 0数値 017, 011など。8進数で数を表現します。<br>
+> 数値.数値f 1.1f, 2.2fなど。float型の小数を表します。<br>
+> 数値.数値 1.1, 2.2など。double型の小数を表します。<br>
+> 数値y 123yなど。byte型の数値を表します。<br>
+> 数値uy 256uyなど。ubyte型の数値を表します。<br>
+> 数値s 123sなど。short型の数値を表します。<br>
+> 数値us　１２３usなど。ushort型の数値を表します。<br>
+> 数値u 123uなど。uint型の数値を表します。<br>
+> 数値l 123456lなど。long型の数値を表します。<br>
+> 数値ul 123456ulなど。ulong型の数値を表します。<br>
+
+## クラス
+
+クラスはメソッドとフィールドの集合です。メソッドは手続きのことでクラスに属する関数のことです。フィールドはクラスに属する変数のことです。
+
+以下のように定義します。
+
+> class Student<br> 
+> {<br>
+> 　　name: String<br>
+> 　　age: int<br>
+> <br>
+> 　　def initialize(name:String, age:int) { <br>
+> 　　　　self.name = name;<br>
+> 　　　　self.age = age;<br>
+> 　　}<br>
+> <br>
+> 　　def getName(): String { <br>
+> 　　　　return self.name;<br>
+> 　　}<br>
+> <br>
+> 　　def getAge(): int {<br>
+> 　　　　return self.age;<br>
+> 　　}<br>
+><br>
+> 　　def show() {<br>
+> 　　　　printf("name: %s\nage %s\n", array { self.name, self.age });<br>
+> 　　}<br>
+> }<br>
+<br>
+
+classの後にクラス名が来ます。クラスとは機能の集合で変数の型でもあります。プログラムの部品と考えることもできます。
+クラスはフィールドとメソッドの集合です。上の例でいえばnameとageがフィールドです。データの入れ物と考えるとわかりやすいと思います。
+このクラスの場合は学生のデータを表しています。nameに文字列型で名前をageに数値型で年齢を入れることができます。
+メソッドはdefの後にメソッド名を書き、引数を()の中に書きます。メソッドとはプログラムのことで命令を順次書いていきます。
+initializeメソッドは特別なメソッドでクラスのインスタンス（実態）を初期化するときに呼ばれます。
+逆にfinalzieメソッドを定義するとインスタンスが破棄されるときに呼ばれます。
+Stundentクラスのインスタンスは以下のように作ります。
+
+> student_a:Student = new Student("Daisuke Minato", 39);<br>
+> student_b:Student = new Student("Yuka Minato", 38);<br>
+
+student_aはDaisuke Minatoという学生のデータを表し、student_bはYuka Minatoという学生のデータを表します。
+この時def initializeで定義した初期化用のメソッドが呼ばれます。内容は"Daisuke Minato"と39などの引数を
+インスタンスのフィールドに保存しています。selfというのはそのインスタンスをあらわします。
+この場合、そのインスタンスのフィールドのnameとageに引数の内容を代入しています。
+メソッドが返す値の型は:の後に書きます。戻り値がない場合は:がいりません。
+作られたインスタンスに対してメソッドを呼ぶには
+
+> student_a.show();<br>
+> student_b.show();<br>
+
+などとします。この場合はshowの中でデータをprintfで表示しているので学生のデータの内容が表示されます。
+<br>
+他の言語と違いフィールドやメソッドでselfを省略することはできません。また型は変数名の後ろにきます。
+クラスフィールドやクラスメソッドを定義したい場合は戻り値の型の前にstaticをつけます。
+戻り値の後にstaticをつけることはできないので注意してください。ちなみにprivate指定はありません。
+printfのところでarrayを使っているのはClover2には可変長引数がないため
+printfの第二引数にはArray&lt;Object&gt;を取るためです。とりあえず、そういうものだと思ってください。
+前述のとおりStudentクラスの定義はStudent.clcなどとファイル名を付けて保存してください。そのStudentクラスを使うスクリプト本体は
+Student.clなどとしてください。コンパイルは
+
+> &gt; cclover2 Student.clc
+> &gt; cclover2 Student.cl
+
+とします。コンパイル後はStudent.clclという学生のデータ用のクラスファイルとStudent.cloという仮想マシン上で実行するための
+バイナリファイルが作成されます。
+
+実行は
+
+> &gt; clover2 Student.clo
+
+です。
+
+## クラスフィールドとクラスメソッド
+
+クラスフィールドやクラスメソッドとはクラス固有のフィールドやメソッドのことです。
+インスタンスを作ってもクラスメソッドやクラスフィールドは新たには作られません。以下のように使います。
+
+clcファイル
+
+> class ClassA {<br>
+> 　　classField: static int;<br>
+> 　　def classMethod(a:int): static {<br>
+> 　　　　printf("ClassA.classMethod %d\n", array { a });<br>
+> 　　}<br>
+> }<br>
+
+clファイル
+
+> ClassA.classField = 1;<br>
+> printf("ClassA.classField %d\n", array { ClassA.classField });<br>
+> ClassA.classMethod(2);<br>
+
+実行結果は<br>
+ClassA.classField 1<br>
+ClassA.classMethod 2<br>
+となります。<br>
+
+フィールドの型前やメソッドの戻り値の型の前にstaticを指定するとクラスフィールドやクラスメソッドが作成されます。
+クラスフィールドをクラス側で初期化したい場合はinitializeメソッドにstaticをつけてください。
+クラスのロード時に呼ばれます。逆にクラスの削除時にはfinalizeメソッドが呼ばれます。
+
+clcファイル
+
+> class ClassB <br>
+> {<br>
+> 　　classField: static int;<br>
+> <br>
+> 　　def initialize():static {<br>
+> 　　　　ClassB.classField = 123;<br>
+> 　　}<br>
+> 　　def finalize():static {<br>
+> 　　　　println("ClassB is deleted");<br>
+> 　　}<br>
+> }<br>
+
+clファイル
+
+> printf("ClassB.classField %d\n", array { ClassB.classField }); <br>
+
+出力は
+
+> ClassB.classField 123<br>
+> ClassB is deleted<br>
+
+となります。
+
+## プリミティブ型とスペシャルフィールド
+
+プリミティブ型にメソッドコールはありませんがスペシャルフィールドはあります。フィールドなのでメソッドコールのように()はいりません。例えば
+
+> 1.to_long<br>
+> 1.1.to_int<br>
+> true.to_int<br>
+
+などと書きます。
+
+プリミティブ型には以下のものがあります
+
+> toString 文字列クラスにキャストする<br>
+> toByte Byteクラスにキャストする<br>
+> toUByte UByteクラスにキャストする<br>
+> toShort Shortクラスにキャストする<br>
+> toUShort UShortクラスにキャストする<br>
+> toInteger Integerクラスにキャストする<br>
+> toUInteger UIntegerクラスにキャストする<br>
+> toLong Longクラスにキャストする<br>
+> toULong ULongクラスにキャストする<br>
+> toFloat Floatクラスにキャストする<br>
+> toDouble Doubleクラスにキャストする<br>
+> toPointer Pointerクラスにキャストする<br>
+> toChar Charクラスにキャストする<br>
+> toBool Boolクラスにキャストする<br>
+> to_byte byte型にキャストする<br>
+> to_ubyte ubyte型にキャストする<br>
+> to_short short型にキャストする<br>
+> to_ushort ushort型にキャストする<br>
+> to_int int型にキャストする<br>
+> to_uint uint型にキャストする<br>
+> to_long long型にキャストする<br>
+> to_ulong ulong型にキャストする<br>
+> to_float float型にキャストする<br>
+> to_double double型にキャストする<br>
+> to_char char型にキャストする<br>
+> to_pointer pointer型にキャストする<br>
+> to_bool bool型にキャストする<br>
+
+charクラスには以下のものがあります
+
+> to_upper アルファベットを小文字に変換します<br>
+> to_lower アルファベットを大文字に変換します<br>
+
+配列には以下のものがあります。
+
+> length 配列の大きさを得る。<br>
+> toArray Arrayクラスにキャストされます。<br>
+
+正規表現クラスには以下のものがあります。
+
+> global グローバルフラグがあるかboolで返します<br>
+> ignoreCase 検索時の大文字小文字を無視するフラグをboolで返します<br>
+> multiline 検索時のマルチラインフラグをboolで返します<br>
+> extended 拡張正規表現を使っているかboolで返します<br>
+> dotAll dotAllフラグをboolで返します<br>
+> anchored anchordフラグをboolで返します<br>
+> dollarEndOnly dollarEndOnlyフラグをboolで返します<br>
+> ungreedy ungreedyフラグをboolで返します。<br>
+
+## スペシャルメソッド
+
+ユーザークラスには必ず持っているメソッドがあります。
+
+> identifyWith(object:Object): bool<br>
+
+変数が保持しているオブジェクトが同じかどうか判定します。
+
+> &gt; a:Integer = new Integer(5);<br>
+> 5<br>
+> &gt; b:Integer = a;<br>
+> 5<br>
+> &gt; b.identifyWith(a)<br>
+> true<br>
+> &gt; c := new Integer(6);<br>
+> 6<br>
+> &gt; b.identifyWith(c)<br>
+> false<br>
+
+nullを保持しているかどうかの判定にも使えます。
+
+> &gt; a:Integer = null;<br>
+Null pointer eception(3)<br>
+compile or runtime error<br>
+> &gt; a.identifyWith(null)<br>
+> true<br>
+
+インタプリタではtoString().chomp().println()されているためエラーが出ています。あまり気にしないでください。
+
+次にオブジェクトのクラス名を得るclassNameがあります。
+
+> className():String<br>
+
+> &gt; a := new Integer(5);<br>
+> 5<br>
+> &gt; a.className();<br>
+> Integer<br>
+
+Anonymous型に変換するtoAnonymous()があります。
+
+> toAnonymous():Anonymous<br>
+
+> &gt; a := new Integer(5);<br>
+> 5<br>
+> &gt; b:String = a.toAnonymous()<br>
+> field index is invalid<br>
+> compile or runtime error<br>
+> &gt; c:Integer = a.toAnonymous()<br>
+> 5<br>
+
+Anonymous型に変換するとどんな型の変数にも代入できます。型チェックを完全に無視することができます。
+上の例ではaがInteger型でString型のbに代入していますがコンパイルエラーにならずにコンパイルは通ってます。
+たまたまランタイム時にエラーが検出できてエラーとなっていますが、偶然です。
+toAnonymous()はユーザーの責任でエラーがないかチェックしないといけません。
+
+> toNull(): Null<br>
+
+nullに変換します。インタプリタで戻り値の表示を抑制したい場合に使ってください。
+
+> ID(): int<br>
+
+オブジェクトの固有のIDを返します。デバッグ用で特にユーザーでは使うことはないでしょう。
+
+## インターフェース
+
+インターフェースとは実装しなければならないメソッドを定義して、そのメソッドがある複数のクラスを統一的に扱おうというものです。
+具体的には
+
+> interface IMyIntereface<br>
+> {<br>
+> 　　def getValue(): int<br>
+> 　　def show()<br>
+> }<br>
+
+のように定義します。インタフェース名には慣習的にIを最初につけることが多いです。このIMyInterfaceというインタフェースにはint型の値を得るgetValue()というメソッドとshow()という値を表示するためのメソッドを定義する必要があることを定義しています。
+例えば
+
+> class MyClasssA<br>
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def getValue():int {<br>
+> 　　　　return 123;<br>
+> 　　}<br>
+> 　　def show() {<br>
+> 　　　　println("123");<br>
+> 　　}<br>
+> }<br>
+
+> class MyClasssB<br>
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def getValue():int {<br>
+> 　　　　return 345;<br>
+> 　　}<br>
+> 　　def show() {<br>
+> 　　　　println("345");<br>
+> 　　}<br>
+> }<br>
+
+というクラスを定義すると
+
+> a:IMyInterface = new MyClassA();<br>
+
+や
+
+> b:IMyInterface = new MyClassB();<br>
+
+のようにIMyInterfaceという変数にgetValue()やshow()が定義されているためMyClassAやMyClassBが代入することができます。
+代入したインターフェースには定義されているメソッドを呼び出すことができ、入っているMyClassAかMyClassBのメソッドを呼び出すことができます。
+
+> &gt; a.show();<br>
+> 123<br>
+> &gt; b.show();<br>
+> 345<br>
+
+どのようなときに便利かというとメソッドの引数にインターフェースを使う場合などです。例えば
+
+> class MyClassC<br>
+> {<br>
+> 　　def initialize() {<br>
+> 　　}<br>
+> 　　def show(my_interface:IMyInterface) {<br>
+> 　　　　my_interface.show();<br>
+> 　　}<br>
+> }<br>
+
+などです。MyClassCのshowメソッドの引数にはClassAもClassBのオブジェクトも渡すことができます。
+
+> &gt; a:MyClassA = new MyClassA();<br>
+> &gt; b:MyClassB = new MyClassB();<br>
+> &gt; c:MyClassC = new MyClassC()<br>
+> &gt; c.show(a);<br>
+> 123<br>
+> &gt; c.show(b);<br>
+> 345<br>
+
+このように変数に代入されたオブジェクトによって呼ばれるメソッドが変わることをポリモフィズムといいます。IMyInterfaceのメソッドを実装していれば、どのようなクラスもMyClassCのshowに渡すことができ、便利なのです。
+
+インターフェースの実装時、実装しているクラス自身を表したいときがあります。そのときはSelfというクラス名を使ってください。
+
+> interface MyInterface2<br> 
+> {<br>
+> 　　def equals(right:Self):bool;<br>
+> }<br>
+
+このインターフェスは以下の様に実装します。
+
+> class MyClassA<br>
+> {<br>
+> 　　value:int;<br>
+> 　　def initialize(value:int) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　def equals(right:MyClassA):bool {<br>
+> 　　　　return self.value == right.value;<br>
+> 　　}<br>
+> }<br>
+
+Selfの部分はその定義しているクラス自身のクラス名を使うとMyInterface2を実装したことになります。
+
+## 移譲
+
+移譲は継承のないClover2にとっては継承の代わりになる機能です。以下のように使います。
+
+> class ClassB <br>
+> {<br>
+> 　　def initialize() {}<br>
+> 　　def show() {<br>
+>  　　println("HELLO delegate");<br>
+> 　　}<br>
+> 　　def get():int {<br>
+>　　　　　　return 123;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassA<br>
+> {<br>
+> 　　　　b:delegate ClassB;<br>
+>　　  def initialize() { self.b = new ClassB() }<br>
+> }<br>
+
+> a := new ClassA();<br>
+> a.show();<br>
+> Clover.test("delegation test", a.get() == 123);<br>
+
+このような感じです。delegate指定をしたフィールドのクラスのメソッドはそのフィールドを含むクラスのメソッドとして定義されます。def getやdef showはClassAに定義されているのでdef getやdef showを含むインターフェースにも代入することができます。delegate指定のあるフィールドは複数持つことができます。もしメソッドが衝突したら後にdelegate指定したフィールドのメソッドが優先されます。もしメソッドが衝突した場合は自分で同名のメソッドを作り、好きなフィールドを呼ぶこともできます。Clover2は後から定義したメソッドが優先されるので。delegateをしたフィールドのメソッドの動きを変えたいときも同名のメソッドを後ろの方に定義すれば、そちらが優先されます。継承で言うoverwriteみたいなもんです。<br>
+<br>
+内部的にdelegate指定した場所で上の例で言うとClassAに以下のようなメソッドが定義されています。<br>
+<br>
+> def get() {<br>
+> 　　　　　　return self.b.get();<br>
+> }<br>
+> def show() {<br>
+> 　　　　　self.b.show();<br>
+> }<br>
+
+単純な仕組みです。delegateによって実装も共有できますしインターフェースの要件も満たすようなクラスをフィールドの含むことによって継承と同じような働きが期待できます。移譲は継承より上の概念だと思います。ぜひ、使いこなしてください。
+
+## モジュール
+
+Clover2には継承がないのでクラス間で実装を共有したい場合モジュールを使います。モジュールは単なるテキストでclassの定義の中でincludeされると、そのテキストがコピーされて、実装されたメソッドやフィールドが使えるようになります。
+
+> module MModuleA<br>
+> {<br>
+> 　　field: int;<br>
+> 　　def getFeild():int<br>
+> 　　　　return self.field;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassA<br>
+> {<br>
+> 　　include MModuleA<br>
+> 　　def initialize(num:int) {<br>
+> 　　　　self.field = num;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassB<br>
+> {<br>
+> 　　include MModuleA<br>
+> 　　def initialize(num:int) {<br>
+> 　　　　self.field = num * 2;<br>
+> 　　}<br>
+> }<br>
+
+MModuleAをincludeしているのでClassAやClassBではfieldフィールドやgetFieldメソッドが使えるようになります。
+モジュールとインタフェースを組み合わせると継承したかのように２つ以上のクラスを同じものとして扱うことができます。この場合、例えば
+
+> interface IInterfaceA<br>
+> {<br>
+> 　　def getField():int<br>
+> }<br>
+
+というインターフェースを実装するとIInterfaceAという型を持つ変数を作った場合、その中にClassAやClassBを代入することができます。
+
+> a:IInterfaceA[] = new IInterface[2];<br>
+> a[0] = new ClassA(123);<br>
+> a[1] = new ClassB(123);<br>
+> for(i:=0; i<2; i++) {<br>
+> 　　a[i].getField().toString().println();<br>
+> }<br>
+
+このようにインタフェースとモジュールを組み合わせると継承したかのようにポリモフィズムが起こります。ポリモフィズムとはオブジェクト指向用語である違うクラスが代入された変数にあるメソッドを実行した場合代入されているオブジェクトに応じたメソッドが呼ばれる仕組みを言います。
+
+もし、モジュールの中でincludeしたクラス自身のクラス名を使いたいときはSELFというクラス名を使います。
+
+> module MEquals<br>
+> {<br>
+> 　　def equals(right:SELF):bool {<br>
+> 　　　　return self.value == right.value;<br>
+> 　　}<br>
+> }<br>
+
+> class ClassA<br>
+> {<br>
+> 　　value:int;<br>
+> 　　def initialize(value:int) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　include MEquals<br>
+> }<br>
+
+> class ClassB<br>
+> {<br>
+> 　　value:float;<br>
+> 　　def initialize(value:float) {<br>
+> 　　　　self.value = value;<br>
+> 　　}<br>
+> 　　include MEquals<br>
+> }<br>
+
+ClassAではdef equals(right:ClassA):boolが実装されてClassBではdef equals(right:ClassB):boolが実装されます。MEqualsモジュールのSELFの部分はClassAでincludeされたときはClassAにClassBでincludeされたときはClassBに変化するためです。<br>
+モジュールの中では型チェックなどは行われません。単にテキストが張り付けられてコンパイルされるだけです。その時エラーになることはあります。
+
+## ジェネリクス
+
+Clover2のGenericsは主にコレクションを実現するために用意されています。そのため他の言語のGenericsほど、高機能ではありません。定義は以下の様にします。
+
+> class MyArray&lt;T:ISortable&gt;<br>
+> {<br>
+> 　　items:T[];<br>
+> 　　def initialize() {<br>
+> 　　　　self.items = null;<br>
+> 　　}<br>
+> 　　def add(item:T) {<br>
+> 　　　　# ....<br>
+> 　　}<br>
+> }<br>
+
+クラス名の後に&lt;T:ISortable&gt;とつけていますが、Tがクラス引数です。ISortableは実装していないといけないインターフェースです。使う時は
+
+> a:MyArray&lt;Integer&gt; = new MyArray&lt;Integer&gt;();<br>
+
+などとしてMyArrayにIntegerクラス引数を渡します。IntegerはISortableを実装しているのでコンパイルエラーになりません。クラス引数がISortableを実装していない場合はエラーとなります。TはISortableを実装しているためメソッドの定義の中ではTはISortableとして扱われ、ISortableが実装しているメソッドは呼び出すことができます。<br>
+
+Javaと同じでnew T()はできません。Tはインターフェースなので、newできないためです。new T\[\]\(\)もできません。
+
+### メソッドジェネリクス
+
+> def <T:Object, R:AnInterface> method(a:T, b:R):List&lt;T&gt; {<br>
+> }<br>
+
+のように定義します。戻り値の型は引数の型によって変化します。
+
+## lambdaクラスの糖衣構文
+
+メソッドの引数となるlambdaオブジェクトを作る場合記述が煩雑になる場合があります。その為糖衣構文が用意されています。以下の様に書きます。
+
+3.times() { println("HO!"); };<br>
+<br>
+sum := 0; list { 1, 2, 3 }.each() {|n:Integer| sum + = n }<br>
+<br>
+str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() {|n:Anonymous| str.append(n.cast("String")); }<br>
+<br>
+Ruby風の書き方となっております。最後の引数にブロックを取るメソッドはこのように記述できます。
+
+この場合メソッドの()は省略することができます。
+
+> list { 1,2,3}.each {|n:Integer| println(n.toString()) }<br>
+
+## return文の省略
+
+メソッドのreturn文は省略することが出来ます。最後に実行された値がreturnされます。
+lambdaのreutrn文も戻り値の型を明示した場合は省略することができます。
+
+> def get():int { 123 }<br>
+
+getは123を返します。
+
+> a:lambda():int = lambda() { 123 }<br>
+
+a()は123を返します。
+
+----
+
+[<< 前 使い方](usage) [>> 次 型推論](typing)
