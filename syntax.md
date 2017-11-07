@@ -870,7 +870,7 @@ Ruby風の書き方となっております。最後の引数にブロックを�
 
 > list { 1,2,3}.each {|n:Integer| println(n.toString()) }<br>
 
-# 文字列への式の埋め込み
+### 文字列への式の埋め込み
 
 > a:int = 123;<br>
 > b:String = "abc\\{a.toString()}def";<br>
