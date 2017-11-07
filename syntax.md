@@ -490,7 +490,12 @@ clファイル
 <br>
 int → Integer<br>
 uint → UInteger<br>
-byte →
+byte → Byte<br>
+ubyte → UByte<br>
+short → Short<br>
+ushort → UShort<br>
+long → Long<br>
+ulong →
 
 ## プリミティブ型とスペシャルフィールド
 
