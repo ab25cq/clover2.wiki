@@ -44,7 +44,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 > &gt; "A,B,C".split(/,/) {it.append("X"); }<br>
 > { AX, BX, CX }
 
-> &gt; slist{1,2,3}.each {it.toString().printf("[%s]\n"); }
+> &gt; slist{1,2,3}.each {it.toString().printf("[%s]\n"); }<br>
 [1]<br>
 [2]<br>
 [3]<br>
