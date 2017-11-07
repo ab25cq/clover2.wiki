@@ -28,7 +28,7 @@
     * [アノテーション](syntax#アノテーション)
     * [プリミティブクラス](syntax#プリミティブクラス)
         * [数の表現](syntax#数の表現)
-    * [クラス](syntaxclass)
+    * [クラス](syntax#クラス)
     * [クラスフィールドとクラスメソッド](syntax#クラスフィールドとクラスメソッド)
     * [boxingとunboxing](syntax#boxingとunboxing)
     * [プリミティブ型とスペシャルフィールド](syntax#プリミティブ型とスペシャルフィールド)
