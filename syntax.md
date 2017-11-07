@@ -498,7 +498,11 @@ long → Long<br>
 ulong →　ULong<br>
 float → Float<br>
 double →　Double<br>
-pointer →<br>
+pointer → Pointer<br>
+char →　Char<br>
+bool → Bool<br>
+
+となります。
 
 ## プリミティブ型とスペシャルフィールド
 
