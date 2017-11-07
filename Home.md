@@ -44,6 +44,11 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 > &gt; "A,B,C".split(/,/) {it.append("X"); }<br>
 > { AX, BX, CX }
 
+> &gt; slist{1,2,3}.each {it.toString().printf("[%s]\n"); }
+[1]<br>
+[2]<br>
+[3]<br>
+
 # 動作環境
 
 64bitと32bitのINTELのCPUで動きます。ARMは筆者が環境を持っていないので動くかどうか分かりません。
