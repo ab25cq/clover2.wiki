@@ -70,6 +70,7 @@
     * [シェルモード](usage2#シェルモード)
 
 * [拡張ライブラリ](extension)
-
 * [あとがき](conclusion)
 * [作者の情報](conclusion#作者の情報)
+
+* [リリースノート](release_note)
