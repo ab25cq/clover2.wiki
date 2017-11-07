@@ -279,7 +279,7 @@ for文に移ります。
 アノテーションは英数字と_を使うことが出来ます。
 
 > def fun(str:String, number:int) {<br>
->     return str.append(number.toString());<br>
+> 　　return str.append(number.toString());<br>
 > }<br>
 > fun("ABC"@str, 123@number);<br>
 > def fun2(str:String@Nullable, p:pointer@int[]) {<br>
