@@ -2,13 +2,17 @@
 
 コンテナライブラリとは値を保持するクラスの集まりです。コレクションとも呼ばれます。コレクションは配列のように複数の値を一つの変数に
 入れることができます。
-Array, List, Hash, TupleがCloverにはあります。
-Arrayは単なる配列のラッパークラスで、プリミティブ型である配列にメソッドコールができるようにするためにあるだけです。
+Array, List, Hash, Tupleがあります。
+
+Arrayは単なる配列のラッパークラスで、プリミティブ型である配列にメソッドコールができるようにするためにあります。
 そのため要素の追加や削除をすることができませんが、インデックスによるランダムアクセス（先頭からアクセスするのではなくて要素の真ん中や好きな場所へのアクセス）は配列と同じく最速です。
+
 Listは長さの変えられるコレクションで、要素の追加や削除をすることができます。ただし、インデックスによるランダムアクセスは遅いです。
 （先頭の要素から辿ってアクセスされます）。しかし、要素の数を増やしたり削除したりできるためコレクションでは主力となるクラスでしょう。
+
 Hashは他の言語ではMapとも呼ばれて、keyとitemのペアで要素を保持します。keyでのitemへのアクセスは最速です。変数のある値に対応した値の要素を保持することができます。
-Tupleは要素の型がそれぞれ違う場合に便利に使えます。他のコレクションライブラリでは同じ型（インターフェース）を持つものしかコレクションできません。(`List<Object>` などとすれば型の違う要素を入れることができますが)
+
+Tupleは要素の型がそれぞれ違う場合に便利です。他のコレクションライブラリでは同じ型（インターフェース）を持つものしかコレクションできません。(`List<Object>` などとすれば型の違う要素を入れることができますが)
 
 ## Array
 
@@ -33,7 +37,11 @@ Arrayの値の表現は以下です。
     2
     3
 
-Arrayクラスの仲間にEqualableArray, SortableArrayがあります。EqualableArrayはequalsによって配列同士を同一の値を要素が保持しているか比較することができます。
+Arrayクラスの仲間にEqualableArray, SortableArrayがあります。
+
+### EqualableArray
+
+EqualableArrayはequalsによって配列同士を同一の値を要素が保持しているか比較することができます。
 
     > a:EqualableArray<Integer> = equalable_array { 1, 2, 3 }
     array { 1,2,3 }
@@ -70,7 +78,9 @@ Arrayクラスの仲間にEqualableArray, SortableArrayがあります。Equalab
 
 このクラスは `IEqualable` に代入することができるので、`EqualableArray<EqualableArraryElementClass>` というコレクションを作ることができます。
 
-SortableArrayはソートすることができます。ソートにはquick sortが行われています。
+### SortableArray
+
+SortableArray はソートすることができます。ソートにはquick sortが行われています。
 
     > a:SortableArray<Integer> = sortable_array { 4, 3, 5, 1, 2 }
     array {4, 3, 5, 1, 2}
@@ -228,7 +238,11 @@ reverseはリストを反転します。
     2
     5 length list of Integer
 
-リストにはArrayと同じくEqualableListとSortableListがあります。EqualableListはIEqualableインターフェースを実装していれば、要素にすることができます。SortableListはISortableです。
+リストにはArrayと同じくEqualableListとSortableListがあります。
+
+### EqualableList
+
+EqualableListはIEqualableインターフェースを実装していれば、要素にすることができます。SortableListはISortableです。
 
 EqualableListはリスト同士を比較して等しいか等しくないかを判定することができます。
 
@@ -236,6 +250,8 @@ EqualableListはリスト同士を比較して等しいか等しくないかを�
     list {1,2,3}
     > a.equals(equalable_list { 1, 2, 3});
     true
+
+### SortableList
 
 SortableListはソートすることができます。マージソートしています。
 
