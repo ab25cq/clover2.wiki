@@ -8,7 +8,7 @@ Arrayは単なる配列のラッパークラスで、プリミティブ型であ
 Listは長さの変えられるコレクションで、要素の追加や削除をすることができます。ただし、インデックスによるランダムアクセスは遅いです。
 （先頭の要素から辿ってアクセスされます）。しかし、要素の数を増やしたり削除したりできるためコレクションでは主力となるクラスでしょう。
 Hashは他の言語ではMapとも呼ばれて、keyとitemのペアで要素を保持します。keyでのitemへのアクセスは最速です。変数のある値に対応した値の要素を保持することができます。
-Tupleは要素の型がそれぞれ違う場合に便利に使えます。他のコレクションライブラリでは同じ型（インターフェース）を持つものしかコレクションできません。(List&lt;Object&gt;などとすれば型の違う要素を入れることができますが)
+Tupleは要素の型がそれぞれ違う場合に便利に使えます。他のコレクションライブラリでは同じ型（インターフェース）を持つものしかコレクションできません。(`List<Object>` などとすれば型の違う要素を入れることができますが)
 
 Arrayは配列のラッパークラスです。配列にメソッドコールを行うとArrayにboxingされます。
 
@@ -24,7 +24,7 @@ Arrayは配列のラッパークラスです。配列にメソッドコールを
 
 Arrayの値の表現は以下です。
 
-    > a:Array&lt;Integer&gt; = array { 1, 2, 3 }
+    > a:Array<Integer> = array { 1, 2, 3 }
     3 length array of Integer
     > a.each(lambda(n:Integer) { n.println(); });
     1
@@ -33,7 +33,7 @@ Arrayの値の表現は以下です。
 
 Arrayクラスの仲間にEqualableArray, SortableArrayがあります。EqualableArrayはequalsによって配列同士を同一の値を要素が保持しているか比較することができます。
 
-    > a:EqualableArray&lt;Integer&gt; = equalable_array { 1, 2, 3 }
+    > a:EqualableArray<Integer> = equalable_array { 1, 2, 3 }
     array { 1,2,3 }
     > a.equals(equalable_array { 1, 2, 3 });
     true
@@ -66,11 +66,11 @@ Arrayクラスの仲間にEqualableArray, SortableArrayがあります。Equalab
         }
     }
 
-このクラスはIEqualableに代入することができるので、EqualableArray&lt;EqualableArraryElementClass&gt;というコレクションを作ることができます。
+このクラスは `IEqualable` に代入することができるので、`EqualableArray<EqualableArraryElementClass>` というコレクションを作ることができます。
 
 SortableArrayはソートすることができます。ソートにはquick sortが行われています。
 
-    > a:SortableArray&lt;Integer&gt; = sortable_array { 4, 3, 5, 1, 2 }
+    > a:SortableArray<Integer> = sortable_array { 4, 3, 5, 1, 2 }
     array {4, 3, 5, 1, 2}
     > a.sort();
     array {1, 2, 3, 4, 5}
@@ -87,7 +87,7 @@ SortableArrayの要素になるためには
 ISortableインターフェースを実装する必要があります。compareは例えばInteger型なら以下のように定義されています。
 
     def compare(right:Integer): int {
-        if(self.value &lt; right.value) {
+        if(self.value < right.value) {
             return -1;
         }
         elif(self.value == right.value) {
@@ -103,7 +103,7 @@ compareは要素同士を比較して左辺値が右辺値より小さいとき�
 Arrayは単なる配列のラッパークラスなので配列長さを変えたりすることはできません。(要素の追加や削除はない)
 次のListクラスが可変長（サイズの変えられる）のコンテナライブラリとして使うことが多いはずです。
 
-    > a:List&lt;Integer&gt; = new List&lt;Integer&gt;();
+    > a:List<Integer> = new List<Integer>();
     Null list
     > a.add(1);
     1 length list of Integer
@@ -120,7 +120,7 @@ Arrayは単なる配列のラッパークラスなので配列長さを変えた
 addメソッドによってリストに要素を追加することができます。1や2などプリミティブ型の値を引数として渡していますがInteger型にboxingされてListに渡されています。プリミティブ型自体はListの要素になることはできません。
 リストの値の表現は以下のように書きます。
 
-    > a:List&lt;Integer&gt; = list { 1,2,3 }
+    > a:List<Integer> = list { 1,2,3 }
     > a.each(lambda(item:Integer) { item.println() });
     1
     2
@@ -173,7 +173,7 @@ replaceで要素を置き換えることができます。
 
 mapで各要素の値をブロックによって変えて新たなリストを作ることができます。
 
-    > b:List&lt;String&gt; = a.map(lambda(item:Integer):Anonymous { return item.toString(); })
+    > b:List<String> = a.map(lambda(item:Integer):Anonymous { return item.toString(); })
     5 length of Integer
     > b.each(lambda(item:String) { item.println(); });
     2
@@ -183,20 +183,20 @@ mapで各要素の値をブロックによって変えて新たなリストを�
     7
     5 length list of String
 
-Anonymousクラスはどんな型のクラスも代入することができるクラスです。型チェックをしません。この場合item.toString()で文字列型が返されてますが、lambdaの戻り値の型はAnonymousなので型チェックせずにコンパイルが通ります。mapによってすべての要素が文字列になり、b:List&lt;String&gt;に代入されています。
+Anonymousクラスはどんな型のクラスも代入することができるクラスです。型チェックをしません。この場合item.toString()で文字列型が返されてますが、lambdaの戻り値の型はAnonymousなので型チェックせずにコンパイルが通ります。mapによってすべての要素が文字列になり、 `b:List<String>` に代入されています。
 
 (2017/10/31に追記)
 ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
 後からの変更ですがmapの定義が変わったので、型チェックが行えるようなりました。以下はコンパイルが通ります。
 
-    a:List&lt;String&gt; = list { 1, 2, 3 }.map() {|n:Integer| reutrn n.toString() }
+    a:List<String> = list { 1, 2, 3 }.map() {|n:Integer| reutrn n.toString() }
 
 まあ、これが通って当たり前ですね。KotlinのList.mpaの定義を参考にしてます。内部的にはmethod genericsが使われています。詳しくはContainer.clcのList.mapの定義を見てください。
 ーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーーー
 
 selectは各要素である条件を満たすものを選んで新たなリストを作ります。
 
-    > c:List&lt;Integer&gt; = a.select(lambda(item:Integer):bool { return item > 5; });
+    > c:List<Integer> = a.select(lambda(item:Integer):bool { return item > 5; });
     2 length list of Integer
     > c.each(lambda(item:Integer) { item.println(); });
     10
@@ -228,21 +228,21 @@ reverseはリストを反転します。
 
 EqualableListはリスト同士を比較して等しいか等しくないかを判定することができます。
 
-    > a:EqualableList&lt;Integer&gt; = equalable_list { 1,2,3 };
+    > a:EqualableList<Integer> = equalable_list { 1,2,3 };
     list {1,2,3}
     > a.equals(equalable_list { 1, 2, 3});
     true
 
 SortableListはソートすることができます。マージソートしています。
 
-    > a:SortableList&lt;Integer&gt; = sortable_list { 4,5,1,3,2 };
+    > a:SortableList<Integer> = sortable_list { 4,5,1,3,2 };
     list {4,5,1,3,2}
     > a.sort();
     list {1,2,3,4,5}
 
 次はHashにいきたいと思います。Hashは他の言語ではMapとも呼ばれて、キーとして使う、あるオブジェクトに対応した、アイテムとなるオブジェクトに素早くアクセスすることがでます。以下の例を見たほうが早いでしょう。
 
-    > a:Hash&lt;String, Integer&gt; = new Hash&lt;String, Integer&gt;();
+    > a:Hash<String, Integer> = new Hash<String, Integer>();
     hash {}
     > a.put("Daisuke", 38);
     hash {Daisuke:38}
@@ -262,7 +262,7 @@ putでキーとアイテムをペアでaに入れています。第一引数が�
 DaisukeもYukaもアイテムの値が同じなのでDaisukeかYukaかどちらかが得られます。
 値の表現は以下です。
 
-    > b:Hash&lt;String, Integer&gt; = hash { "Daisuke":38, "Yuka":38 };
+    > b:Hash<String, Integer> = hash { "Daisuke":38, "Yuka":38 };
     hash {Yuka:38,Daisuke:38}
     > b.get("Daisuke");
     38
@@ -290,7 +290,7 @@ equalsやtoStringはISortableでも出てきたので説明は不要だと思う
 
     def getHashKey(): uint {
         key:uint = 0;
-        for(i:int = 0; i&lt;self.len; i++) {
+        for(i:int = 0; i<self.len; i++) {
             key += self.buffer[i].to_uint;
         }
 >
@@ -320,7 +320,7 @@ equalsは格納されているアイテムとキーが一致すればtrueを返�
 
 次にTupleに移りたいと思います。Tupleも例を見ていただいたほうが早いでしょう。
 
-    > a:Tuple3&lt;String, Integer, String&gt; = tuple { "Daisuke", 38, "Kameoka" } 
+    > a:Tuple3<String, Integer, String> = tuple { "Daisuke", 38, "Kameoka" } 
     tuple {Daisuke,38,Kameoka}
     > a.value1
     Daisuke
