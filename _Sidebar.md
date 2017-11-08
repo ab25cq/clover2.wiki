@@ -68,6 +68,10 @@
 * [ディレクトリクラス](directory)
 * [バッファークラス](buffer)
 * [コンテナライブラリ](collection)
+    * [Array](collection#array)
+    * [List](collection#list)
+    * [Hash](collection#hash)
+    * [Tuple](collection#tuple)
 
 #### [高度な使い方](usage2)
 
