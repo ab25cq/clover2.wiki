@@ -33,7 +33,7 @@
 * [配列](syntax#配列)
 * [クラス](syntax#クラス)
 * [クラスフィールドとクラスメソッド](syntax#クラスフィールドとクラスメソッド)
-* [dynamic_class](dynamic)
+* [dynamic_class](syntax#dynamic)
 * [boxingとunboxing](syntax#boxingとunboxing)
 * [プリミティブ型とスペシャルフィールド](syntax#プリミティブ型とスペシャルフィールド)
 * [スペシャルメソッド](syntax#スペシャルメソッド)
