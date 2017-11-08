@@ -1,12 +1,11 @@
 # ライブラリリファレンス
 
-以下のページに主なメソッドの解説があります。
+以下のページに主なクラスとメソッドの解説があります。
 
 * [オブジェクトクラス](object)
 * [文字列クラス](string)
 * [アノニマウスクラス](anonymous)
 * [グローバルクラス](global)
-* [dynamic_class](dynamic)
 * [コマンドクラス](command)
 * [pointerクラス](pointer)
 * [lambdaクラス](lambda)
