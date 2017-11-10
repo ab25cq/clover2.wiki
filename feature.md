@@ -980,14 +980,14 @@ Ruby風の書き方となっております。最後の引数にブロックを�
 ### 文字列への式の埋め込み
 
     a:int = 123;
-    b:String = "abc\\{a.toString()}def";
+    b:String = "abc\{a.toString()}def";
 
 のようにします。Path, Regex, Bufferへの式の埋め込みも同様です。
 
 `toString()` は省略できます:
 
     a:int = 123;
-    b:String = "abc\\{a}def";
+    b:String = "abc\{a}def";
 
 は上記と同等のコードです。
 
