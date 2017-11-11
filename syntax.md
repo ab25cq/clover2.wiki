@@ -3,12 +3,12 @@
 拡張BNFで構文を書きます。
 
 ```
-parse_word_and_slash ::= ('./' | '../')? alpha (alpha | '_' | '/')*
-parse_word ::= alpha (alpha | '_')*
-parse_simple_lambda_params ::= ('|' parse_params_and_entry_to_lvtable (':' parse_type )?)? parse_block
-parse_method_params ::= '(' (expression '@' (alpha | '_')* (',' expression '@' (alpha | '_')*)*)? ')' ('{' parse_simple_lambda_params)?
+word_and_slash ::= ('./' | '../')? alpha (alpha | '_' | '/')*
+word ::= alpha (alpha | '_')*
+simple_lambda_params ::= ('|' params_and_entry_to_lvtable (':' type )?)? block
+method_params ::= '(' (expression '@' (alpha | '_')* (',' expression '@' (alpha | '_')*)*)? ')' ('{' simple_lambda_params)?
 
-parse_command_method_params ::= ";" | "\n" | 
+command_method_params ::= ";" | "\n" | 
         while(1) {
 
             while(1) {
@@ -66,37 +66,33 @@ parse_command_method_params ::= ";" | "\n" |
         }
     }
 
-get_number ::= ('0'|...|'9')+ '.' ('0'|...|'9')+ ('f' | 'F')?
+number ::= ('0'|...|'9')+ '.' ('0'|...|'9')+ ('f' | 'F')?
              | ('0'|...|'9')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
+hex_number ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
+oct_number ::= '0' ('0'|...|'7')* ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' |'u')?
 
-get_hex_number ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
-get_oct_number ::= '0' ('0'|...|'7')* ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' |'u')?
-
-if_expression ::= "(" expression ")" "{" parse_block
-                  ("elif" "(" expression ")" "{" parse_block)*
-                  ("else" "{" parse_block)?
-while_expression ::= "(" expression ")" "{" parse_block
-for_expression ::= "(" expression ";" expression ";" expression ")" "{" parse_block
+if_expression ::= "(" expression ")" "{" block
+                  ("elif" "(" expression ")" "{" block)*
+                  ("else" "{" block)?
+while_expression ::= "(" expression ")" "{" block
+for_expression ::= "(" expression ";" expression ";" expression ")" "{" block
 return_expression ::= /* empty */ | expression
-new_expression ::= parse_type_for_new parse_method_params
-
+new_expression ::= type_for_new method_params
 throw_expression ::= expression
+param ::= word ":" type
+params0 ::= (param ("," param)*)? ")" 
+params1 ::= (param ("," param)*)? "|"
 
-parse_param ::= parse_word ":" parse_type
+params_and_entry_to_lvtable0 ::= params0
+params_and_entry_to_lvtable1 ::= params1
 
-parse_params0 ::= (parse_param ("," parse_param)*)? ")" 
-parse_params1 ::= (parse_param ("," parse_param)*)? "|"
-
-parse_params_and_entry_to_lvtable0 ::= parse_params0
-parse_params_and_entry_to_lvtable1 ::= parse_params1
-
-try_expression ::= "{" parse_block "catch" "(" parse_params_and_entry_to_lvtable0 "{" parse_block
-parse_class_type ::= parse_word
-parse_type ::= "lambda" ( '(' (parse_type (',' parse_type)*)? ')' )?
-                (':' parse_type)? '[]'? ('@' (alpha (alpha | num | '-' | '_' | '[' | ']')* )?)?
-              | parse_word ('<' parse_type (',' parse_type)* '>'
+try_expression ::= "{" block "catch" "(" params_and_entry_to_lvtable0 "{" block
+class_type ::= word
+type ::= "lambda" ( '(' (type (',' type)*)? ')' )?
+                (':' type)? '[]'? ('@' (alpha (alpha | num | '-' | '_' | '[' | ']')* )?)?
+              | word ('<' type (',' type)* '>'
                 '[]'? ('@' (alpha (alpha | num | '-' | '_' | '[' | ']')* )?)?
-parse_type_for_new ::= parse_word ('<' parse_type (',' parse_type)* '>')? ('[' expression "]")?
+type_for_new ::= word ('<' type (',' type)* '>')? ('[' expression "]")?
 assign_operator ::= "+=" expression
                   | "-=" expression
                   | "*=" expression
@@ -109,37 +105,37 @@ assign_operator ::= "+=" expression
                   | "|=" expression
 
 postposition_operator ::=
-  ( '..' parse_word (('(' | '{') parse_method_params | assign_operator | '==' expression )?
+  ( '..' word (('(' | '{') method_params | assign_operator | '==' expression )?
   | '[' expression "]" (assign_operator | '==' expression)?
-  | '->' parse_type ('==' expression)?
+  | '->' type ('==' expression)?
   | '++'
   | '--'
   )*
 
-parse_block_object ::= parse_params_and_entry_to_lvtable0 (':' parse_type)? "{" parse_block 
-parse_function ::= parse_word "(" parse_params_and_entry_to_lvtable0 (':' parse_type)? "{" parse_block
-parse_normal_block ::= parse_block
-parse_array_value ::= ']' | expression (',' expression)* ']'
-parse_carray_value ::= '}' | expression (',' expression)* '}'
-parse_equalable_carray_value ::= '}' | expression (',' expression)* '}'
-parse_sortable_carray_value ::= '}' | expression (',' expression)* '}'
-parse_hash_value ::= '}' | expression ":" expression (',' expression ":" expression)* '}'
-parse_list_value ::= '}' | expression (',' expression)* '}'
-parse_equalable_list_value ::= '}' | expression (',' expression)* '}'
-parse_sortable_list_value ::= '}' | expression (',' expression)* '}'
-parse_tuple_value ::= '}' | expression (',' expression)* '}'
-parse_iniherit ::= parse_method_params
-parse_string_expression ::= '{' expression '}'
+block_object ::= params_and_entry_to_lvtable0 (':' type)? "{" block 
+function ::= word "(" params_and_entry_to_lvtable0 (':' type)? "{" block
+normal_block ::= block
+array_value ::= ']' | expression (',' expression)* ']'
+carray_value ::= '}' | expression (',' expression)* '}'
+equalable_carray_value ::= '}' | expression (',' expression)* '}'
+sortable_carray_value ::= '}' | expression (',' expression)* '}'
+hash_value ::= '}' | expression ":" expression (',' expression ":" expression)* '}'
+list_value ::= '}' | expression (',' expression)* '}'
+equalable_list_value ::= '}' | expression (',' expression)* '}'
+sortable_list_value ::= '}' | expression (',' expression)* '}'
+tuple_value ::= '}' | expression (',' expression)* '}'
+iniherit ::= method_params
+string_expression ::= '{' expression '}'
 
 expression_node ::=
-      "-" get_number_TRUE
-    | "+" get_number_FALSE
-    | "0x" get_hex_number
-    | "0" get_oct_number
+      "-" number
+    | "+" number
+    | hex_number
+    | oct_number
     | get_number_FALSE
     | '"' {not '"' | "\\" .} '"'
-    | ("B"|"b") '"' {not '"' | '\\0' | '\\n' | '\\t' | '\\r'  | '\\a' | '\\\\' | parse_string_expression | .} '"'
-    | ("P"|"p") '"' {not '"' | '\\0' | '\\n' | '\\t' | '\\r'  | '\\a' | '\\\\' | parse_string_expression | .} '"'
+    | ("B"|"b") '"' {not '"' | '\\0' | '\\n' | '\\t' | '\\r'  | '\\a' | '\\\\' | string_expression | .} '"'
+    | ("P"|"p") '"' {not '"' | '\\0' | '\\n' | '\\t' | '\\r'  | '\\a' | '\\\\' | string_expression | .} '"'
     | "'\\n'"
     | "'\\t'"
     | "'\\r'"
@@ -149,8 +145,8 @@ expression_node ::=
     | "'\\" . "'"
     | "'" [0 - 127] "'"
     | "'" utf8 "'"
-    | '[' parse_array_value
-    | '{' parse_normal_block
+    | '[' array_value
+    | '{' normal_block
     | "if" if_expression
     | "while" while_expression
     | "for" for_expression
@@ -162,35 +158,35 @@ expression_node ::=
     | "try" try_expressio
     | "return" return_expression
     | "new" new_expression
-    | "closure" '(' parse_block_object
-    | "lambda" '(' parse_block_object
-    | "def" parse_function
-    | "inherit" parse_iniherit
-    | "list" '{' parse_list_value
-    | ("equalable_list" | "elist") '{' parse_equalable_list_value
-    | ("sortable_list" | "slist") '{' parse_sortable_list_value
-    | "tuple" '{' parse_tuple_value
-    | "hash" '{' parse_hash_value
-    | "array" '{' parse_carray_value
-    | ("equalable_array" | "earray") '{' parse_equalable_carray_value
-    | ("sortable_array" | "sarray" '{' parse_sortable_carray_value
-    | parse_word_and_slash ':=' expression
-    | parse_word_and_slash ':' parse_type '=' expression
-    | parse_word_and_slash '=' expression
-    | parse_word_and_slash assign_operator
-    | parse_word_and_slash parse_type '.' parse_word parse_method_params
-    | parse_word_and_slash parse_type '.' parse_word assign_operator
-    | parse_word_and_slash parse_type '.' parse_word '==' expression
-    | parse_word_and_slash parse_method_params
-    | parse_word_and_slash parse_command_method_params { "||" parse_word parse_command_method_params | "&&" | ";" | "\n" }
-    | parse_word_and_slash
-    | "/" { "\\{" | "\{" parse_string_expression | not "/" }  "/" {"g" | "i" | "s" | "m" | "A" | "D" | "U" | "x" }
+    | "closure" '(' block_object
+    | "lambda" '(' block_object
+    | "def" function
+    | "inherit" iniherit
+    | "list" '{' list_value
+    | ("equalable_list" | "elist") '{' equalable_list_value
+    | ("sortable_list" | "slist") '{' sortable_list_value
+    | "tuple" '{' tuple_value
+    | "hash" '{' hash_value
+    | "array" '{' carray_value
+    | ("equalable_array" | "earray") '{' equalable_carray_value
+    | ("sortable_array" | "sarray" '{' sortable_carray_value
+    | word_and_slash ':=' expression
+    | word_and_slash ':' type '=' expression
+    | word_and_slash '=' expression
+    | word_and_slash assign_operator
+    | word_and_slash type '.' word method_params
+    | word_and_slash type '.' word assign_operator
+    | word_and_slash type '.' word '==' expression
+    | word_and_slash method_params
+    | word_and_slash command_method_params { "||" word command_method_params | "&&" | ";" | "\n" }
+    | word_and_slash
+    | "/" { "\\{" | "\{" string_expression | not "/" }  "/" {"g" | "i" | "s" | "m" | "A" | "D" | "U" | "x" }
     | '(' expression ")"
     | '&' expression
 
 expression_monadic_operator ::= ("++"|"--"|"~"|"!") expression_monadic_operator
                               | expression_node postposition_operator
-expression_implements ::= expression_monadic_operator {"implements" parse_word}
+expression_implements ::= expression_monadic_operator {"implements" word}
 expression_mult_div ::= expression_implements {("*"|"/"|"%") expression_implements}
 expression_add_sub ::= expression_mult_div {("+"|"-") expression_mult_div}
 expression_shift ::= expression_add_sub {("<<=" | ">>=") expression_add_sub}
