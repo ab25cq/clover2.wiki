@@ -109,44 +109,12 @@ assign_operator ::= "+=" expression
                   | "|=" expression
 
 postposition_operator ::=
-
-
-    while(*info->p) {
-        if(*info->p == '..') {
-
-            if(isalpha(*info->p)) {
-                parse_word
-                if(*info->p == '(' || *info->p == '{') {
-                    parse_method_params
-                }
-                else {
-                    if(is_assign_operator(info)) {
-                        assign_operator
-                    }
-                    else if(*info->p == '=' && *(info->p +1) != '=') {
-                        expression
-                    }
-                    else {
-                    }
-                }
-            }
-        }
-        else { '[' expression "]"
-
-            if(is_assign_operator(info)) assign_operator
-            else if(*info->p == '=' && *(info->p+1) != '=') {
-                !expression
-            }
-            else {
-            }
-        }
-        else '->' parse_type ('==' expression)?
-        else '++'
-        else '--'
-        else {
-            break;
-        }
-    }
+  ( '..' parse_word (('(' | '{') parse_method_params | assign_operator | '==' expression )?
+  | '[' expression "]" (assign_operator | '==' expression)?
+  | '->' parse_type ('==' expression)?
+  | '++'
+  | '--'
+  )*
 
 parse_block_object ::= parse_params_and_entry_to_lvtable0 (':' parse_type)? "{" parse_block 
 parse_function ::= parse_word "(" parse_params_and_entry_to_lvtable0 (':' parse_type)? "{" parse_block
