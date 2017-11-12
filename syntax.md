@@ -39,20 +39,11 @@ type ::= "lambda" ( '(' (type (',' type)*)? ')' )?
               | word ('<' type (',' type)* '>'
                 '[]'? ('@' (alpha (alpha | num | '-' | '_' | '[' | ']')* )?)?
 type_for_new ::= word ('<' type (',' type)* '>')? ('[' expression "]")?
-assign_operator ::= "+=" expression
-                  | "-=" expression
-                  | "*=" expression
-                  | "/=" expression
-                  | "%=" expression
-                  | "<<=" expression
-                  | ">>=" expression
-                  | "&=" expression
-                  | "^=" expression
-                  | "|=" expression
+assign_operator ::= "+=" | "-=" | "*=" | "/=" | "%=" | "<<=" | ">>=" | "&=" | "^=" | "|="
 
 postposition_operator ::=
-  ( '..' word (('(' | '{') method_params | assign_operator | '==' expression )?
-  | '[' expression "]" (assign_operator | '==' expression)?
+  ( '..' word (('(' | '{') method_params | (assign_operator | '==') expression )?
+  | '[' expression "]" ((assign_operator | '==') expression)?
   | '->' type ('==' expression)?
   | '++'
   | '--'
@@ -119,9 +110,9 @@ expression_node ::=
     | word_and_slash ':=' expression
     | word_and_slash ':' type '=' expression
     | word_and_slash '=' expression
-    | word_and_slash assign_operator
+    | word_and_slash assign_operator expression
     | word_and_slash type '.' word method_params
-    | word_and_slash type '.' word assign_operator
+    | word_and_slash type '.' word assign_operator expression
     | word_and_slash type '.' word '==' expression
     | word_and_slash method_params
     | word_and_slash command_method_params ("||" word command_method_params | "&&" | ";" | "\n")*
