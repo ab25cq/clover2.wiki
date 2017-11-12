@@ -26,7 +26,7 @@ literal           ::= ("-"|"+")? (float | integer) | hex_number | oct_number
                     | path_literal | buffer_literal | regexp_literal
 
 charactor_literal ::= "'" '\' ('n'|'t'|'r'|'a'|'\'|'0'|.) "'"
-                    | "'" [0 - 127] "'" | "'" utf8 "'"
+                    | "'" (0|...|127) "'" | "'" utf8 "'"
 string_expression ::= '{' expression '}'
 escape_sequence   ::= '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.)
 string_literal    ::= '"' (not('"'|'\') | escape_sequence)* '"'
