@@ -11,7 +11,7 @@ integer           ::= ('1'|...|'9') ('0'|...|'9')* num_postfix?
 hex_number        ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ num_postfix?
 oct_number        ::= '0' ('0'|...|'7')* num_postfix?
 boolean           ::= "true" | "false"
-word_and_slash    ::= ("./"|"../")? alpha (alpha|'_'|'/')*
+slash_word        ::= ("./"|"../")? alpha (alpha|'_'|'/')*
 word              ::= alpha (alpha | '_')*
 annotation        ::= '@' (alpha (alpha | num | '-' | '_' | '[' | ']')* )?
 ann               ::= '@' (alpha | '_')*
@@ -79,16 +79,16 @@ param_list        ::= (param ("," param)*)?
 block             ::= "{" (expression ";"?)* "}"
 type_for_new      ::= word ('<' type_list '>')? ('[' expression "]")?
 
-assign_expression ::= word_and_slash ':=' expression
-                    | word_and_slash ':' type '=' expression
-                    | word_and_slash '=' expression
-                    | word_and_slash assign_operator expression
+assign_expression ::= slash_word ':=' expression
+                    | slash_word ':' type '=' expression
+                    | slash_word '=' expression
+                    | slash_word assign_operator expression
 assign_operator   ::= "+="|"-="|"*="|"/="|"%="|"<<="|">>="|"&="|"^="|"|="
 
-method_expression ::= word_and_slash type '.' word method_params
-                    | word_and_slash type '.' word (assign_operator|'==') expression
-                    | word_and_slash method_params
-                    | word_and_slash command_method_params
+method_expression ::= slash_word type '.' word method_params
+                    | slash_word type '.' word (assign_operator|'==') expression
+                    | slash_word method_params
+                    | slash_word command_method_params
                       ("||" word command_method_params|"&&"|";"|"\n")*
 
 method_params     ::= ('(' (expression ann (',' expression ann)*)? ')')?
@@ -100,7 +100,7 @@ command_method_params
                     | "$" (alpha|num|'_')* | '\' . | '"' . * '"' | "'" . * "'" *
 
 expression_node   ::= collection_expression | assign_expression | method_expression
-                    | literal | word_and_slash | '(' expression ')' | '&' expression
+                    | literal | slash_word | '(' expression ')' | '&' expression
 
 postposition_operator
                   ::= '..' word (method_params|(assign_operator|'==') expression)?
