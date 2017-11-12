@@ -28,10 +28,12 @@ charactor_literal ::= "'" '\' ('n'|'t'|'r'|'a'|'\'|'0'|.) "'"
                     | "'" [0 - 127] "'"
                     | "'" utf8 "'"
 string_expression ::= '{' expression '}'
-string_literal ::= '"' (not('"'|'\') | '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.))* '"'
-path_literal   ::= ("P"|"p") '"' (not('"'|'\') | '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.))* '"'
-buffer_literal ::= ("B"|"b") '"' (not('"'|'\') | '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.))* '"'
-regexp_literal ::= '/' ('\' '\' '{' | '\' string_expression | not "/")* "/" ('g'|'i'|'s'|'m'|'A'|'D'|'U'|'x')*
+escape_sequence ::= '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.)
+string_literal ::= '"' (not('"'|'\') | escape_sequence)* '"'
+path_literal   ::= ("P"|"p") '"' (not('"'|'\') | escape_sequence)* '"'
+buffer_literal ::= ("B"|"b") '"' (not('"'|'\') | escape_sequence)* '"'
+regexp_literal ::= '/' ('\' '\' '{' | '\' string_expression | not "/")* "/"
+                   ('g'|'i'|'s'|'m'|'A'|'D'|'U'|'x')*
 
 collection_expression
     ::= list | equalable_list | sortable_list
@@ -54,8 +56,7 @@ control_expression ::=
     | normal_block
     | if_expression | while_expression | for_expression | "break"
     | throw_expression | try_expression
-    | return_expression
-    | new_expression
+    | return_expression | new_expression
     | "closure" block_object | "lambda" block_object | function
     | iniherit
 
@@ -91,41 +92,49 @@ method_expression ::=
     | word_and_slash type '.' word assign_operator expression
     | word_and_slash type '.' word '==' expression
     | word_and_slash method_params
-    | word_and_slash command_method_params ("||" word command_method_params|"&&"|";"|"\n")*
+    | word_and_slash command_method_params
+      ("||" word command_method_params|"&&"|";"|"\n")*
 
-method_params ::= ('(' (expression ann (',' expression ann)*)? ')')? simple_lambda_params?
-simple_lambda_params ::= '{' ("|" params_list "|" (':' type)?)? (expression ";"?)* '}'
+method_params ::= ('(' (expression ann (',' expression ann)*)? ')')?
+                  simple_lambda_params?
+simple_lambda_params
+              ::= '{' ("|" params_list "|" (':' type)?)? (expression ";"?)* '}'
 command_method_params
   ::= ";" | "\n" | '${' (not '}')* '}'
     | "$" (alpha|number|'_')* | '\' . | '"' . * '"' | "'" . * "'" *
 
-expression_node ::=
-    | literal
-    | collection_expression | assign_expression | method_expression
-    | word_and_slash | '(' expression ')' | '&' expression
+expression_node
+              ::= collection_expression | assign_expression | method_expression
+                | literal | word_and_slash | '(' expression ')' | '&' expression
 
 postposition_operator
-  ::= '..' word (method_params | (assign_operator | '==') expression )?
-    | '[' expression "]" ((assign_operator | '==') expression)?
-    | '->' type ('==' expression)?
-    | '++' | '--'
-expression_monadic_operator ::= ("++"|"--"|"~"|"!") expression_monadic_operator
-                              | expression_node postposition_operator*
-expression_implements ::= expression_monadic_operator ("implements" word)*
-expression_mult_div ::= expression_implements (("*"|"/"|"%") expression_implements)*
-expression_add_sub ::= expression_mult_div (("+"|"-") expression_mult_div)*
-expression_shift ::= expression_add_sub (("<<=" | ">>=") expression_add_sub)*
+               ::= '..' word (method_params|(assign_operator|'==') expression)?
+                 | '[' expression "]" ((assign_operator|'==') expression)?
+                 | '->' type ('==' expression)?
+                 | '++' | '--'
+expression_monadic_operator
+               ::= ("++"|"--"|"~"|"!") expression_monadic_operator
+                 | expression_node postposition_operator*
+expression_implements
+               ::= expression_monadic_operator ("implements" word)*
+expression_mult_div
+               ::= expression_implements (("*"|"/"|"%") expression_implements)*
+expression_add_sub
+               ::= expression_mult_div (("+"|"-") expression_mult_div)*
+expression_shift
+               ::= expression_add_sub (("<<=" | ">>=") expression_add_sub)*
 expression_comparison_operator
-  ::= expression_shift ((">="|"<="|">>"|"<<") expression_shift)*
+               ::= expression_shift ((">="|"<="|">>"|"<<") expression_shift)*
 expression_comparison_equal_operator
-  ::= expression_comparison_operator (("=="|"!=") expression_comparison_operator)*
-expression_and
-  ::= expression_comparison_equal_operator ("&" expression_comparison_equal_operator)*
+               ::= expression_comparison_operator
+                   (("=="|"!=") expression_comparison_operator)*
+expression_and ::= expression_comparison_equal_operator
+                   ("&" expression_comparison_equal_operator)*
 expression_xor ::= expression_and ("^" expression_and)*
-expression_or ::= expression_xor ("|" expression_xor)*
+expression_or  ::= expression_xor ("|" expression_xor)*
 expression_and_and_or_or
-  ::= expression_or (("&&" | "||") expression_and_and_or_or)*
+               ::= expression_or (("&&"|"||") expression_and_and_or_or)*
 expression_conditional_operator
-  ::= expression_and_and_or_or ("?" expression ":" expression)*
-expression ::= expression_conditional_operator
+               ::= expression_and_and_or_or ("?" expression ":" expression)*
+expression     ::= expression_conditional_operator
 ```
