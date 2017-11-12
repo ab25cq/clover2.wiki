@@ -26,7 +26,7 @@ literal           ::= ("-"|"+")? (float | integer) | hex_number | oct_number
                     | path_literal | buffer_literal | regexp_literal
 
 charactor_literal ::= "'" '\' ('n'|'t'|'r'|'a'|'\'|'0'|.) "'"
-                    | "'" (0|...|127) "'" | "'" utf8 "'"
+                    | "'" [0 - 127] "'" | "'" utf8 "'"
 string_expression ::= '{' expression '}'
 escape_sequence   ::= '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.)
 string_literal    ::= '"' (not('"'|'\') | escape_sequence)* '"'
@@ -115,12 +115,12 @@ expression_mult   ::= expression_implements (("*"|"/"|"%") expression_implements
 expression_add    ::= expression_mult (("+"|"-") expression_mult)*
 expression_shift  ::= expression_add (("<<=" | ">>=") expression_add)*
 expression_comparison
-                  ::= expression_shift ((">="|"<="|">>"|"<<") expression_shift)*
+                  ::= expression_shift ((">="|"<="|">"|"<") expression_shift)*
 expression_equal  ::= expression_comparison (("=="|"!=") expression_comparison)*
 expression_and    ::= expression_equal ("&" expression_equal)*
 expression_xor    ::= expression_and ("^" expression_and)*
 expression_or     ::= expression_xor ("|" expression_xor)*
-expression_lor    ::= expression_or (("&&"|"||") expression_land_lor)*
+expression_lor    ::= expression_or (("&&"|"||") expression_lor)*
 expression_conditional
                   ::= expression_lor ("?" expression ":" expression)*
 expression        ::= expression_conditional
