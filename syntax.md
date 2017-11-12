@@ -3,17 +3,16 @@
 拡張BNFで構文を書きます。
 
 ```
+number ::= ('0'|...|'9')+ '.' ('0'|...|'9')+ ('f' | 'F')?
+         | ('0'|...|'9')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
+hex_number ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
+oct_number ::= '0' ('0'|...|'7')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' |'u')?
 word_and_slash ::= ('./' | '../')? alpha (alpha | '_' | '/')*
 word ::= alpha (alpha | '_')*
 simple_lambda_params ::= ('|' params_and_entry_to_lvtable (':' type )?)? block
 method_params ::= '(' (expression '@' (alpha | '_')* (',' expression '@' (alpha | '_')*)*)? ')' ('{' simple_lambda_params)?
 
 command_method_params ::= ";" | "\n" | ('${' (not '}')* '}' | "$" (alpha | number | '_')* | '\' .  | '"' . * '"' | "'" . * "'" )*
-
-number ::= ('0'|...|'9')+ '.' ('0'|...|'9')+ ('f' | 'F')?
-             | ('0'|...|'9')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
-hex_number ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
-oct_number ::= '0' ('0'|...|'7')* ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' |'u')?
 
 if_expression ::= "(" expression ")" "{" block
                   ("elif" "(" expression ")" "{" block)*
