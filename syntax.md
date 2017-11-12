@@ -8,63 +8,7 @@ word ::= alpha (alpha | '_')*
 simple_lambda_params ::= ('|' params_and_entry_to_lvtable (':' type )?)? block
 method_params ::= '(' (expression '@' (alpha | '_')* (',' expression '@' (alpha | '_')*)*)? ')' ('{' simple_lambda_params)?
 
-command_method_params ::= ";" | "\n" | 
-        while(1) {
-
-            while(1) {
-                if('$') {
-                    if('{') {
-
-                        while(1) {
-                            if(*info->p == '}') {
-                                info->p++;
-                                break;
-                            }
-                            else if(*info->p == '\0') {
-                                parser_err_msg(info, "require } to close ${ENV}");
-                                info->err_num++;
-                                break;
-                            }
-                            else {
-                                sBuf_append_char(&env_name, *info->p);
-                                info->p++;
-                            }
-                        }
-                    }
-                    else {
-                        while(isalnum(*info->p) || *info->p == '_') {
-                            sBuf_append_char(&env_name, *info->p);
-                            info->p++;
-                        }
-                    }
-                }
-                | '\\' .
-                | '"'
-                | '\'') {
-                    info->p++;
-                    squort = !squort;
-                }
-                else if(squort || dquort) {
-                    sBuf_append_char(&param, *info->p);
-                    info->p++;
-                }
-                else if(*info->p == ' ' || *info->p == '\t' || *info->p == '\n' || *info->p == ';' || *info->p == '\0' || *info->p == '|' || *info->p == '&') 
-                {
-                    break;
-                }
-                else {
-                    sBuf_append_char(&param, *info->p);
-                    info->p++;
-                }
-            }
-
-            if(*info->p == '\0' || *info->p == '\n' || *info->p == ';' 
-                || *info->p == '|' || *info->p == '&') 
-            {
-                break;
-            }
-        }
-    }
+command_method_params ::= ";" | "\n" | ('${' (not '}')* '}' | "$" (alpha | number | '_')* | '\' .  | '"' . * '"' | "'" . * "'" )*
 
 number ::= ('0'|...|'9')+ '.' ('0'|...|'9')+ ('f' | 'F')?
              | ('0'|...|'9')+ ('y' | 'uy' | 's' | 'us' | 'l' | 'ul' | 'u')?
@@ -132,10 +76,10 @@ expression_node ::=
     | "+" number
     | hex_number
     | oct_number
-    | get_number_FALSE
-    | '"' {not '"' | "\\" .} '"'
-    | ("B"|"b") '"' {not '"' | '\\0' | '\\n' | '\\t' | '\\r'  | '\\a' | '\\\\' | string_expression | .} '"'
-    | ("P"|"p") '"' {not '"' | '\\0' | '\\n' | '\\t' | '\\r'  | '\\a' | '\\\\' | string_expression | .} '"'
+    | number
+    | '"' (not '"' | '\' .)* '"'
+    | ("B"|"b") '"' (not('"'|'\') | '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.))* '"'
+    | ("P"|"p") '"' (not('"'|'\') | '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.))* '"'
     | "'\\n'"
     | "'\\t'"
     | "'\\r'"
@@ -178,24 +122,24 @@ expression_node ::=
     | word_and_slash type '.' word assign_operator
     | word_and_slash type '.' word '==' expression
     | word_and_slash method_params
-    | word_and_slash command_method_params { "||" word command_method_params | "&&" | ";" | "\n" }
+    | word_and_slash command_method_params ("||" word command_method_params | "&&" | ";" | "\n")*
     | word_and_slash
-    | "/" { "\\{" | "\{" string_expression | not "/" }  "/" {"g" | "i" | "s" | "m" | "A" | "D" | "U" | "x" }
-    | '(' expression ")"
+    | "/" ("\\{" | "\{" string_expression | not "/")*  "/" ("g" | "i" | "s" | "m" | "A" | "D" | "U" | "x")*
+    | '(' expression ')'
     | '&' expression
 
 expression_monadic_operator ::= ("++"|"--"|"~"|"!") expression_monadic_operator
                               | expression_node postposition_operator
-expression_implements ::= expression_monadic_operator {"implements" word}
-expression_mult_div ::= expression_implements {("*"|"/"|"%") expression_implements}
-expression_add_sub ::= expression_mult_div {("+"|"-") expression_mult_div}
-expression_shift ::= expression_add_sub {("<<=" | ">>=") expression_add_sub}
-expression_comparison_operator ::= expression_shift {(">=" | "<=" | ">>" | "<<") expression_shift}
-expression_comparison_equal_operator ::= expression_comparison_operator {("=="|"!=") expression_comparison_operator}
-expression_and ::= expression_comparison_equal_operator {"&" expression_comparison_equal_operator}
-expression_xor ::= expression_and {"^" expression_and}
-expression_or ::= expression_xor {"|" expression_xor}
-expression_and_and_or_or ::= expression_or {("&&" | "||") expression_and_and_or_or}
-expression_conditional_operator ::= expression_and_and_or_or {"?" expression ":" expression }
+expression_implements ::= expression_monadic_operator ("implements" word)*
+expression_mult_div ::= expression_implements (("*"|"/"|"%") expression_implements)*
+expression_add_sub ::= expression_mult_div (("+"|"-") expression_mult_div)*
+expression_shift ::= expression_add_sub (("<<=" | ">>=") expression_add_sub)*
+expression_comparison_operator ::= expression_shift ((">=" | "<=" | ">>" | "<<") expression_shift)*
+expression_comparison_equal_operator ::= expression_comparison_operator (("=="|"!=") expression_comparison_operator)*
+expression_and ::= expression_comparison_equal_operator ("&" expression_comparison_equal_operator)*
+expression_xor ::= expression_and ("^" expression_and)*
+expression_or ::= expression_xor ("|" expression_xor)*
+expression_and_and_or_or ::= expression_or (("&&" | "||") expression_and_and_or_or)*
+expression_conditional_operator ::= expression_and_and_or_or ("?" expression ":" expression)*
 expression ::= expression_conditional_operator
 ```
