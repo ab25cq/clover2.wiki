@@ -3,12 +3,13 @@
 拡張BNFで構文を書きます。
 
 ```
-number ::= ('1'|...|'9') ('0'|...|'9')* '.' ('0'|...|'9')+ ('f'|'F')?
-         | ('1'|...|'9') ('0'|...|'9')* ('y'|"uy"|'s'|"us"|'l'|'ul'|'u')?
-hex_number ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ ('y'|"uy"|'s'|"us"|'l'|"ul"|'u')?
-oct_number ::= '0' ('0'|...|'7')* ('y'|"uy"|'s'|"us"|'l'|"ul"|'u')?
 alpha ::= 'a'|...|'z'|'A'|...|'Z'
 num ::= '0'|...|'9'
+integer_prefix ::= ('y'|"uy"|'s'|"us"|'l'|'ul'|'u')
+number ::= ('1'|...|'9') ('0'|...|'9')* '.' ('0'|...|'9')+ ('f'|'F')?
+         | ('1'|...|'9') ('0'|...|'9')* integer_prefix?
+hex_number ::= '0x' ('0'|...|'9'|'a'|...|'f'|'A'|...|'F')+ integer_prefix?
+oct_number ::= '0' ('0'|...|'7')* integer_prefix?
 word_and_slash ::= ("./"|"../")? alpha (alpha|'_'|'/')*
 word ::= alpha (alpha | '_')*
 simple_lambda_params ::= ('|' params_and_entry_to_lvtable (':' type )?)? block
