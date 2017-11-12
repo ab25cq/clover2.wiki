@@ -22,12 +22,11 @@ type              ::= "lambda" ('(' type_list? ')')? (':' type)? '[]'? annotatio
 type_list         ::= type (',' type)*
 
 literal           ::= ("-"|"+")? number | hex_number | oct_number | boolean | "null"
-                    | charactor_literal
-                    | string_literal | path_literal | buffer_literal | regexp_literal
+                    | charactor_literal | string_literal
+                    | path_literal | buffer_literal | regexp_literal
 
 charactor_literal ::= "'" '\' ('n'|'t'|'r'|'a'|'\'|'0'|.) "'"
-                    | "'" [0 - 127] "'"
-                    | "'" utf8 "'"
+                    | "'" [0 - 127] "'" | "'" utf8 "'"
 string_expression ::= '{' expression '}'
 escape_sequence   ::= '\' ('0'|'n'|'t'|'r'|'a'|'\'|string_expression|.)
 string_literal    ::= '"' (not('"'|'\') | escape_sequence)* '"'
@@ -53,9 +52,8 @@ sortable_list     ::= ("sortable_list" | "slist") '{' expressions '}'
 hash              ::= "hash" '{' (expression_pair (',' expression_pair)*)? '}'
 tuple             ::= "tuple" '{' expressions '}'
 
-control_expression ::=
-                    | normal_block
-                    | if_expression | while_expression | for_expression | "break"
+control_expression::= normal_block | if_expression
+                    | while_expression | for_expression | "break"
                     | throw_expression | try_expression
                     | return_expression | new_expression
                     | "closure" block_object | "lambda" block_object | function
@@ -68,29 +66,25 @@ if_expression     ::= "if" "(" expression ")" block
 while_expression  ::= "while" "(" expression ")" block
 for_expression    ::= "for" "(" expression ";" expression ";" expression ")" block
 throw_expression  ::= "throw" expression
-try_expression    ::= "try" block "catch" params_and_entry_to_lvtable0 block
+try_expression    ::= "try" block "catch" "(" params_list ")" block
 return_expression ::= "return" expression?
 new_expression    ::= "new" type_for_new method_params
-block_object      ::= params_and_entry_to_lvtable0 (':' type)? block 
-function          ::= "def" word params_and_entry_to_lvtable0 (':' type)? block
+block_object      ::= "(" params_list ")" (':' type)? block 
+function          ::= "def" word "(" params_list ")" (':' type)? block
 iniherit          ::= "inherit" method_params
 
 param             ::= word ":" type
 params_list       ::= (param ("," param)*)?
-params_and_entry_to_lvtable0
-                  ::= "(" params_list ")"
 block             ::= "{" (expression ";"?)* "}"
 type_for_new      ::= word ('<' type_list '>')? ('[' expression "]")?
 
-assign_expression ::=
-                    | word_and_slash ':=' expression
+assign_expression ::= word_and_slash ':=' expression
                     | word_and_slash ':' type '=' expression
                     | word_and_slash '=' expression
                     | word_and_slash assign_operator expression
 assign_operator   ::= "+="|"-="|"*="|"/="|"%="|"<<="|">>="|"&="|"^="|"|="
 
-method_expression ::=
-                    | word_and_slash type '.' word method_params
+method_expression ::= word_and_slash type '.' word method_params
                     | word_and_slash type '.' word assign_operator expression
                     | word_and_slash type '.' word '==' expression
                     | word_and_slash method_params
