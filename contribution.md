@@ -1,0 +1,34 @@
+# 貢献
+
+## FORK と PULL REQUEST のライフサイクル
+
+1. https://github.com/ab25cq/clover2 リポジトリをフォークします
+
+2. ローカルPCにクローンします。
+
+```bash
+$ git clone git@github.com:youraccount/clover2.git
+$ cd clover2
+```
+
+3. clover2 の upstream repository を追加して & fetch & 確認します。
+
+```bash
+$ git remote add upstream git@github.com:ab25cq/clover2.git
+$ git fetch upstream
+$ git branch -a
+
+* master
+remotes/origin/HEAD -> origin/master
+remotes/origin/master
+remotes/upstream/master
+```
+
+4. fetch と upstream の marge 
+
+```
+$ git fetch upstream
+$ git merge upstream/master
+```
+
+5. github 上で pullrequest します。
