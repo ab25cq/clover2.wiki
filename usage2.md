@@ -60,6 +60,12 @@ iclover2というコマンドを実行すると起動されます。対話的に
 
 などと実行すればmakeは端末制御をしつつtoBool()で戻り値を得ることができます。
 
+逆に端末制御させたくない場合は"--no-contolling-terminal"という引数をつければ可能です。例えば
+
+    > list{ls("-no-controlling-terminal"), hostname(), pwd()}.each { it.less() }
+
+などです。lsはそのままだと端末制御されてしまうので、it.less()のlessで出力を得ることが出来ません。
+
 エラー出力はデフォルトでは次のメソッドに渡されませんが、"--getting-stderr"という引数をつければ可能です。例えば
 
     > make("--getting-stderr").head()
