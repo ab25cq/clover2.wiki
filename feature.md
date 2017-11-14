@@ -459,15 +459,13 @@ printfの第二引数にはArray&lt;Object&gt;を取るためです。とりあ�
 前述のとおりStudentクラスの定義はStudent.clcなどとファイル名を付けて保存してください。そのStudentクラスを使うスクリプト本体は
 Student.clなどとしてください。コンパイルは
 
-    > cclover2 Student.clc
-    > cclover2 Student.cl
+    > cclover2 Student.clcl
 
-とします。コンパイル後はStudent.clclという学生のデータ用のクラスファイルとStudent.cloという仮想マシン上で実行するための
-バイナリファイルが作成されます。
+とします。コンパイル後はStudent.oclclという学生のデータ用のクラスファイルが作られます。
 
 実行は
 
-    > clover2 Student.clo
+    > clover2 Student.cl
 
 です。
 
@@ -476,7 +474,7 @@ Student.clなどとしてください。コンパイルは
 クラスフィールドやクラスメソッドとはクラス固有のフィールドやメソッドのことです。
 インスタンスを作ってもクラスメソッドやクラスフィールドは新たには作られません。以下のように使います。
 
-clcファイル
+clclファイル
 
     class ClassA {
         classField: static int;
@@ -502,7 +500,7 @@ clファイル
 クラスフィールドをクラス側で初期化したい場合はinitializeメソッドにstaticをつけてください。
 クラスのロード時に呼ばれます。逆にクラスの削除時にはfinalizeメソッドが呼ばれます。
 
-clcファイル
+clclファイル
 
     class ClassB
     {
