@@ -105,7 +105,7 @@ cd, fg, jobsなどのシェルのコマンドも入ってます。Commandクラ�
 
 グロブも使えます。
 
-    > egrep main src/\*.c
+    > egrep main src/*.c
     src/compiler.c:int main(int argc, char** argv)
     src/interpreter.c:int main(int argc, char** argv)
     src/main.c:int main(int argc, char** argv, char* const * envp)
