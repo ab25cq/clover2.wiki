@@ -4,57 +4,52 @@
 
     > vim HelloWorld.cl
     println("HELLO WORLD");
-    > cclover2 HelloWorld.cl
-    > clover2 HelloWorld.clo
+    > clover2 HelloWorld.cl
     HELLO WORLD
 
 クラスバージョンでは
 
-    > vim HelloWorld.clc
+    > vim HelloWorld.clcl
     class HelloWorld 
     {
         def fun():static {
             println("HELLO WORLD");
         }
     }
-    > cclover2 HelloWorld.clc
+    > cclover2 HelloWorld.clcl
     > vim HelloWorld.cl
     HelloWorld.fun();
-    > cclover2 HelloWorld.cl
-    > clover2 HelloWorld.clo
+    > clover2 HelloWorld.cl
 
 です。
 
 ## ソースコード
 
-clover2のソースコードには2種類あります。一つがクラスを定義したソースファイルで拡張子はclcとしてください。
+clover2のソースコードには2種類あります。一つがクラスを定義したソースファイルで拡張子はclclとしてください。
 
-    > vim HelloWorld.clc
+    > vim HelloWorld.clcl
     class HelloWorld {
         def printHelloWorld(): static {
             println("HELLO WORLD");
         }
     }
-    > cclover2 HelloWorld.clc
+    > cclover2 HelloWorld.clcl
 
     > vim HelloWorld.cl
     HelloWorld.printHelloWorld();
-    > cclover2 HelloWorld.cl
-    > clover2 HelloWorld.clo
+    > clover2 HelloWorld.cl
     HELLO WORLD
 
-のようになります。`cclover2 HelloWorld.clc`はHelloWorld.clclというクラスファイルを作ります。
-`cclover2 HelloWorld.cl`はHelloWorld.cloという仮想マシン用の実行形式のファイルを作ります。
-実行形式であるHelloWorld.cloを引数にclover2を実行すると実行されます。
-2種類あるので、めんどくさいと思われるかもしれませんが、複雑なアプリケーションを作る場合はclcファイルを編集してクラスを作り
+のようになります。`cclover2 HelloWorld.clcl`はHelloWorld.oclclというクラスファイルを作ります。
+`clover2 HelloWorld.cl`はHelloWorld.oclという仮想マシン用の実行形式のファイルを作り、そのまま実行します。
+2種類あるので、めんどくさいと思われるかもしれませんが、複雑なアプリケーションを作る場合はclclファイルを編集してクラスを作り
 簡単なスクリプトを作りたいときはclファイルだけ編集することを想定してます。
 なので、この例でいえば単にHELLO WORLDしたいだけなので
 
     > vim HelloWorld.cl
     println("HELLO WORLD");
 
-    > cclover2 HelloWorld.cl
-    > clover2 HelloWorld.clo
+    > clover2 HelloWorld.cl
     HELLO WORLD
 
 で大丈夫です。
@@ -63,7 +58,7 @@ clover2のソースコードには2種類あります。一つがクラスを定
 
 Clover2はオープンクラスなのでクラスの定義後フィールドやメソッドを追加することができます。やり方は単に元のクラスが定義されたソースファイルをincludeして、クラスを定義するだけです。
 
-    > vim("a.cl");
+    > vim("a.clcl");
     class ClassA
     {
         field1:int;
@@ -74,8 +69,8 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
             self.field1 = value;
         }
     }
-    > vim("b.cl");
-    include "a.cl"
+    > vim("b.clcl");
+    include "a.clcl"
     class ClassA
     {
         field2:String;
@@ -88,9 +83,9 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
         }
     }
 
-これでClassAにはフィールドがfield1とfield2がありメソッドはsetField1とsetField2があるようになります。コンパイルはこの場合はb.clだけで大丈夫です。もし、a.clにb.clで定義されていないクラスがある場合はa.clのコンパイルも必要です。同名のメソッドがある場合後ろに定義されたメソッドが優先されます。その時、inherit(...)でひとつ前の定義のメソッドを呼び出すことができます。うまく使うとmixin-layersというレイヤーを重ねるようにコーディングするスタイルでプログラムが書けます。
+これでClassAにはフィールドがfield1とfield2がありメソッドはsetField1とsetField2があるようになります。コンパイルはこの場合はb.clclだけで大丈夫です。もし、a.clclにb.clclで定義されていないクラスがある場合はa.clclのコンパイルも必要です。同名のメソッドがある場合後ろに定義されたメソッドが優先されます。その時、inherit(...)でひとつ前の定義のメソッドを呼び出すことができます。うまく使うとmixin-layersというレイヤーを重ねるようにコーディングするスタイルでプログラムが書けます。
 
-    > vim("c.cl")
+    > vim("c.clcl")
     class ClassB
     {
         field1:int;
@@ -101,8 +96,8 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
             self.field1.toString().println();
         }
     }
-    > vim("d.cl")
-    include "c.cl"
+    > vim("d.clcl")
+    include "c.clcl"
     class ClassB
     {
         field2:String;
@@ -116,21 +111,21 @@ Clover2はオープンクラスなのでクラスの定義後フィールドや�
         }
     }
 
-d.clでフィールドが追加されてメソッドが上書きされています。上書きされたshowはメソッドコールのメソッド検索時にd.clのものが優先されます。showの中でinherit();が呼ばれているため、元のc.clのshow()が呼び出されてフィールドは両方のものが表示されます。上書されるメソッドに引数がある場合はinheritに引数をつけてください。<br>
+d.clclでフィールドが追加されてメソッドが上書きされています。上書きされたshowはメソッドコールのメソッド検索時にd.clclのものが優先されます。showの中でinherit();が呼ばれているため、元のc.clclのshow()が呼び出されてフィールドは両方のものが表示されます。上書されるメソッドに引数がある場合はinheritに引数をつけてください。<br>
 
-組み込みクラスのStringやHashなどにメソッドやフィールドを追加したい場合はClover2のソースファイルに含まれる。MyOwnLibrary.clcをincludeしてください。このMyOwnLibrary.clcにはFundamental.clc→Container.clc→String.clc→File.clc→Command.clc→MyOwnLibrary.clcの順でレイヤーが重ねられているため、これらのソースファイルも必要です。
+組み込みクラスのStringやHashなどにメソッドやフィールドを追加したい場合はClover2のソースファイルに含まれる。MyOwnLibrary.clclをincludeしてください。このMyOwnLibrary.clclにはFundamental.clcl→Container.clcl→String.clcl→File.clcl→Command.clcl→MyOwnLibrary.clclの順でレイヤーが重ねられているため、これらのソースファイルも必要です。
 一つ注意点はこの場合コンパイル時に-coreというオプションが必要になることです。
-例えば、StringやHashを機能拡張したソースファイルの名前がMyOwnLibrary2.clcだとすると
+例えば、StringやHashを機能拡張したソースファイルの名前がMyOwnLibrary2.clclだとすると
 
 ````
-> cclover2 -core MyOwnLibrary2.clc
+> cclover2 -core MyOwnLibrary2.clcl
 ````
 
-とコンパイルします。作られたオリジナルのString.clclなりArray.clclは$HOME/.clover2にコピーしてください。カレントディレクトリに関係なく、そのStringやArrayを使えるようになります。
+とコンパイルします。作られたオリジナルのString.oclclなりArray.oclclは$HOME/.clover2にコピーしてください。カレントディレクトリに関係なく、そのStringやArrayを使えるようになります。
 
 ## クラスファイルの登録
 
-クラスファイルの検索パスはカレントディレクトリと$HOME/.clover2となります。どのディレクトリからでもクラスを参照したい場合はclclファイルを$HOME/.clover2にコピーしてください。あとJITを有効にしている場合はダイナミックライブラリのコピーも必要になります。lib[クラス名].so, lib[クラス名].so.1.0.0を$HOME/.clover2にコピーしてください。無くても動いてしまいますがJITが有効にならずに動いてしまいます。
+クラスファイルの検索パスはカレントディレクトリと$HOME/.clover2となります。どのディレクトリからでもクラスを参照したい場合はoclclファイルを$HOME/.clover2にコピーしてください。あとJITを有効にしている場合はダイナミックライブラリのコピーも必要になります。lib[クラス名].so, lib[クラス名].so.1.0.0を$HOME/.clover2にコピーしてください。無くても動いてしまいますがJITが有効にならずに動いてしまいます。
 
 ----
 
