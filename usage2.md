@@ -39,12 +39,12 @@ iclover2というコマンドを実行すると起動されます。対話的に
 
 と実行すれば一時停止しているプログラムの一覧がリストで返されます。
 つまりサスペンドするとJob型のインスタンスがClover.jobsというリストに追加されているということです。
-もし詳しい動作が見たい方でUNIXのCが分かる方ならCommand.clcというソースファイルを見れば、内部的にどうなっているかわかると思います。
+もし詳しい動作が見たい方でUNIXのCが分かる方ならCommand.clclというソースファイルを見れば、内部的にどうなっているかわかると思います。
 
 端末制御するプログラムの一覧はCommand.controllingTerminalProgramsというEqualableList&lt;String&gt;に入っています。もし追加したい場合はこのリストにプログラム名を追加してください。
 
-    > vim("MyOwnLibrary2.clc")
-    include "MyOwnLibrary.clc"
+    > vim("MyOwnLibrary2.clcl")
+    include "MyOwnLibrary.clcl"
     class Command
     {
     　　def initialize():static {
