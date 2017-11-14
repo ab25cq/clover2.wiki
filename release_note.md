@@ -11,6 +11,8 @@ elif(a.is("String")) {
    #aはString
 }
 
+#aはanonymous
+
 version 3.0.6a リリース 2017/11/13
 
 端末制御するコマンドを端末制御させたくない場合は--no-controlling-terminalという引数を付けると端末制御しなくなりました。例えばlsは端末制御するのですが、以下のようにすると端末制御しません。
