@@ -13,15 +13,15 @@ Anonymousクラスに対するメソッドコールはインターフェース�
 
 Anonymousクラスにはisメソッドがあります。
 
-a:Anonymous = "ABC";
+    a:Anonymous = "ABC";
 
-if(a.is("Integer")) {
-   #aはInteger
-}
-elif(a.is("String")) {
-   #aはString
-}
+    if(a.is("Integer")) {
+        #aはInteger
+    }
+    elif(a.is("String")) {
+        #aはString
+    }
 
-#aはanonymous
+    #aはanonymous
 
 cast("String")などでも良いかもしれませんが一応入れておきました。
