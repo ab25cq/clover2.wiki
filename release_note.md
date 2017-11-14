@@ -2,16 +2,16 @@ version 3.0.7 リリース 2017/11/14
 
 Anonymousクラスにisメソッドを作りました。以下のように使います。
 
-a:Anonymous = "ABC";
+    a:Anonymous = "ABC";
 
-if(a.is("Integer")) {
-   #aはInteger
-}
-elif(a.is("String")) {
-   #aはString
-}
+    if(a.is("Integer")) {
+        #aはInteger
+    }
+    elif(a.is("String")) {
+        #aはString
+    }
 
-#aはanonymous
+    #aはanonymous
 
 version 3.0.6a リリース 2017/11/13
 
