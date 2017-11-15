@@ -1,4 +1,4 @@
-# 貢献
+# コントリビューション
 
 ## FORK と PULL REQUEST のライフサイクル
 
@@ -31,4 +31,14 @@ $ git fetch upstream
 $ git merge upstream/master
 ```
 
-5. github 上で pullrequest します。
+5. プルリクエストする前に忘れずにテストをします
+
+```
+make
+sudo make install
+make test
+```
+
+6. github 上で pullrequest します。
+
+
