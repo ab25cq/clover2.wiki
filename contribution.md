@@ -1,5 +1,9 @@
 # コントリビューション
 
+## 開発バージョン
+
+develop が開発版で、masterがリリースバージョンです。
+
 ## FORK と PULL REQUEST のライフサイクル
 
 1. https://github.com/ab25cq/clover2 リポジトリをフォークします
@@ -39,6 +43,6 @@ sudo make install
 make test
 ```
 
-6. github 上で pullrequest します。
+6. github 上で develop に pull request します。
 
 
