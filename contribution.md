@@ -15,6 +15,13 @@ $ git clone git@github.com:youraccount/clover2.git
 $ cd clover2
 ```
 
+3. develop をpull
+
+```bash
+$ git checkout develop
+$ git pull origin develop
+```
+
 3. clover2 の upstream repository を追加して & fetch & 確認します。
 
 ```bash
@@ -25,6 +32,8 @@ $ git branch -a
 * master
 remotes/origin/HEAD -> origin/master
 remotes/origin/master
+remotes/origin/develop
+remotes/upstream/develop
 remotes/upstream/master
 ```
 
@@ -35,7 +44,7 @@ $ git fetch upstream
 $ git merge upstream/master
 ```
 
-5. プルリクエストする前に忘れずにテストをします
+5. 開発＆テスト
 
 ```
 make
