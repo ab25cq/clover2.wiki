@@ -15,12 +15,18 @@ $ git clone git@github.com:youraccount/clover2.git
 $ cd clover2
 ```
 
-3. develop をpull
+3. developをcheckoutして開発します。
 
-```bash
-$ git checkout develop
-$ git pull origin develop
-```
+コマンド | 意味
+--- | ---
+|git checkout develop	| developブランチに移動
+git pull origin develop	| developブランチを更新
+git checkout -b feature-[task_name]	| developブランチから新しいブランチを生成してそのブランチにチェックアウト
+[add → commit → add → commit →...]	| ブランチ内で新機能開発
+git checkout develop	| developブランチに移動
+git pull origin develop	| developブランチを更新
+git merge --no-ff feature-[task_name]	| 作った新機能をマージする。このときに必ずコミットメッセージを残す(--no-ff)
+git push origin develop	| developブランチにプッシュ
 
 3. clover2 の upstream repository を追加して & fetch & 確認します。
 
@@ -56,3 +62,7 @@ make test
 6. github 上で develop に pull request します。
 
 
+```
+$ git checkout develop
+$ git push
+```
