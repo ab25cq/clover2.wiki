@@ -29,7 +29,8 @@ $ git remote add upstream git@github.com:ab25cq/clover2.git
 $ git fetch upstream
 $ git branch -a
 
-* master
+* develop
+master
 remotes/origin/HEAD -> origin/master
 remotes/origin/master
 remotes/origin/develop
