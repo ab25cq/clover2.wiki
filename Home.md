@@ -103,15 +103,17 @@ ubuntuでは
     ./configure --prefix=$HOME --with-optimize
     make
     make install
+    make test
 
-としてください。~/bin/にcclover2やclover2が入ると思います。
+としてください。~/bin/にcclover2やclover2が登録されます。
 もし管理者権限をお持ちならば
 
     ./configure --with-optimize
     make
     sudo make install
+    make test
 
-としてください。/usr/local/binにcclover2やclover2が入ります。
+としてください。/usr/local/binにcclover2やclover2が登録されます。
 インタプリタが必要な場合は
 `--with-interpreter`オプションを`./configure`に追加してください。iclover2という実行ファイル名でインタプリタが入ります。ただし、実行コードは微妙に遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)。正直誤差の範囲だと思いますが。
 MethodのJust In Compileが必要になる場合は`--with-jit`オプションを`./configure`に追加してください。
