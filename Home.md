@@ -50,19 +50,14 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
     "A,B,C".split(/,/) {it.append("X"); }
     { AX, BX, CX }
 
-    slist{1,2,3}.each {it.toString().printf("[%s]\n"); }
-    [1]
-    [2]
-    [3]
-
-    slist{1,2,3}.map { it.toString().toCommand() }.each { it.less() }
-
-    list{uname(), hostname(), pwd()}.each { it.less() }
-
     slist{1,2,3}.map { it * 2 }.each { it.printf("[%d]\n"); }
     [2]
     [4]
     [6]
+
+    slist{1,2,3}.map { it.toString().toCommand() }.each { it.less() }
+
+    list{uname(), hostname(), pwd()}.each { it.less() }
 
 # 動作環境
 
