@@ -59,6 +59,11 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 
     list{uname(), hostname(), pwd()}.each { it.less() }
 
+    slist{1,2,3}.map { it * 2 }.each { it.printf("[%d]\n"); }
+    [2]
+    [4]
+    [6]
+
 # 動作環境
 
 64bitと32bitのINTELのCPUで動きます。ARMは筆者が環境を持っていないので動くかどうか分かりません。
