@@ -1,3 +1,45 @@
+version 3.1.5 リリース 2017/11/20
+
+クラスの循環参照の問題を解決しました。
+
+    > vim ClassA.clcl
+    class ClassA {
+        field1: static int;
+
+        def hello(): static {
+            ClassB.hello();
+        }
+    }
+    > vim ClassB.clcl
+    class ClassB {
+        def hello(): static {
+            println("ClassA.field1 \{ClassA.field1}\n");
+        }
+    }
+
+このようなコードの場合ClassA.clcl, ClassB.clcl両方のコンパイルが通りませんが以下の様にすれば大丈夫です。
+
+    > vim ClassA.clcl
+    include "ClassB.clcl"
+
+    class ClassA {
+        field1: static int;
+
+        def hello(): static {
+            ClassB.hello();
+        }
+    }
+    > vim ClassB.clcl
+    include "ClassA.clcl"
+
+    class ClassB {
+        def hello(): static {
+            println("ClassA.field1 \{ClassA.field1}\n");
+        }
+    }
+
+循環参照しているソース両方でincludeしてください。どちらかのソースをコンパイルするとコンパイルが通ります。
+
 version 3.1.4 リリース 2017/11/18
 
 クラスの自動コンパイル機能を入れました。クラス名をファイル名に持つクラスは自動的にコンパイルされます。
