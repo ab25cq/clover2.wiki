@@ -144,6 +144,46 @@ clover2コマンドにソースファイル名を指定すると、自動的に�
 依存しているクラスも依存解析を再帰的に行うので、すべて自動的にコンパイルされます。
 clover2ではファイル名とクラス名は別でも動作しますが、クラス名とファイル名を同じにしておくと便利でしょう。
 
+## クラスの循環参照
+
+    > vim ClassA.clcl
+    class ClassA {
+        field1: static int;
+
+        def hello(): static {
+            ClassB.hello();
+        }
+    }
+    > vim ClassB.clcl
+    class ClassB {
+        def hello(): static {
+            println("ClassA.field1 \{ClassA.field1}\n");
+        }
+    }
+
+このようなコードの場合ClassA.clcl, ClassB.clcl両方のコンパイルが通りませんが以下の様にすれば大丈夫です。
+
+    > vim ClassA.clcl
+    include "ClassB.clcl"
+
+    class ClassA {
+        field1: static int;
+
+        def hello(): static {
+            ClassB.hello();
+        }
+    }
+    > vim ClassB.clcl
+    include "ClassA.clcl"
+
+    class ClassB {
+        def hello(): static {
+            println("ClassA.field1 \{ClassA.field1}\n");
+        }
+    }
+
+循環参照しているソース両方でincludeしてください。どちらかのソースをコンパイルするとコンパイルが通ります。
+
 ----
 
 [<< 前 Home](Home) [>> 次 主な機能](feature)
