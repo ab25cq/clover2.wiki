@@ -22,6 +22,6 @@ Anonymousクラスにはisメソッドがあります。
         #aはString
     }
 
-    #aはAnonymous
+    #aはString
 
 cast("String")などでも良いかもしれませんが一応入れておきました。
