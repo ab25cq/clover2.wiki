@@ -10,18 +10,3 @@ Anonymousクラスに対するメソッドコールはインターフェース�
 このようにします。Integerクラスには格納されたint型の数値を受け取るgetValue()というメソッドがありますが、Anonymous型へのメソッドコールは全てAnonymous型が戻り値となるため、毎回castする必要があります。castスペシャルメソッドはAnonymous型にのみ呼び出すことができます。
 
 プリミティブ型を除く全てのユーザークラスにはtoAnonymous()というAnonymous型に変換するスペシャルメソッドがあります。Genericsを使っているときに、実行時に問題がない場合でもコンパイル時の型チェックの問題で実装できない処理もtoAnonymousを使って実現することが可能です。
-
-Anonymousクラスにはisメソッドがあります。
-
-    a:Anonymous = "ABC";
-
-    if(a.is("Integer")) {
-        #aはInteger
-    }
-    elif(a.is("String")) {
-        #aはString
-    }
-
-    #aはString
-
-cast("String")などでも良いかもしれませんが一応入れておきました。
