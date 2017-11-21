@@ -1,3 +1,18 @@
+version 3.1.5b リリース 2017/11/21
+
+Anonymousクラスのisメソッドの仕様が変更されてます。if文のあとではAnonymousクラスに戻ってましたが、最後にisをしたクラスのままになるようになりました。ちょっとif文だけ特別なのもどうかと思いまして。
+
+    a:Anonymous = "ABC";
+
+    if(a.is("Integer")) {
+        #aはInteger
+    }
+    elif(a.is("String")) {
+        #aはString
+    }
+
+    #aはString
+
 version 3.1.5a リリース 2017/11/20
 
 自動コンパイル時のソースファイルの検索のアルゴリズムを改良しました。（特に普通は影響がない変更)
