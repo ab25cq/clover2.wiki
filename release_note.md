@@ -1,6 +1,6 @@
 version 3.1.6 リリース 2017/11/21
 
-isメソッドがAnonymousメソッド以外にも呼べるようになりました。List<Object>などで便利だと思います。
+isメソッドがAnonymousメソッド以外にも呼べるようになりました。List&gt;Object&lt;などで便利だと思います。
 
     > a := new List<Object>();
     > a.add(1);
