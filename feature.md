@@ -980,6 +980,20 @@ Javaと同じでnew T()はできません。Tはインターフェースなの�
 
 のように宣言するとfunというローカル変数にlambda(int,int):intというブロックオブジェクトが代入されます。fun(1,2)のように呼び出すことが出来ます。スコープはローカル変数と同じです。単なるブロックオブジェクトなのでメソッドの引数として渡したり別の変数に代入したりできます。
 
+## 列挙型
+
+    > vim EnumTest.clclc
+    class EnumTest {
+        enum { Value1, Value2, Value3 }
+        enum { BValue1, BValue2, BValue3 }
+    }
+    > vim enum_test.cl
+    Clover.test("enum test", EnumTest.Value1 == 0 && EnumTest.Value2 == 1 && EnumTest.Value3 == 2 && EnumTest.BValue1 == 0 && EnumTest.BValue2 == 1 && EnumTest.BValue3 == 2);
+    > clover2 enum_test.cl
+    enum test...OK
+
+になります。enum型の要素は初期化される単なるstatic intです。糖衣構文みたいなもんですね。
+
 ## 糖衣構文
 
 ### lambdaクラスの糖衣構文
