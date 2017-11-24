@@ -51,6 +51,7 @@
     * [文字列への式の埋め込み](feature#文字列への式の埋め込み)
     * [lambdaクラスの糖衣構文](feature#lambdaクラスの糖衣構文)
     * [return文の省略](feature#return文の省略)
+    * [メソッドのデフォルト引数](feature#メソッドのデフォルト引数)
 
 #### [型推論](typing)
 
