@@ -1,3 +1,18 @@
+version 3.1.8 リリース 2017/11/24
+
+列挙型
+
+    > vim EnumTest.clclc
+    class EnumTest {
+        enum { Value1, Value2, Value3 }
+        enum { BValue1, BValue2, BValue3 }
+    }
+    > vim enum_test.cl
+    Clover.test("enum test", EnumTest.Value1 == 0 && EnumTest.Value2 == 1 && EnumTest.Value3 == 2 && EnumTest.BValue1 == 0 && EnumTest.BValue2 == 1 && EnumTest.BValue3 == 2);
+    > clover2 enum_test.cl
+    enum test...OK
+になります。enum型の要素は初期化される単なるstatic intです。糖衣構文みたいなもんですね。
+
 version 3.1.7 リリース 2017/11/24
 
 メソッドのデフォルト引数を入れました。下記のように使います。
