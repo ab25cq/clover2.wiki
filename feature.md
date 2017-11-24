@@ -1027,8 +1027,6 @@ a()は123を返します。
 
 ### メソッドのデフォルト引数
 
-メソッドのデフォルト引数を入れました。下記のように使います。
-
     > vim ClassA.clcl
     class ClassA {
         def initialize() {}
