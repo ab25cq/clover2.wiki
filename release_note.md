@@ -1,3 +1,20 @@
+version 3.1.7 リリース 2017/11/24
+
+メソッドのデフォルト引数を入れました。下記のように使います。
+
+     > vim ClassA.clcl
+     class ClassA {
+         def initialize() {}
+         def method(a:int, b:int=2, c:int=3) {
+             return a + b + c;
+         }
+     }
+     > vim a.cl
+     a := new ClassA();
+     Clover.test("Method arg default value", a.method(1) == 6);
+     > clover2 a.cl
+     Method arg default value...OK
+
 version 3.1.6 リリース 2017/11/21
 
 isメソッドがAnonymousメソッド以外にも呼べるようになりました。List&lt;Object&gt;などで便利だと思います。
