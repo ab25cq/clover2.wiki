@@ -1025,6 +1025,25 @@ getは123を返します。
 
 a()は123を返します。
 
+### メソッドのデフォルト引数
+
+メソッドのデフォルト引数を入れました。下記のように使います。
+
+    > vim ClassA.clcl
+    class ClassA {
+        def initialize() {}
+        def method(a:int, b:int=2, c:int=3) {
+            return a + b + c;
+        }
+    }
+    > vim a.cl
+    a := new ClassA();
+    Clover.test("Method arg default value", a.method(1) == 6);
+    > clover2 a.cl
+    Method arg default value...OK
+
+上記のようにメソッドの引数のデフォルト値が設定できます。
+
 ----
 
 [<< 前 使い方](usage) [>> 次 型推論](typing)
