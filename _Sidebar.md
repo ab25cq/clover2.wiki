@@ -47,6 +47,7 @@
 * [ジェネリクス](feature#ジェネリクス)
 * [メソッドジェネリクス](feature#メソッドジェネリクス)
 * [関数](feature#関数)
+* [列挙型(enum)](feature#列挙型)　
 * [糖衣構文](feature#糖衣構文)
     * [文字列への式の埋め込み](feature#文字列への式の埋め込み)
     * [lambdaクラスの糖衣構文](feature#lambdaクラスの糖衣構文)
