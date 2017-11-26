@@ -1,3 +1,7 @@
+version 3.1.8b リリース 2017/11/26
+
+make uninstall && ./configure && make && make test && make installのコンパイル順に対応しました。
+
 version 3.1.8 リリース 2017/11/24
 
 列挙型
