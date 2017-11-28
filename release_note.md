@@ -14,7 +14,7 @@ setterとgetterがフィールドを定義すると自動的に定義される�
     a := new SetterAndGetter();
     a.field1(123);
     a.field2("ABC");
-    Clover.test("setter and getter", a.field1() == 123 && b.field2.equals("ABC"));
+    Clover.test("setter and getter", a.field1() == 123 && b.field2().equals("ABC"));
     
     # a.field3()は定義されているがa.field3(123)は定義されていない。
 
