@@ -18,6 +18,8 @@ setterとgetterがフィールドを定義すると自動的に定義される�
     
     # a.field3()は定義されているがa.field3(123)は定義されていない。
 
+デフォルトの定義が気に食わないときはそのようなメソッドを後から定義してください。Clover2は後から定義されたメソッドがメソッド検索時に優先されるので。
+
 version 3.1.8b リリース 2017/11/26
 
 make uninstall && ./configure && make && make test && make installのコンパイル順に対応しました。
