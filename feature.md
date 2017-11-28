@@ -994,7 +994,7 @@ Javaと同じでnew T()はできません。Tはインターフェースなの�
 
 になります。enum型の要素は初期化される単なるstatic intです。糖衣構文みたいなもんですね。
 
-## 自動setterとgetter定義
+## 自動setterとgetterの定義
 
 setterとgetterがフィールドを定義すると自動的に定義されるようになりました。(version 3.1.9より)
 
@@ -1010,7 +1010,7 @@ setterとgetterがフィールドを定義すると自動的に定義される�
     a := new SetterAndGetter();
     a.field1(123);
     a.field2("ABC");
-    Clover.test("setter and getter", a.field1() == 123 && b.field2.equals("ABC"));
+    Clover.test("setter and getter", a.field1() == 123 && b.field2().equals("ABC"));
 
     # a.field3()は定義されているがa.field3(123)は定義されていない。
 
