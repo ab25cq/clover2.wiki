@@ -54,7 +54,7 @@
     * [lambdaクラスの糖衣構文](feature#lambdaクラスの糖衣構文)
     * [return文の省略](feature#return文の省略)
     * [メソッドのデフォルト引数](feature#メソッドのデフォルト引数)
-    * [同一クラスのメソッドのself省略](feature#同一クラスのメソッドのself省略)
+    * [同一クラスのメソッドとフィールドのself省略](feature#同一クラスのメソッドとフィールドのself省略)
 
 #### [型推論](typing)
 
