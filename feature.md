@@ -1078,7 +1078,7 @@ a()は123を返します。
 
 上記のようにメソッドの引数のデフォルト値が設定できます。
 
-### 同一クラスのメソッドのself省略
+### 同一クラスのメソッドとフィールドのself省略
 
     > vim InternalMethodTest.clcl
     class InternalMethodTest {
@@ -1097,7 +1097,27 @@ a()は123を返します。
     > clover2 a.cl
     internal method test...OK
 
-上記のような感じです。フィールドの方はselfは省略できません。エディッタでのフィールド名の置き換えで便利なので。あとはローカル変数とフィールド名がバッティングするのは良くないと思うためです。
+上記のような感じです。
+
+同一クラスのフィールドのself省略
+
+    > vim InternalFieldTest.clcl
+    class InternalFieldTest {
+        field:int;
+        def initialize(value:int) {
+            field = value;
+        }
+        def get(): {
+            return field;
+        }
+    }
+    > vim a.cl
+    a := new InternalFieldTest(123);
+    Clover.test("internal field test", a.get() == 123);
+    > clover2 a.cl
+    internal field test...OK
+
+上記のような感じです。ローカル変数とフィールドとの名前空間がバッティングしますが検索のアルゴリズムはローカル変数が優先されるので、曖昧な時はフィールドにselfを付けてください。このアルゴリズムで、selfは省略しても特に問題ないと判断しました。今までのコードとも互換性があります。
 
 ----
 
