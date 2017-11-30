@@ -1,3 +1,25 @@
+version 3.2.2 リリース　2017/12/1
+
+同一クラスのフィールドのself省略
+
+    > vim InternalFieldTest.clcl
+    class InternalFieldTest {
+        field:int;
+        def initialize(value:int) {
+            field = value;
+        }
+        def get(): {
+            return field;
+        }
+    }
+    > vim a.cl
+    a := new InternalFieldTest(123);
+    Clover.test("internal field test", a.get() == 123);
+    > clover2 a.cl
+    internal field test...OK
+
+上記のような感じです。ローカル変数とフィールドとの名前空間がバッティングしますが検索のアルゴリズムはローカル変数が優先されるので、曖昧な時はフィールドにselfを付けてください。このアルゴリズムで、selfは省略しても特に問題ないと判断しました。今までのコードとも互換性があります。
+
 version 3.2.1 リリース　2017/12/1
 
 同一クラスのメソッドのself省略
