@@ -1,3 +1,38 @@
+version 3.2.3 リリース 2017/12/4
+
+when式が入りました。
+
+    a := 123;
+    when(a) {
+       1 {
+           println("1");
+       }
+       2,3 {
+           println("2,3");
+       }
+       123 {
+           prinntln("123");
+       }
+       else {
+           println("else");
+       }
+    }
+
+    a := "ABC";
+    when(a) {
+       "ABC" {
+           println("ABC");
+       }
+       "DEF","GHI" {
+           println("DEF or GHI");
+       }
+       else {
+           println("else");
+       }
+    }
+
+ユーザークラスの場合IEqualableインターフェースが実装されている必要があります。equalsによって値を比較しているためです。
+
 version 3.2.2b リリース 2017/12/1
 
 '{'や"...{..."などがあると正しくコンパイルできないバグを修正。なんで、こんなバグが残っていたんだろうroz
