@@ -1016,6 +1016,39 @@ setterとgetterがフィールドを定義すると自動的に定義される�
 
 デフォルトの定義が気に食わないときはそのようなメソッドを後から定義してください。Clover2は後から定義されたメソッドがメソッド検索時に優先されるので。
 
+## when文
+
+    a := 123;
+    when(a) {
+       1 {
+           println("1");
+       }
+       2,3 {
+           println("2,3");
+       }
+       123 {
+           prinntln("123");
+       }
+       else {
+           println("else");
+       }
+    }
+
+    a := "ABC";
+    when(a) {
+       "ABC" {
+           println("ABC");
+       }
+       "DEF","GHI" {
+           println("DEF or GHI");
+       }
+       else {
+           println("else");
+       }
+    }
+
+ユーザークラス
+
 ## 糖衣構文
 
 ### lambdaクラスの糖衣構文
