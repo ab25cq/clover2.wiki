@@ -1049,6 +1049,24 @@ setterとgetterがフィールドを定義すると自動的に定義される�
 
 ユーザークラスの場合IEqualableインターフェースが実装されている必要があります。equalsによって値を比較しているためです。
 
+whenには戻り値もあります。
+
+    > vim a.cl
+    a:int = when("ABC") {
+       "ABC" {
+           1;
+       }
+       "DEF","GHI" {
+           2;
+       }
+       else {
+           3;
+       }
+    }
+    Clover.test("when test", a == 1);
+    > clover2 a.cl
+    when test...OK
+
 ## 糖衣構文
 
 ### lambdaクラスの糖衣構文
