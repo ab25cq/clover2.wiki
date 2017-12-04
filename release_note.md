@@ -1,3 +1,22 @@
+version 3.2.3b
+whenには戻り値もあります。
+
+     > vim a.cl
+     a:int = when("ABC") {
+        "ABC" {
+            1;
+        }
+        "DEF","GHI" {
+            2;
+        }
+        else {
+            3;
+        }
+    }
+    Clover.test("when test", a == 1);
+    > clover2 a.cl
+    when test...OK
+
 version 3.2.3 リリース 2017/12/4
 
 when式が入りました。
