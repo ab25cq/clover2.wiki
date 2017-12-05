@@ -1073,7 +1073,23 @@ whenには戻り値もあります。
     > clover2 a.cl
     when test...OK
 
-whenの戻り値の方が違う場合Anonymous型が返されます。
+whenの戻り値の方が違う場合Anonymous型が返されます。castして使ってください。
+
+    > vim a.cl
+    a := when("ABC") {
+       "ABC" {
+           1;
+       }
+       "DEF","GHI" {
+           "ABC
+       }
+       else {
+           new Integer(123);
+       }
+    }
+    Clover.test("when test", a.cast("int") == 1);
+    > clover2 a.cl
+    when test...OK
 
 ## 糖衣構文
 
