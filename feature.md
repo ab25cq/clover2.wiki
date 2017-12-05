@@ -1073,6 +1073,8 @@ whenには戻り値もあります。
     > clover2 a.cl
     when test...OK
 
+whenの戻り値の方が違う場合Anonymous型が返されます。
+
 ## 糖衣構文
 
 ### lambdaクラスの糖衣構文
