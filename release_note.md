@@ -1,3 +1,6 @@
+version 3.2.6a
+whenにisと!isを入れました。
+
 version 3.2.6
 
 if文のバグを修正しました。
