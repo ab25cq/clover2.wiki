@@ -1091,6 +1091,34 @@ whenの戻り値の方が違う場合Anonymous型が返されます。castして
     > clover2 a.cl
     when test...OK
 
+when文ではisや!isも使えます。
+
+    > vim a.cl
+    a := when("ABC") {
+       is String {
+           1;
+       }
+       else {
+           new Integer(123);
+       }
+    }
+    Clover.test("when test2", a.cast("int") == 1);
+    > clover2 a.cl
+    when test2...OK
+
+    > vim a.cl
+    a := when("ABC") {
+       !is Integer {
+           1;
+       }
+       else {
+           new Integer(123);
+       }
+    }
+    Clover.test("when test3", a.cast("int") == 1);
+    > clover2 a.cl
+    when test3...OK
+
 ## 糖衣構文
 
 ### lambdaクラスの糖衣構文
