@@ -1,5 +1,6 @@
 version 3.2.7
 
+whenの仕様が変わってます。
 whenにwildcardを入れました。
 
      > vim PaternMatching.clcl
