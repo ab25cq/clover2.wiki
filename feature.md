@@ -1223,6 +1223,7 @@ wildcardは以下のように使います。wildcardはどんな値にもマッ�
        Clover.test("Pattern matching test5", j.equals("ABC"));
 
 ただし、wildcardはプリミティブ型には代入することができないので、wildcardを使いたい時はintクラスじゃなくてIntegerクラスなどを使ってください。
+またcase文で値を比較したい場合はequalsを実装する必要があります。まあ、これは当然ですが。
 
 ## 糖衣構文
 
