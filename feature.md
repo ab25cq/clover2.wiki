@@ -1026,13 +1026,13 @@ setterとgetterがフィールドを定義すると自動的に定義される�
 
     a := 123;
     when(a) {
-       1 {
+       case 1: {
            println("1");
        }
-       2,3 {
+       case 2,3: {
            println("2,3");
        }
-       123 {
+       case 123: {
            prinntln("123");
        }
        else {
@@ -1042,10 +1042,10 @@ setterとgetterがフィールドを定義すると自動的に定義される�
 
     a := "ABC";
     when(a) {
-       "ABC" {
+       case "ABC": {
            println("ABC");
        }
-       "DEF","GHI" {
+       case "DEF","GHI": {
            println("DEF or GHI");
        }
        else {
@@ -1059,10 +1059,10 @@ whenには戻り値もあります。
 
     > vim a.cl
     a:int = when("ABC") {
-       "ABC" {
+       case "ABC": {
            1;
        }
-       "DEF","GHI" {
+       case "DEF","GHI": {
            2;
        }
        else {
@@ -1077,10 +1077,10 @@ whenの戻り値の方が違う場合Anonymous型が返されます。castして
 
     > vim a.cl
     a := when("ABC") {
-       "ABC" {
+       case "ABC": {
            1;
        }
-       "DEF","GHI" {
+       case "DEF","GHI": {
            "ABC
        }
        else {
@@ -1174,7 +1174,7 @@ wildcardは以下のように使います。wildcardはどんな値にもマッ�
              "111";
          }
          else {
-             "else"$
+             "else"
          }
      }
 
