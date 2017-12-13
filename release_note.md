@@ -1,3 +1,18 @@
+version 3.2.8
+
+数値のラッパークラスのオブジェクト表現を入れました。
+
+    a:Integer = 5I;
+    b:UInteger = 5UI;
+    c:Byte = 5Y
+    d:UByte = 5UY;
+    e:Short = 5S;
+    f:UShort = 5US;
+    g:Long = 5L;
+    h:ULong = 5UL;
+    i:Float = 5.5F;
+    j:Double = 5.5D;
+
 version 3.2.7
 
 whenの仕様が変わってます。
