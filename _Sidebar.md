@@ -39,7 +39,7 @@
 * [クラスフィールドとクラスメソッド](feature#クラスフィールドとクラスメソッド)
 * [dynamic_class](feature#dynamic_class)
 * [boxingとunboxing](feature#boxingとunboxing)
-　　　　　　　　* [ラッパークラスの数値の表現](feature#ラッパークラスの数値の表現)
+    * [ラッパークラスの数値の表現](feature#ラッパークラスの数値の表現)
 * [プリミティブ型とスペシャルフィールド](feature#プリミティブ型とスペシャルフィールド)
 * [スペシャルメソッド](feature#スペシャルメソッド)
 * [インターフェース](feature#インターフェース)
