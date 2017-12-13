@@ -598,7 +598,18 @@ dynamic_classのオブジェクトにはどのようなメソッド名や引数�
 
 となります。
 
-## ラッパークラスの数値表現
+## ラッパークラスの数値の表現
+
+    a:Integer = 5I;
+    b:UInteger = 5UI;
+    c:Byte = 5Y
+    d:UByte = 5UY;
+    e:Short = 5S;
+    f:UShort = 5US;
+    g:Long = 5L;
+    h:ULong = 5UL;
+    i:Float = 5.5F;
+    j:Double = 5.5D;
 
 ## プリミティブ型とスペシャルフィールド
 
