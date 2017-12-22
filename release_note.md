@@ -1,3 +1,7 @@
+version 3.2.9
+
+オブジェクトに型情報が入りました。new Array<String>().className().equals("Array<String>")は真です。
+
 version 3.2.8
 
 数値のラッパークラスのオブジェクト表現を入れました。
