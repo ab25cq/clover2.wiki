@@ -1,5 +1,9 @@
 version 3.2.9
 
+クラスファイルの検索ルーチンにバグがありました。かなり致命的なバグでした。ダウンロードお願いします。
+
+version 3.2.9
+
 オブジェクトに型情報が入りました。new Array<String>().className().equals("Array<String>")は真です。
 
 version 3.2.8
