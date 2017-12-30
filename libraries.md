@@ -10,6 +10,7 @@
 * [pointerクラス](pointer)
 * [lambdaクラス](lambda)
 * [regexクラス](regex)
+* [Rangeクラス](Range)
 * [ファイルクラス](file)
 * [パスクラス](path)
 * [ディレクトリクラス](directory)
