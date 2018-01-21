@@ -119,7 +119,7 @@ ubuntuでは
 `--with-interpreter`オプションを`./configure`に追加してください。iclover2という実行ファイル名でインタプリタが入ります。ただし、実行コードは微妙に遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)。正直誤差の範囲だと思いますが。
 MethodのJust In Compileが必要になる場合は`--with-jit`オプションを`./configure`に追加してください。
 環境の違いよって`--with-optimize`でセグメンテーション違反が出る場合は`--with-optimize`を外してみて実行してください。かなり処理速度が遅くなりますが、セグメンテーション違反がでなくなるかもしれません。また--with-jitで動作が不安定な場合は--with-jitを外して実行してみてください。まだJITの開発は発展途上でバグが幾つかあります。また徐々に修正していくので、--with-jitで不安定な場合は--with-jitを外してください。
-一応　--with-jitは
+--with-jitはversion 3.5で安定しています。それでもバグが出るようなら--with-jitを外して使ってみてください。　
 
 ----
 
