@@ -62,7 +62,7 @@ String.matchは文字列が正規表現にマッチするかどうかbool値で�
 
 正規表現は/.../と表現します。 `"ABC"` は数値でないため `\d` にはマッチしません。そのためfalseが返っています。ABCは行頭にAが来ているため^Aにはマッチします。そのためtrueが返っています。グループ化文字列を取りたい場合は以下の様にします。グループ化文字列とはマッチした正規表現で()で囲んだ部分の文字列を言います。
 
-    > group_strings := new EqualableList&lt;String>();
+    > group_strings := new EqualableList&lt;String&gt;();
     list {}
     > "ABCABCABC".match(/^A(..)/, group_strings);
     true
@@ -78,7 +78,7 @@ String.subは文字列を変換するメソッドで以下の様に使います�
 
 /^A/で行頭のAを表します。それを"B"に変換しています。グループ化した文字列を得たい場合は以下の様にしてください。
 
-    > group_strings = new EqualableList&lt;String>();
+    > group_strings = new EqualableList&lt;String&gt;();
     list {}
     > "ABCABCABC".sub(/A(..)/g, "B", group_strings);
     BBB
@@ -103,7 +103,7 @@ gなどの正規表現のオプションには以下があります。
 
 subにはlambda式もとることができます。
 
-    > "ABCABCABC".sub(/A(.)(.)/g, lambda(match_string:String, group_strings:EqualableList&lt;String>):String {
+    > "ABCABCABC".sub(/A(.)(.)/g, lambda(match_string:String, group_strings:EqualableList&lt;String&gt;):String {
         return "A".append(group_strings.join("+"));
     })
     AB+CAB+CAB+C
@@ -122,7 +122,7 @@ scan(/./)によって一文字ずつ文字がとられてlistになっていま�
 
 `scan(/\d\d\d/)` によって数値３桁を取り出すことができます。lambda式を取ることもできます。
 
-    > "ABC123ABC345".scan(/\d\d\d/, lambda(match_string:String, group_strings:EqualableList<String>): String {
+    > "ABC123ABC345".scan(/\d\d\d/, lambda(match_string:String, group_strings:EqualableList&lt;String&gt;): String {
         return match_string.scan(/./).join("+");
     });
     list {1+2+3,3+4+5}

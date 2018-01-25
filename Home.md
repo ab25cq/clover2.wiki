@@ -69,23 +69,24 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 
 # ライセンス
 
-GPLです。readlineがGPLなので、それを利用しているclover2もGPLとなっています。
+GPL2です。readlineがGPL2なので、それを利用しているclover2もGPL2となっています。
 
 # インストール
 
 ## 依存ライブラリ
 
-コンパイル前に依存しているライブラリの開発版のインストールが必要です。math, iconv,pcre,readlineの5つのライブラリが必要です。
+コンパイル前に依存しているライブラリの開発版のインストールが必要です。math, iconv,pcre,readline,libzの6つのライブラリが必要です。
 Fedoraでしたら、ライブラリ名-develが開発版になります。Debian系(ubuntuなど)はライブラリ名-devのはずです。
 詳しくは検索して調べてください。
 あとコンパイルにはctagsが必要です。ctagsもインストールしてください。
-ちなみにmathは数学用の関数、iconvは多言語化、pcreは正規表現, readlineはインタプリタのインターフェースです。
+ちなみにmathは数学用の関数、iconvは多言語化、pcreは正規表現, readlineはインタプリタのインターフェース、libzは圧縮ファイルの解凍用のライブラリです。
 configureオプションに--with-jitしてジャストインタイムコンパイルを有効にする場合はLLVMが必要になります。筆者の環境では3.8と3.9です。4.0や5.0で動くかはわかりません。(確認しましたが動きません)
 
 ubuntuでは
 
     sudo apt-get install clang
     sudo apt-get libpcre3-dev
+    sudo apt-get intall libz-dev
 
 辺りが必要です。
 
@@ -117,9 +118,8 @@ ubuntuでは
 としてください。/usr/local/binにcclover2やclover2が登録されます。
 インタプリタが必要な場合は
 `--with-interpreter`オプションを`./configure`に追加してください。iclover2という実行ファイル名でインタプリタが入ります。ただし、実行コードは微妙に遅くなります。(Signal Interprruptの判定がコードに埋め込まれるため)。正直誤差の範囲だと思いますが。
-MethodのJust In Compileが必要になる場合は`--with-jit`オプションを`./configure`に追加してください。
-環境の違いよって`--with-optimize`でセグメンテーション違反が出る場合は`--with-optimize`を外してみて実行してください。かなり処理速度が遅くなりますが、セグメンテーション違反がでなくなるかもしれません。また--with-jitで動作が不安定な場合は--with-jitを外して実行してみてください。まだJITの開発は発展途上でバグが幾つかあります。また徐々に修正していくので、--with-jitで不安定な場合は--with-jitを外してください。
---with-jitはversion 3.5で安定しています。それでもバグが出るようなら--with-jitを外して使ってみてください。　
+Methodのネイティブコードコンパイルが必要になる場合は`--with-jit`オプションを`./configure`に追加してください。
+環境の違いよって`--with-optimize`でセグメンテーション違反が出る場合は`--with-optimize`を外してみて実行してください。かなり処理速度が遅くなりますが、セグメンテーション違反がでなくなるかもしれません。また--with-jitで動作が不安定な場合は--with-jitを外して実行してみてください。--with-jitはversion 3.5で安定しています。それでもバグが出るようなら--with-jitを外して使ってみてください。　
 
 ----
 
