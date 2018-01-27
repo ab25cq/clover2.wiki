@@ -1,3 +1,5 @@
+English page is here(Home-en)
+
 # Clover2 仕様書
 
 # はじめに
