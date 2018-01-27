@@ -39,12 +39,13 @@ Method names, external command names, file names are also supplemented. Just lik
 
 9. You can type in method block types. The following code works.
 
-`` `
+```
 > a: SortableList <String> = slist {1,2,3} .map {it.toString ()}
-`` `
+```
 
 # Sample code
 
+```
     "A, B, C" .split (/, /) {it.append ("X");}
     {AX, BX, CX}
 
@@ -56,6 +57,7 @@ Method names, external command names, file names are also supplemented. Just lik
     list {1,2,3} .map {it.toString (). toCommand ()} .each {it.less ()}
 
     list {uname (), hostname (), pwd ()}. each {it.less ()}
+```
 
 # Operating environment
 
@@ -81,38 +83,38 @@ Incidentally, math is a function for mathematics, iconv is multilingualized, pcr
 LWVM is required to enable just-in-time compilation by --with-jit to configure option. It is 3.8 and 3.9 in my environment. I do not know whether it will work with 4.0 or 5.0. (I checked but it does not work)
 
 In ubuntu
-
+```
     sudo apt-get install clang
     sudo apt-get libpcre3-dev
     sudo apt-get intall libz-dev
-
+```
 A neighborhood is necessary.
 
 Compile
 
 Please get the source code first.
-
+```
     git clone https://github.com/ab25cq/clover2.git
-
+```
 You can get it at.
-
+```
     cd clover2
-
+```
 As
-
+```
     ./configure --prefix = $HOME --with-optimize
     make
     make install
     make test
-
+```
 Please. cclover2 and clover2 are registered in ~ / bin /.
 If you have administrator privileges
-
+```
     ./configure --with-optimize
     make
     sudo make install
     make test
-
+```
 Please. cclover2 and clover2 are registered in /usr/local/bin.
 If you need an interpreter
 Add the `--with-interpreter` option to`./ configure`. An interpreter is entered with the executable file name iclover 2. However, the execution code is delicately delayed. (Since the judgment of Signal Interprrupt is embedded in the code). I think that it is a range of honest error.
