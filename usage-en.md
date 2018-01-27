@@ -2,10 +2,12 @@
 
 ## HELLO WORLD
 
-    > vim HelloWorld.cl<br>
-    println ("HELLO WORLD");<br>
-    > clover2 HelloWorld.cl<br>
-    HELLO WORLD<br>
+``
+    > vim HelloWorld.cl
+    println("HELLO WORLD");
+    > clover2 HelloWorld.cl
+    HELLO WORLD
+``
 
 In the class version
 
