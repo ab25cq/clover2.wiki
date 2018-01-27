@@ -30,12 +30,12 @@ Method names, external command names, file names are also supplemented. Just lik
 
 8. You can write like a shell and REPL can be used instead of shell. Complementation also has the same function as shell. Since job control is also performed, fg and jobs etc. also move. However, the function is more limited than the shell.
 
-`` `
+```
 > ls - al | less
 > egrep str src / *. c
 > make && make install && make test
 > ./configure --prefix = $ HOME --with - optimize --with - interpreter
-`` `
+```
 
 9. You can type in method block types. The following code works.
 
