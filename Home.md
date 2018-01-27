@@ -1,4 +1,5 @@
-English page is here [Home-en]
+English page is here [Home-en](Home-en Home-en)
+
 
 # Clover2 仕様書
 
