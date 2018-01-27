@@ -4,7 +4,8 @@
 
     > vim HelloWorld.cl
     println ("HELLO WORLD");
-    > clover2 HelloWorld.cl
+    
+    > clover2 HelloWorld.cl
     HELLO WORLD
 
 In the class version
