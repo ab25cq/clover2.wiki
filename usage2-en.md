@@ -139,4 +139,4 @@ In that case run bash, zsh or yash and run it on the shell or System.system ("/ 
 
 Shell mode is only a bonus. The shell should use a proper shell after all. It is a function I personally make for use instead of shell.
 
-[<< Previous library reference] (libraries) [>> extension library] (extension)
+[<< Previous library reference](libraries-en) [>> extension library](extension-en)

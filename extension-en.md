@@ -25,4 +25,4 @@ For details, please look at `ext.clc`,` ext.cl`, `ext / hello.c` and learn how t
 
 ----
 
-[<< Advanced Advanced Usage] (usage 2) [>> Next Postscript] (conclusion)
+[<< Advanced Advanced Usage](usage2-en) [>> Next Postscript](conclusion-en)

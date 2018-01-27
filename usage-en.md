@@ -188,4 +188,4 @@ Include in both the circular reference source. Compiling either source goes thro
 
 ----
 
-[<< Previous Home] (Home-en) [>> next main function] (feature-en)
+[<< Previous Home](Home-en) [>> next main function](feature-en)

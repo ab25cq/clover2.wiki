@@ -31,4 +31,4 @@ Arguments and return values ​​can be omitted in the method block. The argume
 
 ----
 
-[<< Pre-main function] (feature) [>> next library reference] (libraries)
+[<< Pre-main function](feature-en) [>> next library reference](libraries-en)

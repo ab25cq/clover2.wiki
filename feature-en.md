@@ -1339,4 +1339,4 @@ It is like the above. Although the namespace of the local variable and the field
 
 ----
 
-[<< previous usage] (usage) [>> next type inference] (typing)
+[<< previous usage](usage-en) [>> next type inference](typing-en)

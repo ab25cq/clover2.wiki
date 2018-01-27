@@ -9,7 +9,7 @@ Then enjoy programing! <br>
 
 # Author information
 
-Minato Daini lives and lives in Kameoka City Kyoto Prefecture Aizu University born Care Welfare Born on February 21, 1953 Married.
+Minato Daini lives and lives in Kameoka City, Kyoto Prefecture born. Aizu University. Care Welfare. Born on February 21, 1978. Married.
 
 # blog
 
@@ -18,4 +18,4 @@ Link here → <a href="http://daisukeminato.hatenablog.jp"> Clover 2 Development
 
 ----
 
-[<< Pre-extension library] (extension)
+[<< Pre-extension library](extension-en)
