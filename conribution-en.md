@@ -10,10 +10,11 @@ Life cycle of ## FORK and PULL REQUEST
 
 2. Clone to the local PC.
 
-`` `bash
-$ git clone git@github.com: youraccount / clover2.git
+```
+bash
+$ git clone git@github.com:youraccount/clover2.git
 $ cd clover 2
-`` `
+```
 
 3. Develop by checkout.
 
@@ -30,39 +31,43 @@ git push origin develop | push to develop branch
 
 3. Add clover2 's upstream repository and & fetch & confirm.
 
-`` `bash
+```
+bash
 $ git remote add upstream git@github.com: ab25cq / clover2.git
 $ git fetch upstream
 $ git branch -a
+```
 
 * develop
+
+```
 master
 remotes / origin / HEAD -> origin / master
 remotes / origin / master
 remotes / origin / develop
 remotes / upstream / develop
 remotes / upstream / master
-`` `
+```
 
 4. marge of fetch and upstream
 
-`` `
+```
 $ git fetch upstream
 $ git merge upstream / master
-`` `
+```
 
 5. Development & Test
 
-`` `
+```
 make
 sudo make install
 make test
-`` `
+```
 
 6. Pull request develop on github.
 
 
-`` `
+```
 $ git checkout develop
 $ git push
-`` `
+```

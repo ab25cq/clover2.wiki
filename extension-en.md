@@ -10,15 +10,16 @@ The following reference sources are ext.clc, ext.cl, ext / hello.c. As a test co
 Another point to note is that the native method can only be made static. We can define it as a class method. This is because native method is supposed to be defined as a thin wrapper of C language functions. Once you have prepared a C language wrapper method, the other idea is to use Clover 2 class to write the process.
 
 I will write in detail for a while. First of all, please write the function with reference to ext / hello.c in C language. Then create a dynamic library containing that function. As for how to make dynamic library, there should be a command which makes dynamic library in Makefile, please refer to it. Load it using System.dlopen in the class method initialize of the class whose native method you want to define. Then get a pointer to the function in System.dlsym. Pointer to the function obtained
-
+```
     def put_fun_to_hash_for_native_method (
         path: String, fun_name: String, native_method: pointer): static native;
+```
 
 Register in Clover 2 with method.
-
-    put_fun_to_hash_for_native_method (
+```
+    put_fun_to_hash_for_native_method(
         path: String, fun_name: String, native_method: pointer)
-
+```
 For example, the path of the argument of the argument is passed the string "Test.fun (int, int)" for the fun (a: int, b: int) method of the TestA class. There is no space in this "Test.fun (int, int)". If there is no argument, it will be "Test.fun ()" etc. The fun_name of the second argument is "Teset_fun". And in C, defining a function called Test_fun is over. Refer to ext.clc for how to register C functions as methods of Clover 2.
 
 For details, please look at `ext.clc`,` ext.cl`, `ext / hello.c` and learn how to write C in` src / class_system.c`.

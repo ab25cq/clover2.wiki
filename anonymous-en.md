@@ -4,8 +4,11 @@ Anonymous type is a type that can be assigned to any class variable. Conversely,
 
 Method calls for Anonymous classes are handled dynamically as well as interfaces. However, unlike the interface, type checking is not done at compile time, and any method can be called. If the method can not be found at run time, a Method not found exception occurs at run time. The return value of the method call to the Anonymous class is always Anonymous. Anonymous is handled at compile time as a return value even if the returned value of the called method is bool. If you want to convert to another type please call cast special method.
 
+```
     a: Anonymous = new Integer (3);
     a.getValue (). cast ("int") == 3;
+```
+
 
 I will do like this. The Integer class has a method named getValue () that accepts the stored numeric value of type int, but since all method calls to Anonymous type are returned by Anonymous type, it is necessary to cast each time. Cast special methods can only be called on Anonymous type.
 
