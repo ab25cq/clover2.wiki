@@ -34,7 +34,7 @@ Method names, external command names, file names are also supplemented. Just lik
 > ls - al | less
 > egrep str src / *. c
 > make && make install && make test
-> ./configure --prefix = $ HOME --with - optimize --with - interpreter
+> ./configure --prefix=$HOME --with-optimize --with-interpreter
 ```
 
 9. You can type in method block types. The following code works.
