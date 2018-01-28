@@ -46,17 +46,17 @@ Method names, external command names, file names are also supplemented. Just lik
 # Sample code
 
 ```
-    "A, B, C" .split (/, /) {it.append ("X");}
+    "A,B,C".split(/,/) {it.append("X");}
     {AX, BX, CX}
 
-    slist {1,2,3} .map {it * 2} .each {it.printf ("[%d] \ n");}
+    slist {1,2,3}.map{ it * 2 }.each { it.printf ("[%d] \ n"); }
     [2]
     [4]
     [6]
 
-    list {1,2,3} .map {it.toString (). toCommand ()} .each {it.less ()}
+    list {1,2,3}.map{ it.toString().toCommand() }.each{ it.less() }
 
-    list {uname (), hostname (), pwd ()}. each {it.less ()}
+    list {uname(), hostname(), pwd()}.each { it.less () }
 ```
 
 # Operating environment
@@ -102,7 +102,7 @@ You can get it at.
 ```
 As
 ```
-    ./configure --prefix = $HOME --with-optimize
+    ./configure --prefix=$HOME --with-optimize
     make
     make install
     make test
