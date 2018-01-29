@@ -350,18 +350,18 @@ Conversely, if you use an operator for a non-primitive type, it is unboxed and c
 
 ### Representation of Numbers
 ```
-    Numbers 123, 256, etc. Represent a number in decimal.
-    0x Numeric value OxFF, 0x11, etc. Represent a number in hexadecimal.
-    0 Numeric values ​​017, 011, etc. Express the number in octal.
-    Numerical value numerical values ​​f 1.1 f, 2.2 f, etc. Represents a float type decimal.
-    Numerical value 1.1, 2.2, etc. Represents a decimal number of type double.
-    Number y 123y etc. Represents a numeric value of type byte.
-    Numerical uy 256 uy etc. Represents a numeric value of ubyte type.
-    Numerical values ​​such as s 123s. Represents a short numeric value.
-    Numerical us 123us etc. It represents ushort type numeric value.
-    Numerical values ​​such as u 123u. Represents a numeric value of uint type.
-    Number l 123456 l etc. Represents a long type number.
-    Numerical ul 123456 ul and so on. Represents a numeric value of ulong type.
+    (Numbers) 123, 256, etc. Represent a number in decimal.
+    0x(Numeric value) OxFF, 0x11, etc. Represent a number in hexadecimal.
+    0(Numeric values) ​​017, 011, etc. Express the number in octal.
+    (Numerical value)f 1.1f, 2.2 , etc. Represents a float type decimal.
+    (Numerical value) 1.1, 2.2, etc. Represents a decimal number of type double.
+    (Number)y 123y etc. Represents a numeric value of type byte.
+    (Numerical)uy 256uy etc. Represents a numeric value of ubyte type.
+    (Numerical)s 123s. Represents a short numeric value.
+    (Numerical)us 123us etc. It represents ushort type numeric value.
+    (Numerical)u 123u. Represents a numeric value of uint type.
+    (Number)l 123456l etc. Represents a long type number.
+    (Numerical)ul 123456ul and so on. Represents a numeric value of ulong type.
 ```
 
 ## array
