@@ -30,7 +30,7 @@ read () reads all the files, stores them in the Buffer object, and returns it. A
 ```
     > p"x.txt".write(B"ABC")
     3
-    > cat "x.txt")
+    > cat("x.txt")
     ABC
 ```
 A write writes a Buffer object to the file. The file permissions are written with 0644. Like File.write, since the System.O_TRUNC flag is attached, the file is overwritten. Caution is required.
@@ -45,7 +45,7 @@ chmod changes the file permissions. Since it is 0777, it is -rwxrwxrwx. There is
 ```
 chown changes the owner of the file. The first argument is the user ID and the second is the group ID. The user ID is written in / etc / passwd and the group ID is written in / etc / group. You will not use it without root authority. If you want to get the user ID from the user name, you can read / etc / passwd and use scan. Or it might be useful to create such a method in the Path class itself. I will leave it to everyone around here. lchown changes the owner of the file of the symbolic link itself.
 ```
-    > p "x.txt".unlink()
+    > p"x.txt".unlink()
     > ls("x.txt")
     I can not access ls: x.txt: No such file or directory
 ```
@@ -67,16 +67,17 @@ utime changes the file access time and modification time. The first argument is 
     true
 ```
 fnmatch performs file name determination by glob. Globbing is also different from regular expression in pattern matching of file names. If you are using a shell I think that you know. It was called wild card in MS-DOS. The glob has the followings.
-
+```
     ? Match any single character
     * Matches any string
     [AB] Matches A and B.
     Same as [A - Fa - f 0 - 9] [ABDEFGabcdef 0 123456789]
     [! A] Match one character except A
 ```
-p "src/main.c".fnmatch("*.c")
 ```
-     returns true because it matches \ *. c. I think that the second argument of fnmatch does not use much, but it is a flag like the following.
+p"src/main.c".fnmatch("*.c")
+```
+     returns true because it matches \*.c. I think that the second argument of fnmatch does not use much, but it is a flag like the following.
 
     System.FNM_NOESCAPE If this flag is set, backslash (\) is handled as normal character instead of escape character.
     System.FNM_PATHNAME When this flag is set, slash (/) in string is matched only to the slash itself in pattern and metacharacters of asterisks (*) and question marks (?), Bracket expressions including slashes ( Do not match []).
