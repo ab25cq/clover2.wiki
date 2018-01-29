@@ -1,6 +1,6 @@
 # Path class
 
-The Path class represents a file path. A representation of the value of an object is a string enclosed in double quotes after p, such as p "src /" and p.
+The Path class represents a file path. A representation of the value of an object is a string enclosed in double quotes after p, such as p "src/" and p.
 Let's quickly introduce the method.
 ```
     > p"src/main.c".realpath ()
@@ -8,7 +8,7 @@ Let's quickly introduce the method.
 ```
 realpath () returns the absolute path. One point to note is that the file must exist. If you need an absolute path of a nonexistent file, there is a method of temporarily creating a file with touch etc., then erasing it after reading the realpath method.
 ```
-    >p"src/main.c".dirname ()
+    > p"src/main.c".dirname ()
     src
 ```
 dirname () returns the path of the directory portion of the path.
@@ -89,13 +89,13 @@ System.FNM_LEADING_DIR This flag is an extension in GNU. If this is set, if the 
 I do not understand well either. I have copied from man. It may be rarely necessary. I think that it is better to use regular expressions for fine file name processing ,,,,,.
 ```
     > p"x.txt".link("z.txt");
-    > ls("- al", "z.txt");
+    > ls("-al", "z.txt");
     -rw-r - r - 2 ab25cq ab25cq 4 March 12:06 z.txt
 ```
 link makes a hard link. A hard link from x.txt to z.txt was created. A hard link is a function that allows you to create two or more different names in the same file. In this case, x.txt and z.txt are the same file.
 ```
     > p"x.txt".symlink("y.txt");
-    > ls("- al", "y.txt");
+    > ls("-al", "y.txt");
     lrwxrwxrwx 1 ab25cq ab25cq 5 March 2 12: 09 y.txt -> x.txt
 ```
 symlink creates a symbolic link. It is a short cut in Windows. In this case, x.txt and y.txt are not the same thing but when accessing y.txt the link will be traced and treated as x.txt.
@@ -106,7 +106,7 @@ symlink creates a symbolic link. It is a short cut in Windows. In this case, x.t
 readlink reads and returns the name of the file pointed to by the symbolic link.
 ```
     > p"y.txt".rename ("y2.txt")
-    > ls("- al", "y2.txt")
+    > ls("-al", "y2.txt")
     lrwxrwxrwx 1 ab25cq ab25cq 5 March 2 12: 13 y2.txt -> x.txt
 ```
 reanme changes the file name.
@@ -133,7 +133,7 @@ Create a directory. Permission is 0755. If you want to create it with different 
 ```
 Delete the directory.
 ```
-    > p"src /".entries ()
+    > p"src/".entries ()
     list {src/byte.c, src/exception.c, src/script_ctime.c, src/constant.o, ...., src/code.c}
 ```
 Returns a list of files in the directory as a SortableList <String> type.
