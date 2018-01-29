@@ -179,7 +179,7 @@ You can eliminate some bits by taking & 0xFF etc for bit inversion.
 ## loop
 
 Loops are for controlling the flow of programs. It is used when you want to iterate.
-clover 2 has a while statement and a for statement. Anyway, I'll give you an example.
+clover2 has a while statement and a for statement. Anyway, I'll give you an example.
 ```
     i: int = 1;
     while(i <3) {
@@ -258,8 +258,8 @@ The last executed value is the return value of the block.
 ```
 ## comment
 
-The part surrounded by / \ * and \ * / (multiple lines possible) becomes a comment.
-The one line comment starts from # and ends at the end of line (\ n).
+The part surrounded by /* and */ (multiple lines possible) becomes a comment.
+The one line comment starts from # and ends at the end of line (\n).
 ```
     / *
        Output Hello World Program
