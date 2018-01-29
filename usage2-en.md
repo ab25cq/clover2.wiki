@@ -23,14 +23,14 @@ It is started by executing the command iclover 2. The command can be executed in
 External commands can also be called easily, commands to control terminals, less, vim, etc. can also be executed.
 ```
     > pwd ()
-    / home / ab25cq
-    > pwd (). toString (). subString (1,5). toCommand (). less ()
-    home /
+    /home/ab25cq
+    > pwd().toString().subString(1,5).toCommand().less()
+    home/
 ```
 Job control is also possible. When CTRL - Z is pressed while vim or less etc is being executed, the program is suspended (paused) and control returns to iclover 2.
 If you want to return control to the suspended (paused) program
 ```
-    > Clover.jobs.items (0) .forground ()
+    > Clover.jobs.items(0).forground()
 ```
 In other words, you can return control. 0 can suspend multiple programs with the job number, so specify a specific program by number.
 If you want to see a list of jobs
@@ -43,39 +43,39 @@ If you want to see detailed behavior and you can see UNIX C, you can see how it 
 
 A list of programs to control terminals is contained in EqualableList <String> called Command.controllingTerminalPrograms. If you want to add it please add the program name to this list.
 ```
-    > vim ("MyOwnLibrary2.clcl")
+    > vim("MyOwnLibrary2.clcl")
     include "MyOwnLibrary.clcl"
     class Command
     {
-    def initialize (): static {
+    def initialize(): static {
          inherit ();
-     Command.controllingTerminalPrograms.add ("mfler4");
-         
-     Command.controllingTerminalPrograms.add ("xyzsh");
+
+         Command.controllingTerminalPrograms.add("mfler4");
+         Command.controllingTerminalPrograms.add("xyzsh");
          }
     }
 
 You can add as. If you want to force terminal control, you can add it with an argument "--controlling - terminal". For example
 ```
-    > make ("- controlling - terminal"). toBool () && make ("- contorlling - terminal", "install"). toBool ()
+    > make("-controlling-terminal").toBool () && make("-contorlling-terminal", "install").toBool()
 ```
 If you run it and so on, make can get the return value with toBool () while controlling the terminal.
 
-Conversely, if you do not want to control the terminal, you can do so by adding an argument "- no - contolling - terminal". For example
+Conversely, if you do not want to control the terminal, you can do so by adding an argument "-no-contolling-terminal". For example
 ```
-    > list {ls ("- no - controlling - terminal"), hostname (), pwd ()}. each {it.less ()}
+    > list { ls("-no-controlling-terminal"), hostname(), pwd()}. each { it.less() }
 ```
 Etc. If ls is left as it is, terminal control will be done, so you can not get output with less of it.less ().
 
 Error output is not passed to the next method by default, but it is possible by attaching the argument "-getting- stderr". For example
 ```
-    > make ("- getting - stderr"). head ()
+    > make("-getting-stderr").head ()
 ```
 If you do so, both standard output and error output of make will be processed with head ().
 
-Use System.system () if you want to execute the program in the current directory. For example if ./configure --with - debug - prefix = $ HOME
+Use System.system () if you want to execute the program in the current directory. For example if ./configure --with-debug-prefix = $HOME
 ```
-    System.system ("./configure --with - debug -prefix=$HOME")
+    System.system ("./configure --with-debug --prefix=$HOME")
 ```
 And so on.
 
@@ -113,7 +113,7 @@ Gloves can also be used.
 ```
 Pipes can also be used.
 ```
-    > ls - al | less
+    > ls -al | less
 ```
 Internally it is all converted to the method of the Command class. It is just sugar coating syntax.
 ```
