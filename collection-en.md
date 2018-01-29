@@ -163,7 +163,7 @@ You can insert elements between inserts.
     4 length list of Integer
     > a.each (lambda (item: Integer) {item.println ()});
     1
-    Ten
+    10
     2
     3
     4 length list of Integer
@@ -174,7 +174,7 @@ The first argument of insert can also take negative numbers. -1 is the end.
     5 length list of Integer
     > a.each (lambda (item: Integer) {item.println ()});
     1
-    Ten
+    10
     2
     3
     7
@@ -186,7 +186,7 @@ Each is from the beginning but eachReverse executes the block from the end to th
     7
     3
     2
-    Ten
+    10
     1
     5 length list of Integer
 ```
@@ -196,7 +196,7 @@ Replace the element with replace.
     5 length list of Integer
     > a.each (lambda (item: Integer) {item.println ()});
     2
-    Ten
+    10
     3
     7
     5 length of Integer
@@ -207,7 +207,7 @@ You can create a new list by changing the value of each element by block in the 
     5 length of Integer
     > b.each (lambda (item: String) {item.println ();});
     2
-    Ten
+    10
     2
     3
     7
@@ -229,7 +229,7 @@ Select selects those which satisfy the condition which is each element, and make
     > c: List <Integer> = a.select (lambda (item: Integer): bool {return item> 5;
     2 length list of Integer
     > c.each (lambda (item: Integer) {item.println ();});
-    Ten
+    10
     7
     2 length list of Integer
 ```
@@ -238,7 +238,7 @@ In this case, a numerical value larger than 5 is chosen. Although item is of typ
 subList creates a partial list.
 ```
     > a.sub.List (1,3) .each (lambda (item: Integer) {item.println ();});
-    Ten
+    10
     2
     2 length list of Integer
 ```
@@ -250,7 +250,7 @@ reverse inverts the list.
     7
     3
     2
-    Ten
+    10
     2
     5 length list of Integer
 ```
