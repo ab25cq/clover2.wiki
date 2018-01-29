@@ -132,7 +132,7 @@ compare is a method that compares elements and returns -1 if the lvalue value is
 
 Since Array is just an array wrapper class, it can not change the array length. (There is no addition or deletion of elements)
 The following List class should be used as a variable library (variable size) container library in many cases.
-``
+```
     > a: List <Integer> = new List <Integer> ();
     Null list
     > a.add (1);
