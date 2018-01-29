@@ -388,7 +388,7 @@ There is another way to create an array. I make it as follows.
     > a[1]
     200;
 ```
-In the display, 3 length array of Integer is displayed, but internally an int type array is created. Because the interpreter internally calls toString (), wrapper class (wrapper class) of Array & lt; Integer & gt; array of int [] is created and toString () is called. Primitive types are automatically boxed into wrapper classes when method calls are made.
+In the display, 3 length array of Integer is displayed, but internally an int type array is created. Because the interpreter internally calls toString (), wrapper class (wrapper class) of Array &lt; Integer &gt; array of int [] is created and toString () is called. Primitive types are automatically boxed into wrapper classes when method calls are made.
 
 Why arrays are, but it is useful if you want to process values ​​collectively.
 ```
@@ -973,7 +973,7 @@ Generics of Clover 2 is mainly prepared to realize the collection. Therefore, it
         }
     }
 ```
-The class name is followed by & lt; T: ISortable & gt; but T is a class argument. ISortable is an interface that must be implemented. When to use
+The class name is followed by &lt; T: ISortable &gt; but T is a class argument. ISortable is an interface that must be implemented. When to use
 ```
     a: MyArray<Integer> = new MyArray<Integer> ();
 ```
