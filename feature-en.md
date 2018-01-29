@@ -861,12 +861,12 @@ Transfer is a substitute for inheritance for Clover2 without inheritance. Use it
     class ClassA
     {
         b: delegate Class B;
-        def initialize () {self.b = new ClassB ()}
+        def initialize () { self.b = new ClassB() }
     }
 
     a: = new ClassA();
-    a.show ();
-    Clover.test("delegation test", a.get () == 123);
+    a.show();
+    Clover.test("delegation test", a.get() == 123);
 ```
 It is like this. Methods of the class of the delegate field are defined as methods of the class containing the field. Since def get and def show are defined in Class A, they can also be assigned to interfaces including def get and def show. You can have multiple fields with delegate specification. If methods collide, the method of delegate specified field takes precedence. If methods conflict, you can create your own method with the same name and call your favorite field. Since Clover 2 takes precedence over the method defined later. Even if you want to change the behavior of a delegated field method, if you define a method with the same name in the backward direction, that will take precedence. It's like overwrite in inheritance. <br>
 <br>
@@ -932,7 +932,7 @@ If you want to use the class name of the class itself included in the module, us
 ```
     module MEquals
     {
-        def equals (right: SELF): bool {
+        def equals(right: SELF): bool {
             return self.value == right.value;
         }
     }
@@ -962,20 +962,20 @@ Type checking etc. are not done in the module. Just being compiled with just the
 
 Generics of Clover 2 is mainly prepared to realize the collection. Therefore, it is not as sophisticated as Generics in other languages. Definition is as follows.
 ```
-    class MyArray <T: ISortable>
+    class MyArray <T:ISortable>
     {
-        items: T [];
-        def initialize () {
+        items: T[];
+        def initialize() {
             self.items = null;
         }
-        def add (item: T) {
+        def add(item: T) {
             # ....
         }
     }
 ```
 The class name is followed by & lt; T: ISortable & gt; but T is a class argument. ISortable is an interface that must be implemented. When to use
 ```
-    a: MyArray <Integer> = new MyArray <Integer> ();
+    a: MyArray<Integer> = new MyArray<Integer> ();
 ```
 Pass Integer class argument to MyArray as. Since Integer implements ISortable, it will not cause a compile error. An error occurs if the class argument does not implement ISortable. Since T implements ISortable, T is handled as ISortable in the method definition, and methods implemented by ISortable can be called. <br>
 
