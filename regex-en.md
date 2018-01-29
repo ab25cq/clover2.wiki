@@ -47,7 +47,7 @@ For example `ba +` matches `baa`,` baa`, `baaaaa`. `ba {1,2}` is only `ba` and` 
 For example `[a - zA - Z] +` will match English words.
 ```
     (strings) strings is a group
-    (str1 | str2) Match str1 or str2
+    (str1|str2) Match str1 or str2
 ```
 The Clover 2 regular expression is compatible with perl5 because it uses pcre. I will leave it here. For details, I will transfer explanations to other pages.
 
