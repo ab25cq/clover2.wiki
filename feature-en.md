@@ -431,7 +431,7 @@ It is defined as follows.
         }
 
         def show() {
-            printf("name:%s \nage%s\n", array {self.name, self.age});
+            printf("name:%s\nage%s\n", array {self.name, self.age});
         }
     }
 ```
@@ -443,8 +443,8 @@ The initialize method is called when initializing a class instance (real state) 
 Conversely, defining the finalzie method is called when the instance is destroyed.
 An instance of the Stundent class is created as follows.
 ```
-    student_a: Student = new Student ("Daisuke Minato", 39);
-    student_b: Student = new Student ("Yuka Minato", 38);
+    student_a:Student = new Student("Daisuke Minato", 39);
+    student_b:Student = new Student("Yuka Minato", 38);
 ```
 Student_a represents data of a student named Daisuke Minato, and student_b represents student data called Yuka Minato.
 At this time, the initialization method defined by def initialize is called. The contents are "Daisuke Minato" and arguments such as 39
@@ -453,8 +453,8 @@ In this case, we assign the contents of the argument to name and age of the fiel
 The value type returned by the method is written after:. If there is no return value: you do not need:
 To call a method on a created instance
 ```
-    student_a.show ();
-    student_b.show ();
+    student_a.show();
+    student_b.show();
 ```
 And so on. In this case, since the data is displayed by printf in the show, the contents of the student's data are displayed.
 <br>
@@ -485,16 +485,16 @@ clcl file
 
     class Class A {
         classField: static int;
-        def classMethod (a: int): static {
-            printf ("ClassA.classMethod% d \ n", array {a});
+        def classMethod(a:int): static {
+            printf("ClassA.classMethod%d\n", array {a});
         }
     }
 
 cl file
 
     ClassA.classField = 1;
-    printf ("ClassA.classField% d \ n", array {ClassA.classField});
-    ClassA.classMethod (2);
+    printf("ClassA.classField%d\n", array {ClassA.classField});
+    ClassA.classMethod(2);
 ```
 The execution result is
 ```
@@ -513,17 +513,17 @@ clcl file
     {
         classField: static int;
     
-        def initialize (): static {
+        def initialize(): static {
             ClassB.classField = 123;
         }
-        def finalize (): static {
-            println ("ClassB is deleted");
+        def finalize(): static {
+            println("ClassB is deleted");
         }
     }
 
 cl file
 
-    printf ("ClassB.classField% d \ n", array {ClassB.classField});
+    printf("ClassB.classField%d\n", array {ClassB.classField});
 ```
 Output is
 ```
