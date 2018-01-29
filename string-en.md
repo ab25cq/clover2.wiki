@@ -53,7 +53,7 @@ To obtain a substring, use subString.
 It does not include the character of the index of the second argument of subString.
 
 Specifying a negative number results in an index counted from the back.
-``
+```
     > "ABCDEFG".subString(3, -1)
     DEFG
     > "ABCDEFG".subString(3, -2)
