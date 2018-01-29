@@ -983,26 +983,26 @@ New T() can not be the same as Java. T is an interface, so new can not be done. 
 
 ## Method Generics
 ```
-    def <T: Object, R: AnInterface> method (a: T, b: R): List <T> {
+    def <T:Object, R:AnInterface> method(a: T, b: R): List<T> {
     }
 ```
 It is defined as follows. The type of the return value changes depending on the type of the argument.
 
 ## function
 ```
-    def fun (a: int, b: int): int {123}
+    def fun(a: int, b: int): int { 123 }
 ```
-If you declare like this, the block object lambda (int, int): int will be assigned to the local variable fun. You can call it like fun (1,2). The scope is the same as the local variable. Since it is just a block object, it can be passed as an argument of a method or assigned to another variable.
+If you declare like this, the block object lambda (int, int): int will be assigned to the local variable fun. You can call it like fun(1,2). The scope is the same as the local variable. Since it is just a block object, it can be passed as an argument of a method or assigned to another variable.
 
 ## enum
 ```
     > vim EnumTest.clclc
     class EnumTest {
-        enum {Value 1, Value 2, Value 3}
-        enum {BValue 1, BValue 2, BValue 3}
+        enum {Value1, Value2, Value3}
+        enum {BValue1, BValue2, BValue3}
     }
     > vim enum_test.cl
-    Clover.test ("enum test", EnumTest.Value 1 == 0 && EnumTest.Value 2 == 1 && EnumTest.Value 3 == 2 && EnumTest.BValue 1 == 0 && EnumTest.BValue 2 == 1 && EnumTest.BValue 3 == 2 );
+    Clover.test("enum test", EnumTest.Value1 == 0 && EnumTest.Value2 == 1 && EnumTest.Value3 == 2 && EnumTest.BValue1 == 0 && EnumTest.BValue2 == 1 && EnumTest.BValue3 == 2 );
     > clover2 enum_test.cl
     enum test ... OK
 ```
@@ -1014,19 +1014,19 @@ It is now defined automatically when setter and getter define fields. (From vers
 ```
     > vim SetterAndGetter.clcl
     class SetterAndGetter {
-        field 1: int;
-        field 2: String;
-        field 3: private int;
+        field1: int;
+        field2: String;
+        field3: private int;
 
-        def initialize () {}
+        def initialize() {}
     }
     > vim setter_and_getter.cl
     a: = new SetterAndGetter ();
-    a. field 1 (123);
-    a. field 2 ("ABC");
-    Clover.test ("setter and getter", a.field1 () == 123 && b.field2 (). Equals ("ABC")));
+    a. field1(123);
+    a. field2("ABC");
+    Clover.test ("setter and getter", a.field1() == 123 && b.field2().Equals("ABC")));
 
-    # a.field 3 () is defined, but a.field 3 (123) is not defined.
+    # a.field3() is defined, but a.field3(123) is not defined.
 ```
 If you do not care about the default definitions, please define such methods later. Since Clover 2 takes precedence over methods defined later on method search.
 
@@ -1066,7 +1066,7 @@ For user classes IEqualable interface must be implemented. This is because we ar
 There is also a return value for when.
 ```
     > vim a.cl
-    a: int = when ("ABC") {
+    a:int = when("ABC") {
        case "ABC": {
            1;
        }
@@ -1077,8 +1077,8 @@ There is also a return value for when.
            3;
        }
     }
-    Clover.test ("when test", a == 1);
-    > clover 2 a.cl
+    Clover.test("when test", a == 1);
+    > clover2 a.cl
     when test ... OK
 ```
 If the return value of when is different, Anonymous type is returned. Please cast and use.
@@ -1092,17 +1092,17 @@ If the return value of when is different, Anonymous type is returned. Please cas
            "ABC
        }
        else {
-           new Integer (123);
+           new Integer(123);
        }
     }
-    Clover.test ("when test", a.cast ("int") == 1);
+    Clover.test("when test", a.cast("int") == 1);
     > clover 2 a.cl
     when test ... OK
 ```
 In the when statement you can also use is and! is.
 ```
     > vim a.cl
-    a: = when ("ABC") {
+    a: = when("ABC") {
        is String {
            1;
        }
@@ -1115,15 +1115,15 @@ In the when statement you can also use is and! is.
     when test 2 ... OK
 
     > vim a.cl
-    a: = when ("ABC") {
+    a: = when("ABC") {
        ! is Integer {
            1;
        }
        else {
-           new Integer (123);
+           new Integer(123);
        }
     }
-    Clover.test ("when test 3", a.cast ("int") == 1);
+    Clover.test("when test 3", a.cast ("int") == 1);
     > clover 2 a.cl
     when test 3 ... OK
 ```
@@ -1136,13 +1136,13 @@ Use wildcard as follows. wildcard matches any value.
          value1: int;
          value2: String;
 
-         def initialize (value1: int, value2: String) {
+         def initialize(value1: int, value2: String) {
              self.value1 = value1;
              self.value2 = value2;
         } $
 
-        def equals (right: PatternMatchingTest): bool {
-            return self.value1 == right.value1 && self.value2.equals (right.value2);
+        def equals(right: PatternMatchingTest): bool {
+            return self.value1 == right.value1 && self.value2.equals(right.value2);
         }
      }
 
@@ -1151,20 +1151,20 @@ Use wildcard as follows. wildcard matches any value.
           value1: Integer;
           value2: String;
 
-          def initialize (value1: Integer, value2: String) {
+          def initialize(value1: Integer, value2: String) {
               self.value1 = value1;
               self.value2 = value2;
-          } $
+          }
 
           def equals (right: PatternMatchingTest 2): bool {
-              return self.value1.equals (right.value1) && self.value2.equals (right.value2);
-          } $
+              return self.value1.equals(right.value1) && self.value2.equals(right.value2);
+          }
      } $
 
      > vim a.cl
      a: Anonymous = "ABC";
 
-     c: String = when (a) {
+     c: String = when(a) {
           is String {
                a;
           }
@@ -1173,11 +1173,11 @@ Use wildcard as follows. wildcard matches any value.
           }
      }
 
-     Clover.test ("Pattern matching test", c.equals ("ABC")));
+     Clover.test("Pattern matching test", c.equals("ABC")));
 
-     b: Anonymous = new Integer (123);
+     b: Anonymous = new Integer(123);
 
-     d: String = when (b) {
+     d: String = when(b) {
          ! is String {
              "111";
          }
@@ -1186,12 +1186,12 @@ Use wildcard as follows. wildcard matches any value.
          }
      }
 
-     Clover.test ("Pattern maching test 2", d.equals ("111")));
+     Clover.test("Pattern maching test 2", d.equals("111")));
 
-     e: Anonymous = new PatternMatchingTest (111, "ABC");
+     e: Anonymous = new PatternMatchingTest(111, "ABC");
 
      f: String = when (e) {
-         case new PatternMatchingTest (111, "ABC"): {
+         case new PatternMatchingTest(111, "ABC"): {
               "ABC";
          }
          else {
@@ -1199,15 +1199,15 @@ Use wildcard as follows. wildcard matches any value.
          }
      }
 
-     Clover.test ("Pattern matching test 3", f.equals ("ABC")));
+     Clover.test("Pattern matching test 3", f.equals("ABC")));
 
-     g: Anonymous = new PatternMatchingTest (222, "DEF");
+     g: Anonymous = new PatternMatchingTest(222, "DEF");
 
      f = when (g) {
-         case new PatternMatchingTest (111, "DEF"): {
+         case new PatternMatchingTest(111, "DEF"): {
              "ABC"
          }
-         case new PatternMatchingTest (222, wildcard): {
+         case new PatternMatchingTest(222, wildcard): {
              "DEF";
          }
          else {
@@ -1215,12 +1215,12 @@ Use wildcard as follows. wildcard matches any value.
          }
       }
 
-      Clover.test ("Pattern matching test 4", f.equals ("DEF")));
+      Clover.test("Pattern matching test 4", f.equals("DEF")));
 
-      i: Anonymous = new PatternMatchingTest 2 (123, "ABC");
+      i: Anonymous = new PatternMatchingTest2(123, "ABC");
 
       j: String = when (i) {
-           case new PatternMatchingTest 2 (wildcard, wildcard): {
+           case new PatternMatchingTest2(wildcard, wildcard): {
                 "ABC";
            }
            else {
@@ -1228,7 +1228,7 @@ Use wildcard as follows. wildcard matches any value.
            }
        }
 
-       Clover.test ("Pattern matching test 5", j.equals ("ABC")));
+       Clover.test("Pattern matching test 5", j.equals("ABC")));
 ```
 However, wildcard can not be assigned to primitive types, so if you want to use wildcard, please use Integer class etc. instead of int class.
 If you want to compare values ​​with case statements, you need to implement equals. Well, this is natural.
@@ -1239,29 +1239,29 @@ If you want to compare values ​​with case statements, you need to implement 
 
 When creating a lambda object which is an argument of a method, the description may be complicated. For that reason sugar coating syntax is prepared. I write as follows.
 ```
-    3. times () {println("HO!");};
+    3.times() { println("HO!"); };
     
-    sum: = 0; list {1, 2, 3}. each () {| n: Integer | sum + = n}
+    sum: = 0; list {1, 2, 3}. each() { |n: Integer| sum + = n }
     
-    : Anonymous return n.toString ();} .each () {| n: Anonymous | str.append (n. cast ("String"));
+    str := ""; list { 1, 2, 3 }.map() {|n:Integer|:Anonymous return n.toString(); }.each() {|n:Anonymous| str.append(n.cast("String")); }
 ```
 It is a writing style like Ruby style. A method that takes a block at the last argument can be written like this.
 
 In this case () of the method can be omitted.
 ```
-    list {1,2,3}. each {| n: Integer | println(n.toString ())}
+    list {1,2,3}. each {|n: Integer| println(n.toString())}
 ```
 ### Embedding an expression in a string
 ```
-    a: int = 123;
-    b: String = "abc \ {a.toString ()} def";
+    a:int = 123;
+    b:String = "abc \{a.toString()} def";
 ```
 I will do as follows. Embedding expressions in Path, Regex, Buffer is similar.
 
-`toString ()` can be omitted:
+`toString()` can be omitted:
 ```
-    a: int = 123;
-    b: String = "abc \ {a} def";
+    a:int = 123;
+    b:String = "abc \{a} def";
 ```
 Is equivalent to the above code.
 
@@ -1270,11 +1270,11 @@ Is equivalent to the above code.
 The return statement of the method can be omitted. The last executed value is returned.
 The reutrn statement of lambda can also be omitted if the type of return value is specified explicitly.
 ```
-    def get (): int {123}
+    def get(): int {123}
 ```
 get returns 123.
 ```
-    a: lambda (): int = lambda () {123}
+    a: lambda(): int = lambda() {123}
 
 a () returns 123.
 ```
@@ -1283,13 +1283,13 @@ a () returns 123.
     > vim ClassA.clcl
     class Class A {
         def initialize () {}
-        def method (a: int, b: int = 2, c: int = 3) {
+        def method(a: int, b: int = 2, c: int = 3) {
             return a + b + c;
         }
     }
     > vim a.cl
-    a: = new Class A ();
-    Clover.test ("Method arg default value", a.method (1) == 6);
+    a: = new ClassA();
+    Clover.test("Method arg default value", a.method (1) == 6);
     > clover 2 a.cl
     Method arg default value ... OK
 ```
@@ -1299,18 +1299,18 @@ You can set the default value of method arguments as above.
 ```
     > vim InternalMethodTest.clcl
     class InternalMethodTest {
-        def initialize () {}
-        def method (): int {
+        def initialize() {}
+        def method(): int {
             return method 2 ();
             # return self.method2 () may be written
         }
-        def method2 (): int {
+        def method2(): int {
             return 123
         }
     }
     > vim a.cl
-    a: = new InternalMethod ();
-    Clover.test ("internal method test", a.method () == 123);
+    a: = new InternalMethod();
+    Clover.test("internal method test", a.method() == 123);
     > clover 2 a.cl
     internal method test ... OK
 ```
@@ -1321,17 +1321,17 @@ Self abbreviation for fields of the same class
     > vim InternalFieldTest.clcl
     class InternalFieldTest {
         field: int;
-        def initialize (value: int) {
+        def initialize(value: int) {
             field = value;
         }
-        def get (): {
+        def get(): {
             return field;
         }
     }
     > vim a.cl
-    a: = new InternalFieldTest (123);
-    Clover.test ("internal field test", a.get () == 123);
-    > clover 2 a.cl
+    a: = new InternalFieldTest(123);
+    Clover.test("internal field test", a.get() == 123);
+    > clover2 a.cl
     internal field test ... OK
 ```
 It is like the above. Although the namespace of the local variable and the field batters, since the local variable takes precedence in the search algorithm, please add self to the field when it is ambiguous. With this algorithm, it was judged that there is no particular problem even if self is omitted. It is compatible with past codes.
