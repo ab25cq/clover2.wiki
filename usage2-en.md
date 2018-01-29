@@ -54,7 +54,7 @@ A list of programs to control terminals is contained in EqualableList <String> c
          Command.controllingTerminalPrograms.add("xyzsh");
          }
     }
-
+```
 You can add as. If you want to force terminal control, you can add it with an argument "--controlling - terminal". For example
 ```
     > make("-controlling-terminal").toBool () && make("-contorlling-terminal", "install").toBool()
