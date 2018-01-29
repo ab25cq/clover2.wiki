@@ -979,7 +979,7 @@ The class name is followed by &lt; T: ISortable &gt; but T is a class argument. 
 ```
 Pass Integer class argument to MyArray as. Since Integer implements ISortable, it will not cause a compile error. An error occurs if the class argument does not implement ISortable. Since T implements ISortable, T is handled as ISortable in the method definition, and methods implemented by ISortable can be called. <br>
 
-New T () can not be the same as Java. T is an interface, so new can not be done. You can not even new T \ [\] \ (\).
+New T() can not be the same as Java. T is an interface, so new can not be done. You can not even new T[]().
 
 ## Method Generics
 ```
