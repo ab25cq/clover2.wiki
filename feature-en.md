@@ -261,11 +261,11 @@ The last executed value is the return value of the block.
 The part surrounded by /* and */ (multiple lines possible) becomes a comment.
 The one line comment starts from # and ends at the end of line (\n).
 ```
-    / *
+    /*
        Output Hello World Program
-    * /
+    */
     
-    println ("HELLO WORLD"); # output HELLO WORLD
+    println("HELLO WORLD"); # output HELLO WORLD
 ```
 Comments are not executed. It is deleted at compile time.
 
