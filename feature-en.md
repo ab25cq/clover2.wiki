@@ -2,7 +2,7 @@
 
 ## Free format
 
-clover 2 is a free format. There is no point in particular for line breaks and blanks. Please put your line breaks and spaces freely.
+Clover2 is a free format. There is no point in particular for line breaks and blanks. Please put your line breaks and spaces freely.
 
 ## About variables and functions
 
@@ -15,7 +15,7 @@ The variable is a place to store data like this memory, for example
 ```
     a: int = 256;
 ```
-And clover 2, but in this case the variable named a stores the number 256.
+And clover2, but in this case the variable named a stores the number 256.
 At the machine language level a is an alias for a certain address (for an 8-bit computer, it starts with 0x0000 and ends with 0xFFFF in hexadecimal notation)
 A numerical value of 256 is stored there. In human beings it is like memorizing the number 256 in the name a.
 Memory can only store 1 or 0, but 256 can be expressed as 0xFF in hexadecimal and 11111111 in 1 binary number as 1 or 0 in binary number.
@@ -28,21 +28,21 @@ What I am happy to remember when processing data can be handled uniformly when p
 I will also explain the function before giving out an example. A function is a unit of procedure. I will name a certain formal process and use it many times.
 For example
 ```
-    def show (name: String, age: int) {
-        println (name);
-        println (age.toString ());
+    def show(name: String, age: int) {
+        println(name);
+        println(age.toString());
     }
 ```
 And defining a function
 ```
-    show ("Daisuke Minato", 39);
-    show ("Yuka Minato", 38)
+    show("Daisuke Minato", 39);
+    show("Yuka Minato", 38)
 ```
 If you call it, etc., you can output different data many times just by making a show once.
 Functions can take arguments, and arguments are stored in variables.
 In the example above, name is the first argument of type string, age is second argument of numeric type.
 println is a function that displays a character string and first displays data named name.
-Next, age, age is displayed. .toString () performs type conversion and converts a numeric type to a string type.
+Next, age, age is displayed. .toString() performs type conversion and converts a numeric type to a string type.
 Please do not think deeply here.
 The execution result of this program is
 ```

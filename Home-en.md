@@ -1,6 +1,6 @@
 # Introduction
 
-To you who wants to start using Clover 2. This language consists of compilers and virtual machines like Java and C #.
+To you who wants to start using Clover2. This language consists of compilers and virtual machines like Java and C#.
 In order to compile, type checking can be done at compile time.
 In addition, it is designed to be able to use an easy-to-use library like Ruby.
 Regular expressions, lambda, closure etc are first class objects. It can also be used as a literal, and it can also be passed as an argument to a method.
@@ -15,7 +15,7 @@ There are two kinds of primitive classes and ordinary classes, primitive classes
 3. There is a simple Generics. It seems to simplify Java's generics. Generics information is only available at compile time, it is efficient as it disappears at run time.
 4. There is no inheritance for simplicity. There are only interfaces, classes and modules. Therefore, it is efficient to specify the method at compile time except for method calls to the interface. We support transfer as a function that can be used instead of inheritance in the language.
 5. It is open class. You can add methods and fields later to all classes including built-in classes. You can define methods with the same name, you can do differential programming like mixin-layers style.
-6. I also have an interpreter. External commands can also be easily executed and can be easily mixed with clover2's methods.
+6. Clover2 also has an interpreter. External commands can also be easily executed and can be easily mixed with clover2's methods.
 
 
 ```
@@ -26,13 +26,13 @@ There are two kinds of primitive classes and ordinary classes, primitive classes
 And less displayed with an external command.
 Method names, external command names, file names are also supplemented. Just like Java IDE and PowerShell, we will complement the context.
 
-7. Attaching --with-jit specification to ./configure enables JIT by LLVM. Processing speed improves. It is about 3 times faster. Internally, it is good to say that it is a native code compiler rather than JIT because it is JIT compiled to compile the source library of Clover 2 to make dynamic libraries.
+7. Attaching --with-jit specification to ./configure enables JIT by LLVM. Processing speed improves. It is about 3 times faster. Internally, it is good to say that it is a native code compiler rather than JIT because it is JIT compiled to compile the source library of Clover2 to make dynamic libraries.
 
 8. You can write like a shell and REPL can be used instead of shell. Complementation also has the same function as shell. Since job control is also performed, fg and jobs etc. also move. However, the function is more limited than the shell.
 
 ```
 > ls - al | less
-> egrep str src / *. c
+> egrep str src/*.c
 > make && make install && make test
 > ./configure --prefix=$HOME --with-optimize --with-interpreter
 ```
@@ -40,21 +40,21 @@ Method names, external command names, file names are also supplemented. Just lik
 9. You can type in method block types. The following code works.
 
 ```
-> a: SortableList <String> = slist {1,2,3} .map {it.toString ()}
+> a: SortableList <String> = slist {1,2,3} .map { it.toString() }
 ```
 
 # Sample code
 
 ```
-    "A,B,C".split(/,/) {it.append("X");}
+    "A,B,C".split(/,/) { it.append("X"); }
     {AX, BX, CX}
 
-    slist {1,2,3}.map{ it * 2 }.each { it.printf ("[%d] \ n"); }
+    slist {1,2,3}.map{ it * 2 }.each { it.printf("[%d]\n"); }
     [2]
     [4]
     [6]
 
-    list {1,2,3}.map{ it.toString().toCommand() }.each{ it.less() }
+    list {1,2,3}.map { it.toString().toCommand() }.each { it.less() }
 
     list {uname(), hostname(), pwd()}.each { it.less () }
 ```
@@ -75,7 +75,7 @@ It is GPL2. Since readline is GPL 2, clover 2 using it is also GPL 2.
 
 ## Dependent library
 
-It is necessary to install the development version of the library dependent on compilation. We need six libraries: math, iconv, pcre, readline, libz.
+It is necessary to install the development version of the library dependent on compilation. We need five libraries: math, iconv, pcre, readline, libz.
 With Fedora, the library name -devel becomes the development version. Debian type (ubuntu etc.) should be library name -dev.
 Please search and search for details.
 In addition, ctags is necessary for the control pile. Please also install ctags.
@@ -87,6 +87,7 @@ In ubuntu
     sudo apt-get install clang
     sudo apt-get libpcre3-dev
     sudo apt-get intall libz-dev
+    sudo apt-get instsall ctags
 ```
 A neighborhood is necessary.
 
@@ -107,7 +108,7 @@ As
     make install
     make test
 ```
-Please. cclover2 and clover2 are registered in ~ / bin /.
+Please. cclover2 and clover2 are registered in ~/bin/.
 If you have administrator privileges
 ```
     ./configure --with-optimize
@@ -117,9 +118,9 @@ If you have administrator privileges
 ```
 Please. cclover2 and clover2 are registered in /usr/local/bin.
 If you need an interpreter
-Add the `--with-interpreter` option to`./ configure`. An interpreter is entered with the executable file name iclover 2. However, the execution code is delicately delayed. (Since the judgment of Signal Interprrupt is embedded in the code). I think that it is a range of honest error.
+Add the `--with-interpreter` option to `./ configure`. An interpreter is entered with the executable file name iclover2. However, the execution code is delicately delayed. (Since the judgment of Signal Interprrupt is embedded in the code). I think that it is a range of honest error.
 If you need to compile Method's native code, add the `--with-jit` option to`./configure`.
-If segmentation violation occurs with `--with-optimize` depending on the environment, try`--with-optimize` and execute it. Although processing speed is considerably slow, segmentation violation may not be done. Also, if the operation is unstable with --with-jit, please remove --with-jit and execute it. --with-jit is stable in version 3.5. If you still have a bug, please remove --with-jit and try using it. In case
+If segmentation violation occurs with `--with-optimize` depending on the environment, try `--with-optimize` and execute it. Although processing speed is considerably slow, segmentation violation may not be done. Also, if the operation is unstable with --with-jit, please remove --with-jit and execute it. --with-jit is stable in version 3.5. If you still have a bug, please remove --with-jit and try using it. In case
 
 ----
 
