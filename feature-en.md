@@ -81,8 +81,8 @@ If this age value is over 40 years old it will be output as 40 age over.
 It should be displayed.
 
 \>= after age returns true if the comparison is left and right with the comparison operator and the left is greater. If inside of () of if statement is true (true), the contents of {} after that are
-It will be executed. After executing {}, elif and else parts are skipped and the last part of println ("END"); is executed.
-If the value of age is 41, 40 age over is executed and the last println ("END"); is executed. else is an if statement or elif statement is true
+It will be executed. After executing {}, elif and else parts are skipped and the last part of println("END"); is executed.
+If the value of age is 41, 40 age over is executed and the last println("END"); is executed. else is an if statement or elif statement is true
 It will be executed if not (if all is false).
 The comparison operators are as follows.
 ```
@@ -150,7 +150,7 @@ If you want to add two conditions to an if statement, use logical operators.
     else {
         println("You are young or old");
     }
-    println ("END");
+    println("END");
 
     a && b "true" when both a and b are true
     a || b "true" if a or b is true
@@ -189,11 +189,11 @@ clover2 has a while statement and a for statement. Anyway, I'll give you an exam
     println("END");
 ```
 First of all, the variable i contains 1. Then i <3 of the while statement is executed before entering the while statement. If this is true
-I will enter the loop. It is inside {}. Then, HELLO LOOP is executed with println ("HELLO LOOP"); Then on i ++
+I will enter the loop. It is inside {}. Then, HELLO LOOP is executed with println("HELLO LOOP"); Then on i ++
 i enters 2. ++ is an increment operator and plus 1 the value of the variable. After that we will return to the beginning of the loop again.
 If i <3 is true, execute the loop again. In this case i will be 2 so it will be executed again.
 If you run inside the loop again, i should be 3 next time. Since this time i <3 is false, it is not executed in the loop.
-The last println ("END"); will be executed. In the end, HELLO WORLD is displayed three times, and finally END is displayed. <br>
+The last println("END"); will be executed. In the end, HELLO WORLD is displayed three times, and finally END is displayed. <br>
 We move on for statement.
 ```
     for(i: int = 0; i <3; i ++) {
@@ -217,7 +217,7 @@ If you want to escape a loop in a loop, use a break statement. I often use infin
     }
     println("END");
 ```
-This program also displays the HELLO LOOP three times and displays END at the end and finishes with the exact same execution result as the previous loop example. I will explain this program. First, 0 is entered in i. After that, it becomes the conditional expression true of the while statement. If this is true execute the loop. Of course it is true, so it is true no matter how many times it is judged. The conditional expression i == 3 of the if statement is executed. Since i is 0, it is false so the part of else is executed. println ("HELLO LOOP"); i ++; i has changed to 1. After that we will be in the conditional expression of the while statement. Since it is true, the loop is executed again. Since i is 1 again, the else statement is executed. HELLO LOOP is displayed and i becomes 2. And we will come to the conditional expression of the while statement. Since it is true, the loop is executed again. Since i is 2, the else statement is executed. HELLO LOOP is displayed and i becomes 3. Since the while statement is true again, the loop is executed again. Since i == 3 of the if statement is true, the if statement block is executed. break; Then we escape from the while statement and the last println ("END"); will be executed. In this way break will escape from the loop when executed. Incidentally, there is also a continue statement in C language, but not in clover 2. I use C language for a long time, but I have not used the continue statement only once, so I could not put it in. In most cases, I think that program flow can be controlled with while, for, if, and break. There used to be line numbers and labels, and the program was executed from the top to the bottom, there were no loops, and the flow was controlled using an instruction to move to a specific line number called GOTO statement. Currently we can control the program flow with while, for, if, break instead of the GOTO statement, the GOTO statement and line number are obsolete. There are labels and goto in the C language, but not in clover 2. There is nothing you do not want to use goto sentences. You can make the loop doubly or triple, and you want to escape from that innermost loop. There is no goto statement in clover 2, so in this case you may be in trouble. There is a method of escaping multiple loops using flags as follows, please do so.
+This program also displays the HELLO LOOP three times and displays END at the end and finishes with the exact same execution result as the previous loop example. I will explain this program. First, 0 is entered in i. After that, it becomes the conditional expression true of the while statement. If this is true execute the loop. Of course it is true, so it is true no matter how many times it is judged. The conditional expression i == 3 of the if statement is executed. Since i is 0, it is false so the part of else is executed. println("HELLO LOOP"); i ++; i has changed to 1. After that we will be in the conditional expression of the while statement. Since it is true, the loop is executed again. Since i is 1 again, the else statement is executed. HELLO LOOP is displayed and i becomes 2. And we will come to the conditional expression of the while statement. Since it is true, the loop is executed again. Since i is 2, the else statement is executed. HELLO LOOP is displayed and i becomes 3. Since the while statement is true again, the loop is executed again. Since i == 3 of the if statement is true, the if statement block is executed. break; Then we escape from the while statement and the last println("END"); will be executed. In this way break will escape from the loop when executed. Incidentally, there is also a continue statement in C language, but not in clover 2. I use C language for a long time, but I have not used the continue statement only once, so I could not put it in. In most cases, I think that program flow can be controlled with while, for, if, and break. There used to be line numbers and labels, and the program was executed from the top to the bottom, there were no loops, and the flow was controlled using an instruction to move to a specific line number called GOTO statement. Currently we can control the program flow with while, for, if, break instead of the GOTO statement, the GOTO statement and line number are obsolete. There are labels and goto in the C language, but not in clover 2. There is nothing you do not want to use goto sentences. You can make the loop doubly or triple, and you want to escape from that innermost loop. There is no goto statement in clover 2, so in this case you may be in trouble. There is a method of escaping multiple loops using flags as follows, please do so.
 ```
     flg_loop_out: bool = false;
     value1: int = 128;
@@ -244,7 +244,7 @@ Although it is a little confusing, when flg_loop_out becomes true, you can escap
 
 A block is useful when you want to execute several expressions with one expression. Use it as follows.
 ```
-    > { println ("HELLO"); println ("HELLO"); println ("HELLO"); }
+    > { println("HELLO"); println("HELLO"); println("HELLO"); }
     HELLO
     HELLO
     HELLO
@@ -766,7 +766,7 @@ For example
             return 123;
         }
         def show() {
-            println ("123");
+            println("123");
         }
     }
 
@@ -851,7 +851,7 @@ Transfer is a substitute for inheritance for Clover2 without inheritance. Use it
     {
         def initialize() {}
         def show() {
-            println ("HELLO delegate");
+            println("HELLO delegate");
         }
         def get(): int {
             return 123;
@@ -1035,29 +1035,29 @@ If you do not care about the default definitions, please define such methods lat
     a: = 123;
     when (a) {
        case 1: {
-           println ("1");
+           println("1");
        }
        case 2, 3: {
-           println ("2, 3");
+           println("2, 3");
        }
        case 123: {
-           prinntln ("123");
+           println("123");
        }
        else {
-           println ("else");
+           println("else");
        }
     }
 
     a: = "ABC";
     when (a) {
        case "ABC": {
-           println ("ABC");
+           println("ABC");
        }
        case "DEF", "GHI": {
-           println ("DEF or GHI");
+           println("DEF or GHI");
        }
        else {
-           println ("else");
+           println("else");
        }
     }
 ```
@@ -1239,7 +1239,7 @@ If you want to compare values ​​with case statements, you need to implement 
 
 When creating a lambda object which is an argument of a method, the description may be complicated. For that reason sugar coating syntax is prepared. I write as follows.
 ```
-    3. times () {println ("HO!");};
+    3. times () {println("HO!");};
     
     sum: = 0; list {1, 2, 3}. each () {| n: Integer | sum + = n}
     
@@ -1249,7 +1249,7 @@ It is a writing style like Ruby style. A method that takes a block at the last a
 
 In this case () of the method can be omitted.
 ```
-    list {1,2,3}. each {| n: Integer | println (n.toString ())}
+    list {1,2,3}. each {| n: Integer | println(n.toString ())}
 ```
 ### Embedding an expression in a string
 ```
