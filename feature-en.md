@@ -118,7 +118,7 @@ I put out the above example again and I am doing it + 39 to age 39. Then age wil
     a / b Division of a and b
     a% b divide b by b and add too much value
 ```
-By the way, at the end of the line ;; is okay with or without clover2. In case of C language or other languages, there are times when it is necessary
+By the way, at the end of the line ; is okay with or without clover2. In case of C language or other languages, there are times when it is necessary
 It is safe to keep a habit of attaching; in customary manner.
 
 The if statement has a return value. It is as follows.
