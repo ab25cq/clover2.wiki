@@ -528,7 +528,7 @@ cl file
 Output is
 ```
     ClassB.classField123
-    Class B is deleted
+    ClassB is deleted
 ```
 .
 
@@ -538,34 +538,34 @@ For objects of dynamic_class, you can call any method name or argument method. A
 ```
     dynamic_class MyDynamicClass
     {
-        def initialize () {
+        def initialize() {
         }
-        def callingMethod (method_name: String, params: Array <Object>, num_method_chains: int, max_method_chains: int) {
-            if (method_name.equals ("hoge") {
-                println ("hoge");
+        def callingMethod(method_name:String, params:Array <Object>, num_method_chains:int, max_method_chains:int) {
+            if(method_name.equals("hoge") {
+                println("hoge");
             }
-            elif (method_name.equals ("hogehoge") {
-                println ("hogehoge");
+            elif(method_name.equals("hogehoge") {
+                println("hogehoge");
             }
         }
-        def callingMethod (method_name: String, params: Array <Object>, num_method_chains: int, max_method_chains: int): static {
-            if (method_name.equals ("hoge") {
-                println ("class method hoge");
+        def callingMethod(method_name:String, params: Array<Object>, num_method_chains:int, max_method_chains:int): static {
+            if(method_name.equals("hoge") {
+                println("class method hoge");
             }
-            elif (method_name.equals ("hogehoge") {
-                println ("class method hogehoge");
+            elif(method_name.equals("hogehoge") {
+                println("class method hogehoge");
             }
         }
     }
 ```
 It is defined as follows. The caller
 ```
-    > a: MyDynamicClass = new MyDynamicClass ();
+    > a:MyDynamicClass = new MyDynamicClass();
     > a.hoge ();
     hoge
-    > a.hogehoge ();
+    > a.hogehoge();
     hogehoge
-    > MyDnamicClass.hoge ()
+    > MyDnamicClass.hoge()
     class method hoge
 ```
 And so on. params contains an array of argument objects as an array. Since it is an Object type, if you want to process according to the object class of the argument, please use the className () method for processing. num_method_chains contains information on the number of method chains and max_method_chains contains information on how many method chains have continued. But normally you will not use it.
