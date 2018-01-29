@@ -36,19 +36,19 @@ For example `^\d` matches only the number at the beginning of a line.
     \? 0 or 1 iteration (same as {0, 1})
 ```
 For example `ba +` matches `baa`,` baa`, `baaaaa`. `ba {1,2}` is only `ba` and` baa`.
-
+```
     [a-z] Match any lower case letter from 'a' to 'z'
     [A - Z] Match any lower case letter from 'A' to 'Z'
     [a - zA - Z] Match any lowercase letter or capital letter
     [0-9] Match any digit from '0' to '9'
     [a-zA-Z 0 - 9] Match any of numbers or letters
     [\] \ -]] Or match with -
-
+```
 For example `[a - zA - Z] +` will match English words.
-
+```
     (strings) strings is a group
     (str1 | str2) Match str1 or str2
-
+```
 The Clover 2 regular expression is compatible with perl5 because it uses pcre. I will leave it here. For details, I will transfer explanations to other pages.
 
 Next, I will explain methods using String and regular expressions.
