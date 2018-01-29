@@ -362,7 +362,7 @@ equals will return true if the key matches the stored item. Since the hashes are
 
 I would like to move on to Tuple next time. Tuple would also take an example sooner.
 ```
-    > a: Tuple 3 <String, Integer, String> = tuple {"Daisuke", 38, "Kameoka"}
+    > a: Tuple3<String, Integer, String> = tuple {"Daisuke", 38, "Kameoka"}
     tuple {Daisuke, 38, Kameoka}
     > a.value1
     Daisuke
@@ -372,7 +372,7 @@ I would like to move on to Tuple next time. Tuple would also take an example soo
     Kameoka
 ```
 
-The class name of Tuple must specify the number of arguments of Generics. For example, Tuple 1 if there are one argument, Tuple 2 if two, Tuple 3 if three. To access the first value, please access the field called value1. The second one is value 2.
+The class name of Tuple must specify the number of arguments of Generics. For example, Tuple1 if there are one argument, Tuple2 if two, Tuple3 if three. To access the first value, please access the field called value1. The second one is value 2.
 
 There are the following methods.
 ```
