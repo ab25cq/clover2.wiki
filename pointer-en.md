@@ -3,7 +3,7 @@
 The pointer class treats addresses as primitive types. However, since invalid addresses can also be accessed, care must be taken in handling. No type checking is done. I use it as follows.
 ```
     > a: int = 123;
-    one two three
+    123
     > b: pointer = & a;
     0x124a778
     > b -> int = 245;
@@ -11,15 +11,15 @@ The pointer class treats addresses as primitive types. However, since invalid ad
     > a
     245
 ```
-& a obtains the address of a and assigns that address to b. `b-> int` treats address b as int type and assigns 245. Then, a itself will also be assigned with 245. If it is used as an argument of a method, it can be used as a method return value. In that case
-
-    def method (b: pointer @ int)
-
+&a obtains the address of a and assigns that address to b. `b->int` treats address b as int type and assigns 245. Then, a itself will also be assigned with 245. If it is used as an argument of a method, it can be used as a method return value. In that case
+```
+    def method(b: pointer @int)
+```
 Please add a model name with @ after pointer as shown. This is to indicate that you want to pass the address of int to b. @ The following is a simple comment with annotation, but since it is possible to assign any address to the pointer type, it is better to specify the type name by annotation.
 
 Addition and subtraction can be used for pointer class. For example, if b ++
 ```
-    > b ++;
+    > b++;
     0x124a778
     > b
     0x124a779
