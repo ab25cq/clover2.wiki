@@ -38,11 +38,11 @@ For example `^\d` matches only the number at the beginning of a line.
 For example `ba +` matches `baa`,` baa`, `baaaaa`. `ba {1,2}` is only `ba` and` baa`.
 ```
     [a-z] Match any lower case letter from 'a' to 'z'
-    [A - Z] Match any lower case letter from 'A' to 'Z'
-    [a - zA - Z] Match any lowercase letter or capital letter
+    [A-Z] Match any lower case letter from 'A' to 'Z'
+    [a-zA-Z] Match any lowercase letter or capital letter
     [0-9] Match any digit from '0' to '9'
-    [a-zA-Z 0 - 9] Match any of numbers or letters
-    [\] \ -]] Or match with -
+    [a-zA-Z0-9] Match any of numbers or letters
+    [\]\-] Or match with -
 ```
 For example `[a - zA - Z] +` will match English words.
 ```
