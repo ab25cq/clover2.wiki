@@ -4,19 +4,19 @@
 
 lambda is a chunk of code that can be handled as an object. It is a familiar function in functional programming languages. There is also closure in lambda, lambda can not access parent variables, closure can also access parent variables. I think it is quick to see an example.
 ```
-    > a: lambda (int) = lambda (num: int) {
-        for (i: = 0; i & lt; num; i ++) {
+    > a: lambda(int) = lambda(num: int) {
+        for (i := 0; i < num; i ++) {
             println ("HO!");
         }
     }
-    > a (3)
+    > a(3)
     HO!
     HO!
     HO!
 
-    > n: int = 3;
-    > b: lambda () = closure () {
-        for (i: = 0; i & lt; n; i ++) {
+    > n:int = 3;
+    > b:lambda () = closure () {
+        for (i: = 0; i < n; i ++) {
             println ("HO!");
         }
         n = 999;
