@@ -319,16 +319,16 @@ float is a floating point type. Decimals can be used. Double can use a smaller d
 For details, we will explain later, but it is a primitive class that can handle addresses. clover 2 has a pointer. Pointer manipulation is not protected memory, so incorrect address manipulation causes the script itself to cause a segmentation fault. (Debugging is difficult, so it is hard to fix)
 It is safe not to use it except for binary operation. However, if you want to change the value of the caller of the function with an argument (if you want more than one return value for the function) etc., you can use it conveniently. For example
 ```
-    def fun (a: pointer @ int): int {
-        a -> int = 345;
+    def fun(a: pointer@int): int {
+        a->int = 345;
         return 123;
     }
     
     value1: int = 0;
     value2: int = 0;
-    value1 = fun (& value2)
-    value1.toString (). println ();
-    value2.toString (). println ();
+    value1 = fun(&value2)
+    value1.toString().println();
+    value2.toString().println();
 ```
 The @ after the type is just an annotation and just a comment. In this case, since the pointer class does not perform type checking, annotation is added in the sense that it wishes to pass an int type address. The output of this program is 123 and 345. I got the address of value 2 with & value 2. It passes that address to the function and assigns 345 as an int type value with a-> int. Then, 345 is assigned to the value 2 passed to fun. Since value 1 is simply assigning the return value of the function, 123 is substituted. The way to pass this argument is called call by refference. The way to pass ordinary arguments is called call by value.
 ```
