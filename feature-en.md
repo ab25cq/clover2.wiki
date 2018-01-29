@@ -64,16 +64,16 @@ It is to make the program easier to write and readable.
 We explained that values ​​can be stored in variables, but use conditional branching if you want to do special processing on certain values.
 ```
     age: int = 39;
-    if (age> = 40) {
-        println ("40 age over");
+    if(age> = 40) {
+        println("40 age over");
     }
-    elif (age> = 30) {
-        println ("30 age over");
+    elif(age> = 30) {
+        println("30 age over");
     }
     else {
-        println ("You are young");
+        println("You are young");
     }
-    println ("END");
+    println("END");
 ```
 We use an if statement as above. I put a numerical type of 39 into a variable representing age age.
 If this age value is over 40 years old it will be output as 40 age over.
@@ -97,16 +97,16 @@ The comparison operators are as follows.
 Next comes the explanation of arithmetic operators. What is an arithmetic operator It is possible to perform calculations on numeric variables and values ​​by adding and subtracting.
 ```
     age: int = 39 + 10;
-    if (age> = 40) {
-        println ("40 age over");
+    if(age> = 40) {
+        println("40 age over");
     }
-    elif (age> = 30) {
-        println ("30 age over");
+    elif(age> = 30) {
+        println("30 age over");
     }
     else {
-        println ("You are young");
+        println("You are young");
     }
-    println ("END");
+    println("END");
 ```
 I put out the above example again and I am doing it + 39 to age 39. Then age will have 49, and this time you should see 40 age over.
 ```
@@ -123,15 +123,15 @@ It is safe to keep a habit of attaching; in customary manner.
 The if statement has a return value. It is as follows.
 ```
     > a: int = if (true) {123};
-    one two three
+    123
     > a
-    one two three
+    123
 ```
 Returns the last executed value.
 ```
     > b: = 123;
-    > a: = if (b == 123) {123} else {"ABC"}
-    > Clover.test ("if result test", a.cast ("int") == 123);
+    > a: = if(b == 123) { 123 } else { "ABC" }
+    > Clover.test("if result test", a.cast("int") == 123);
 ```
 In this case a is anonymous type. Please cast if you use.
 
@@ -140,14 +140,14 @@ In this case a is anonymous type. Please cast if you use.
 If you want to add two conditions to an if statement, use logical operators.
 ```
     age: int = 39 + 10;
-    if (age> = 40 && age <= 49) {
-        println ("forty (years of age)");
+    if(age> = 40 && age <= 49) {
+        println("forty (years of age)");
     }
-    elif (age> = 30 && age <= 39) {
-        println ("thirty (years of age)");
+    elif(age> = 30 && age <= 39) {
+        println("thirty (years of age)");
     }
     else {
-        println ("You are young or old");
+        println("You are young or old");
     }
     println ("END");
 
@@ -181,11 +181,11 @@ Loops are for controlling the flow of programs. It is used when you want to iter
 clover 2 has a while statement and a for statement. Anyway, I'll give you an example.
 ```
     i: int = 1;
-    while (i <3) {
-        println ("HELLO LOOP");
-        i ++;
+    while(i <3) {
+        println("HELLO LOOP");
+        i++;
     }
-    println ("END");
+    println("END");
 ```
 First of all, the variable i contains 1. Then i <3 of the while statement is executed before entering the while statement. If this is true
 I will enter the loop. It is inside {}. Then, HELLO LOOP is executed with println ("HELLO LOOP"); Then on i ++
@@ -195,44 +195,44 @@ If you run inside the loop again, i should be 3 next time. Since this time i <3 
 The last println ("END"); will be executed. In the end, HELLO WORLD is displayed three times, and finally END is displayed. <br>
 We move on for statement.
 ```
-    for (i: int = 0; i <3; i ++) {
-        println ("HELLO LOOP");
+    for(i: int = 0; i <3; i ++) {
+        println("HELLO LOOP");
     }
-    println ("END");
+    println("END");
 ```
 The results of this program are exactly the same. HELLO LOOP is displayed three times and END is displayed at the end. In detail, first, i: int = 0; in for is executed. And if i <3 is true the inside of the loop will be executed. After executing the loop, i ++ is executed. And if i <3 is true execute the loop again. When i <3 becomes false, we exit the loop.
 <br>
 If you want to escape a loop in a loop, use a break statement. I often use infinite loops and break statements. It is said that it is not so good not to state the condition in the conditional expression of a while statement, but I think that there are times when there are programs that are easier to read than infinite loops and break statements.
 ```
     i: int = 0;
-    while (true) {
-        if (i == 3) {
+    while(true) {
+        if(i == 3) {
             break;
         }
         else {
-            println ("HELLO LOOP");
-            i ++;
+            println("HELLO LOOP");
+            i++;
         }
     }
-    println ("END");
+    println("END");
 ```
 This program also displays the HELLO LOOP three times and displays END at the end and finishes with the exact same execution result as the previous loop example. I will explain this program. First, 0 is entered in i. After that, it becomes the conditional expression true of the while statement. If this is true execute the loop. Of course it is true, so it is true no matter how many times it is judged. The conditional expression i == 3 of the if statement is executed. Since i is 0, it is false so the part of else is executed. println ("HELLO LOOP"); i ++; i has changed to 1. After that we will be in the conditional expression of the while statement. Since it is true, the loop is executed again. Since i is 1 again, the else statement is executed. HELLO LOOP is displayed and i becomes 2. And we will come to the conditional expression of the while statement. Since it is true, the loop is executed again. Since i is 2, the else statement is executed. HELLO LOOP is displayed and i becomes 3. Since the while statement is true again, the loop is executed again. Since i == 3 of the if statement is true, the if statement block is executed. break; Then we escape from the while statement and the last println ("END"); will be executed. In this way break will escape from the loop when executed. Incidentally, there is also a continue statement in C language, but not in clover 2. I use C language for a long time, but I have not used the continue statement only once, so I could not put it in. In most cases, I think that program flow can be controlled with while, for, if, and break. There used to be line numbers and labels, and the program was executed from the top to the bottom, there were no loops, and the flow was controlled using an instruction to move to a specific line number called GOTO statement. Currently we can control the program flow with while, for, if, break instead of the GOTO statement, the GOTO statement and line number are obsolete. There are labels and goto in the C language, but not in clover 2. There is nothing you do not want to use goto sentences. You can make the loop doubly or triple, and you want to escape from that innermost loop. There is no goto statement in clover 2, so in this case you may be in trouble. There is a method of escaping multiple loops using flags as follows, please do so.
 ```
     flg_loop_out: bool = false;
     value1: int = 128;
-    for (i: int = 0; i <3; i ++) {
-        for (j: int = 0; j <3; j ++) {
-            for (k: int = 0; k <3; k ++) {
-                if (value == 128) {
+    for(i:int = 0; i<3; i++) {
+        for(j:int = 0; j<3; j++) {
+            for(k:int = 0; k < 3; k++) {
+                if(value == 128) {
                     flg_loop_out = true;
                     break;
                 }
             }
-            if (flg_loop_out) {
-                Break;
+            if(flg_loop_out) {
+                break;
             }
         }
-        if (flg_loop_out) {
+        if(flg_loop_out) {
             break;
         }
     }
@@ -243,17 +243,17 @@ Although it is a little confusing, when flg_loop_out becomes true, you can escap
 
 A block is useful when you want to execute several expressions with one expression. Use it as follows.
 ```
-    > {println ("HELLO"); println ("HELLO"); println ("HELLO");
+    > { println ("HELLO"); println ("HELLO"); println ("HELLO"); }
     HELLO
     HELLO
     HELLO
 ```
 The last executed value is the return value of the block.
 ```
-    > a: int = {123};
-    one two three
+    > a:int = { 123 };
+    123
     > a
-    one two three
+    123
 ```
 ## comment
 
