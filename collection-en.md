@@ -19,9 +19,9 @@ Tuple is useful when the element types are different. In other collection librar
 Array is a wrapper class for arrays. A method call to an array will be boxed to the Array.
 
 ```
-    > a: int [] = [1, 2, 3]
+    > a: int[] = [1, 2, 3]
     3 length array of Integer
-    > a.each (lambda (n: Integer) {n.println ();});
+    > a.each(lambda(n:Integer) { n.println(); });
     1
     2
     3
@@ -48,11 +48,11 @@ There are EqualableArray, SortableArray in the group of Array class.
 EqualableArray allows equals to compare arrays with identical values ​​for elements.
 
 ```
-    > a: EqualableArray <Integer> = equalable_array {1, 2, 3}
+    > a: EqualableArray<Integer> = equalable_array {1, 2, 3}
     array {1, 2, 3}
-    > a.equals (equalable_array {1, 2, 3});
+    > a.equals(equalable_array {1, 2, 3});
     true
-    > a.equals (equalable_array {4, 5, 6});
+    > a.equals(equalable_array {4, 5, 6});
     false
 ```
 
@@ -62,8 +62,8 @@ Otherwise it can not be an element of the EqualableArray class.
 ```
     interface IEqualable
     {
-        def equlas (right: Self): bool;
-        def toString (): String;
+        def equlas(right: Self): bool;
+        def toString(): String;
     }
 ```
 
@@ -74,13 +74,13 @@ In other words, in order to become an element of EqualableArray, we define the c
     class EqualableArrayElementClass
     {
         value: int;
-        def initialize (value: int) {
+        def initialize(value:int) {
             self.value = value;
         }
-        def equals (right: EqualableArrayElementClass): bool {
+        def equals(right:EqualableArrayElementClass): bool {
             return self.value == right.value;
         }
-        def toString (): String {
+        def toString(): String {
             return self.value.toString
         }
     }
@@ -93,9 +93,9 @@ Since this class can be assigned to `IEqualable`, we can create a collection cal
 SortableArray can be sorted. Quick sorting is done for sorting.
 
 ```
-    > a: SortableArray <Integer> = sortable_array {4, 3, 5, 1, 2}
+    > a: SortableArray<Integer> = sortable_array {4, 3, 5, 1, 2}
     array {4, 3, 5, 1, 2}
-    > a.sort ();
+    > a.sort();
     array {1, 2, 3, 4, 5}
 ```
 
