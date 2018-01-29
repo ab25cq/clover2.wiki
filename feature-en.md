@@ -431,7 +431,7 @@ It is defined as follows.
         }
 
         def show() {
-            printf ("name:%s \nage%s\n", array {self.name, self.age});
+            printf("name:%s \nage%s\n", array {self.name, self.age});
         }
     }
 ```
