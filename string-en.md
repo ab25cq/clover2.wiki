@@ -110,7 +110,7 @@ println is output with line feeds. print does not feed a line. printf is the out
 ```
 The first element of array of the second argument is written to% s and the second element is written to% d and output.
 % s and% d are used properly according to the type of element as follows.
-
+```
     % c Character type to output as 1 character
     % lc Print as 1 character. UTF 32 compatible (Japanese etc.)
     % d Integer type to output in decimal
@@ -120,7 +120,7 @@ The first element of array of the second argument is written to% s and the secon
     Floating point type% e Output in exponential format
     % s String to output as a string. UTF 32 compatible. We will also output the Buffer class.
     % ls Not used. The String class is output in% s.
-
+```
 For details, please try to search printf format etc in the search engine. It is almost the same as C language.
 
 
