@@ -3,38 +3,38 @@
 Primitive type of regular expression. Regular expressions are only used as String types, so they are explained together with the String type. Regular expressions are used for character string processing and are as follows.
 
 Metacharacters
-
-    \ A Start of character string
-    \ Z End of string
-    \ b Word boundary
-    \ B Other than word boundary
-    \ w Alphanumeric characters and '_' (underscore)
-    \ W other than alphanumeric characters and '_' (underscore)
-    \ s Space characters ('' (space), '\ t', '\ n', '\ r')
-    \ S Other than space character
-    \ d Numeric (0 ... 9)
-    \ D Other than numbers
-    \ t tab character
-    \ n Newline character (\ 0x0 d)
-    \ r carriage return character (\ 0x0a)
-    \ xHH Character code specified with 2 hexadecimal digits (HH)
-
-For example `\ d` represents all of` 1` through `9`. For example `9999` matches` \ d \ d \ d \ d`.
-
-    Beginning of line
+```
+    \A Start of character string
+    \Z End of string
+    \b Word boundary
+    \B Other than word boundary
+    \w Alphanumeric characters and '_' (underscore)
+    \W other than alphanumeric characters and '_' (underscore)
+    \s Space characters ('' (space), '\ t', '\ n', '\ r')
+    \S Other than space character
+    \d Numeric (0 ... 9)
+    \D Other than numbers
+    \t tab character
+    \n Newline character (\ 0x0 d)
+    \r carriage return character (\ 0x0a)
+    \xHH Character code specified with 2 hexadecimal digits (HH)
+```
+For example `\d` represents all of `1` through `9`. For example `9999` matches `\d\d\d\d`.
+```
+    ^ Beginning of line
     $ End of line
-    \ b Word break
-    \ B Other than word breaks
-
-For example `^ \ d` matches only the number at the beginning of a line.
-
+    \b Word break
+    \B Other than word breaks
+```
+For example `^\d` matches only the number at the beginning of a line.
+```
     {n, m} Repeat n times or more, m times or less
     {n,} n or more iterations
     {n} n iterations
-    \ * Repeat 0 times or more (same as {0,})
-    \ + Repeat more than once (same as {1,})
+    \* Repeat 0 times or more (same as {0,})
+    \+ Repeat more than once (same as {1,})
     \? 0 or 1 iteration (same as {0, 1})
-
+```
 For example `ba +` matches `baa`,` baa`, `baaaaa`. `ba {1,2}` is only `ba` and` baa`.
 
     [a-z] Match any lower case letter from 'a' to 'z'
