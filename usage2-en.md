@@ -67,7 +67,7 @@ Conversely, if you do not want to control the terminal, you can do so by adding 
 ```
 Etc. If ls is left as it is, terminal control will be done, so you can not get output with less of it.less ().
 
-Error output is not passed to the next method by default, but it is possible by attaching the argument "-getting- stderr". For example
+Error output is not passed to the next method by default, but it is possible by attaching the argument "-getting-stderr". For example
 ```
     > make("-getting-stderr").head ()
 ```
