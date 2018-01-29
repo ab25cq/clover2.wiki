@@ -276,13 +276,13 @@ Annotation is a type of comment. You can add comments to the arguments of the me
 Annotations can use alphanumeric characters and _.
 ```
     def fun(str: String, number: int) {
-        return str.append (number.toString());
+        return str.append(number.toString());
     }
     fun("ABC"@str, 123@number);
-    def fun2(str: String@Nullable, p: pointer@int[]) {
+    def fun2(str:String@Nullable, p:pointer@int[]) {
         /* Process */
     }
-    a: = new int[123];
+    a := new int[123];
     fun2(null, &a);
 ```
 I will use it like this.
@@ -294,7 +294,7 @@ null is an empty value, an instance of the Null class. null can be assigned to v
     a: String = null; # Compile error
 
     b: String? = null; # null can be substituted. b is empty and null is assigned.
-                        # However, you have to code with b carefully to see if it contains null
+                       # However, you have to code with b carefully to see if it contains null
 ```
 ## primitive class
 ```
