@@ -216,13 +216,13 @@ You can create a new list by changing the value of each element by block in the 
 The Anonymous class is a class that can assign any type of class. We do not type check. In this case, a string type is returned by item.toString (), but since the return type of lambda is Anonymous, compilation is passed without checking the type. Every element is converted into a string by map, and it is assigned to `b: List <String>`.
 
 (Additionally written in 2017/10/31)
-ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー - ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー
+----------
 I changed it later but the definition of map changed, so I can type check it. Compilation is passed below.
 ```
     a: List <String> = list {1, 2, 3}. map () {| n: Integer | reutrn n.toString ()}
 ```
 Well, this is commonplace, is not it? I refer to the definition of Kotlin's List.mpa. Internally, method generics is used. For details, see the definition of List.map in Container.clc.
-ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー - ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー ー
+----------
 
 Select selects those which satisfy the condition which is each element, and makes a new list.
 ```
