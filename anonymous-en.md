@@ -1,4 +1,4 @@
-# Anoni mouse class
+# Anonymouse class
 
 Anonymous type is a type that can be assigned to any class variable. Conversely, variables of any class can be assigned to variables of Anonymous class. However, the execution result is left to the user. If you use an Integer object but use it as a String object, the system will be dropped. Since the class name of the object at the time of execution can be confirmed by the className () special method, please use it according to the class.
 

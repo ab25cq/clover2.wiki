@@ -4,7 +4,7 @@ The following pages have explanations of main classes and methods.
 
 * [Object class](object-en)
 * [String class](string-en)
-* [Anoni mouse class](anonymous-en)
+* [Anonymouse class](anonymous-en)
 * [Global class](global-en)
 * [Command class](command-en)
 * [pointer class](pointer-en)
