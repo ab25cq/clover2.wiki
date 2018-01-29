@@ -2,11 +2,11 @@
 
 ## Just-in-time compilation
 
-To enable JIT, please conifgure compile with --with-jit option. The byte code of the class file is compiled into native code when compiling the class file of Clover 2, and a dynamic library is created. Clover 2 is not compiled into native code at run time. For that reason Clover 2's JIT is fast. I think that a mere native code compiler rather than JIT is the correct way of calling. Speed ​​is about 3 times speed of bytecode. However, please be sure to include $ HOME / .clover2 in the environment variable LD_LIBRARY_PATH because it is being executed by the dynamic library. If it is not added to the search path of the dynamic library, the dynamic library is not searched, so it will be executed by bytecodes. When registering user-created class files in $ HOME / .clover 2, please also copy lib [class name] .so, lib [class name] .so.1.0.0 to $ HOME / .clover2. User-created classes are also executed by native code.
+To enable JIT, please conifgure compile with --with-jit option. The byte code of the class file is compiled into native code when compiling the class file of Clover2, and a dynamic library is created. Clover2 is not compiled into native code at run time. For that reason Clover 2's JIT is fast. I think that a mere native code compiler rather than JIT is the correct way of calling. Speed ​​is about 3 times speed of bytecode. However, please be sure to include $ HOME/.clover2 in the environment variable LD_LIBRARY_PATH because it is being executed by the dynamic library. If it is not added to the search path of the dynamic library, the dynamic library is not searched, so it will be executed by bytecodes. When registering user-created class files in $HOME/.clover2, please also copy lib[class name].so, lib[class name].so.1.0.0 to $HOME/.clover2. User-created classes are also executed by native code.
 
 ## Interactive program execution
 
-It is started by executing the command iclover 2. The command can be executed interactively, the command is internally compiled, and the binary for that virtual machine is executed by the virtual machine contained in iclover 2.
+It is started by executing the command iclover2. The command can be executed interactively, the command is internally compiled, and the binary for that virtual machine is executed by the virtual machine contained in iclover2.
 ```
     > 1 + 1; 2 * 4
     2
@@ -27,7 +27,7 @@ External commands can also be called easily, commands to control terminals, less
     > pwd().toString().subString(1,5).toCommand().less()
     home/
 ```
-Job control is also possible. When CTRL - Z is pressed while vim or less etc is being executed, the program is suspended (paused) and control returns to iclover 2.
+Job control is also possible. When CTRL-Z is pressed while vim or less etc is being executed, the program is suspended (paused) and control returns to iclover2.
 If you want to return control to the suspended (paused) program
 ```
     > Clover.jobs.items(0).forground()
@@ -55,7 +55,7 @@ A list of programs to control terminals is contained in EqualableList <String> c
          }
     }
 ```
-You can add as. If you want to force terminal control, you can add it with an argument "--controlling - terminal". For example
+You can add as. If you want to force terminal control, you can add it with an argument "--controlling-terminal". For example
 ```
     > make("-controlling-terminal").toBool () && make("-contorlling-terminal", "install").toBool()
 ```
