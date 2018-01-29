@@ -80,7 +80,7 @@ If this age value is over 40 years old it will be output as 40 age over.
 30 age over if over 30 years old. Otherwise it will be displayed as You are young. In this case age has 39, so 30 age over and
 It should be displayed.
 
- >= after age returns true if the comparison is left and right with the comparison operator and the left is greater. If inside of () of if statement is true (true), the contents of {} after that are
+\>= after age returns true if the comparison is left and right with the comparison operator and the left is greater. If inside of () of if statement is true (true), the contents of {} after that are
 It will be executed. After executing {}, elif and else parts are skipped and the last part of println ("END"); is executed.
 If the value of age is 41, 40 age over is executed and the last println ("END"); is executed. else is an if statement or elif statement is true
 It will be executed if not (if all is false).
