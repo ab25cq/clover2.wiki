@@ -35,7 +35,7 @@ For example `^\d` matches only the number at the beginning of a line.
     \+ Repeat more than once (same as {1,})
     \? 0 or 1 iteration (same as {0, 1})
 ```
-For example `ba +` matches `baa`,` baa`, `baaaaa`. `ba {1,2}` is only `ba` and` baa`.
+For example `ba+` matches `baa`,` baa`, `baaaaa`. `ba{1,2}` is only `ba` and `baa`.
 ```
     [a-z] Match any lower case letter from 'a' to 'z'
     [A-Z] Match any lower case letter from 'A' to 'Z'
@@ -44,7 +44,7 @@ For example `ba +` matches `baa`,` baa`, `baaaaa`. `ba {1,2}` is only `ba` and` 
     [a-zA-Z0-9] Match any of numbers or letters
     [\]\-] Or match with -
 ```
-For example `[a - zA - Z] +` will match English words.
+For example `[a-zA-Z]+` will match English words.
 ```
     (strings) strings is a group
     (str1|str2) Match str1 or str2
@@ -60,9 +60,9 @@ String.match returns a bool value as a return value as to whether the string mat
     > "ABC".match(/^A/)
     true
 ```
-Regular expressions are expressed as /.../. `" ABC "` does not match `\ d` because it is not a number. Therefore, false is returned. ABC matches ^ A because A is at the beginning of the line. Therefore, true is returned. To get a grouping character string, do as follows. A grouping character string is a regular expression matched and it is a part of character string enclosed in ().
+Regular expressions are expressed as /.../. `"ABC"` does not match `\d` because it is not a number. Therefore, false is returned. ABC matches ^A because A is at the beginning of the line. Therefore, true is returned. To get a grouping character string, do as follows. A grouping character string is a regular expression matched and it is a part of character string enclosed in ().
 ```
-    > group_strings: = new EqualableList &lt;String&gt;();
+    > group_strings: = new EqualableList <String>();
     list {}
     > "ABCABCABC".match(/^A(..)/, group_strings);
     true
@@ -78,7 +78,7 @@ String.sub is a method for converting a character string and uses it as follows.
 ```
 /^A/ represents A at the beginning of a line. It converts it to "B". To obtain a grouped character string, please do as follows.
 ```
-    > group_strings = new EqualableList &lt;String&gt;();
+    > group_strings = new EqualableList <String>();
     list {}
     > "ABCABCABC".sub(/A(..)/g, "B", group_strings);
     BBB
@@ -89,7 +89,7 @@ String.sub is a method for converting a character string and uses it as follows.
 (..) () is a grouping, in this case specify the character string you want to put in group_strings. Because ABC matches at /A(..)/, 3 BCs are in group_strings.
 
 Regular expression options such as g have the following.
-
+```
     m Multi-line mode - ^ and $ match internal lines
     i Ignore differences between lowercase letters
     s dotall
@@ -98,13 +98,13 @@ Regular expression options such as g have the following.
     U ungreedy
     x Readability enhancement - you can put whitespace and comments freely
     g Global - all that matches
-
+```
 Please see pcre manual for details. Author does not understand except g, i and m ,,,,,.
 
 sub can also take a lambda expression.
 ```
-    > "ABCABCABC".sub(/A(.)(.)/g, lambda (match_string: String, group_strings: EqualableList&lt;String&gt;): String {
-        return "A".append (group_strings.join("+"));
+    > "ABCABCABC".sub(/A(.)(.)/g, lambda (match_string: String, group_strings: EqualableList<String>): String {
+        return "A".append(group_strings.join("+"));
     })
     AB+CAB+CAB+C
 ```
@@ -112,18 +112,18 @@ sub can also take a lambda expression.
 
 Next, I will explain String.scan. String.scan is a method to retrieve an arbitrary character string from a string. It is quicker to see an example.
 ```
-    > "ABC" .scan (/./)
-    list {A, B, C}
+    > "ABC".scan(/./)
+    list {A,B,C}
 ```
 Characters are taken one character at a time by scan (/./) and it becomes a list. /./ is to represent an arbitrary character. scan will repeat the regular expression match without g. Let's see another example.
 ```
-    > "ABC123ABC345" .scan (/ \ d \ d \ d /)
+    > "ABC123ABC345" .scan (/\d\d\d/)
     list {123, 345}
 ```
-You can retrieve the three-digit number by `scan (/ \ d \ d \ d /)`. You can also take a lambda expression.
+You can retrieve the three-digit number by `scan (/\d\d\d/)`. You can also take a lambda expression.
 ```
-    > "ABC123ABC345".scan(/\d\d\d , lambda (match_string: String, group_strings: EqualableList&lt; String&gt;): String {
-        return match_string.scan (/./). join("+");
+    > "ABC123ABC345".scan(/\d\d\d/, lambda (match_string: String, group_strings: EqualableList<String>): String {
+        return match_string.scan(/./).join("+");
     });
     list {1 + 2 + 3, 3 + 4 + 5}
 ```
@@ -136,25 +136,25 @@ Next I will move on to the explanation of String.split. String.split can also be
 ```
 In this case you can take each line of text because it is split with newline characters. Let's see an example a little more.
 
-    > "ABC, DEF, GHI \ nJKL, MNO, PQR \ nSTU" .split (/, | \ n /));
+    > "ABC,DEF,GHI\nJKL,MNO,PQR\nSTU" .split(/,|\n/));
     list {ABC, DEF, GHI, JKL, MNO, PQR}
 
 There are English words on each line separated by commas, but only English words are taken out. `/, | \ n /` because the newline character is a delimiter.
 
 split can also take a lambda expression.
 ```
-    > "ABC, DEF, GHI" .split (/,/, lambda (match_string: String): String {
-        return match_string.chars (0).toString ();
+    > "ABC,DEF,GHI".split(/,/, lambda(match_string: String): String {
+        return match_string.chars(0).toString();
     });
-    list {A, D, G}
+    list {A,D,G}
 ```
 Since the character string matching the match_string is included, the first character of it is rephrased with chars (0). The return value of the lambda expression is one of the elements of the return value of split itself.
 
 Next, I would like to go to the explanation of indexOf. indexOf returns the offset (the index from the beginning) of the matching character string. If not found, it returns -1.
 ```
-    > "ABC123".indexOf (/\d\d\d/)
+    > "ABC123".indexOf(/\d\d\d/)
     3
-    > "ABC".indexOf (/\d\d\d/)
+    > "ABC".indexOf(/\d\d\d/)
     -1
 ```
 If it is judged whether the return value of indexOf () is -1 or not, it can judge whether a partial character string is included in the character string or not.
