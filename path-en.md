@@ -71,8 +71,8 @@ fnmatch performs file name determination by glob. Globbing is also different fro
     ? Match any single character
     * Matches any string
     [AB] Matches A and B.
-    Same as [A - Fa - f 0 - 9] [ABDEFGabcdef 0 123456789]
-    [! A] Match one character except A
+    Same as [A-Fa-f0-9] [ABDEFGabcdef0123456789]
+    [!A] Match one character except A
 ```
 ```
 p"src/main.c".fnmatch("*.c")
