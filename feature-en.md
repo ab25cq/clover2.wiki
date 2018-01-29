@@ -394,7 +394,7 @@ Why arrays are, but it is useful if you want to process values ​​collectivel
 ```
     > a:int[] = [100, 200, 300];
     3 length array of Integer
-    > for(i:int = 0; i &lt; 3; i++) {
+    > for(i:int = 0; i < 3; i++) {
         a[i] = a[i] + 100;
     }
     > a[0];
