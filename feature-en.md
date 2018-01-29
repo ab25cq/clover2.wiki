@@ -758,7 +758,7 @@ In particular
 It is defined as follows. Interface names are conventionally preceded by I first. This IMyInterface interface defines that you need to define a method called getValue () which gets an int type value and a method to display the value of show ().
 For example
 ```
-    class MyClasssA
+    class MyClassA
     {
         def initialize() {
         }
@@ -770,7 +770,7 @@ For example
         }
     }
 
-    class MyClasssB
+    class MyClassB
     {
         def initialize() {
         }
@@ -794,7 +794,7 @@ You can substitute MyClassA or MyClassB because getValue () and show () are defi
 You can call the defined method on the assigned interface, and you can call the method of MyClassA or MyClassB that contains it.
 ```
     > a.show ();
-    one two three
+    123
     > b.show ();
     345
 ```
@@ -804,7 +804,7 @@ When it is convenient, for example, if you use the interface as a method argumen
     {
         def initialize() {
         }
-        def show (my_interface: IMyInterface) {
+        def show(my_interface: IMyInterface) {
             my_interface.show();
         }
     }
