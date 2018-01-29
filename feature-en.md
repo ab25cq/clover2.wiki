@@ -417,21 +417,21 @@ It is defined as follows.
         name: String
         age: int
     
-        def initialize (name: String, age: int) {
+        def initialize(name:String, age:int) {
             self.name = name;
             self.age = age;
         }
     
-        def getName (): String {
+        def getName(): String {
             return self.name;
         }
     
-        def getAge (): int {
+        def getAge(): int {
             return self.age;
         }
 
-        def show () {
-            printf ("name:% s \ nage% s \ n", array {self.name, self.age});
+        def show() {
+            printf ("name:%s \nage%s\n", array {self.name, self.age});
         }
     }
 ```
