@@ -41,7 +41,7 @@ If you run it, a list of paused programs will be returned in the list.
 In other words, when you suspend, an instance of Job type is added to the list named Clover.jobs.
 If you want to see detailed behavior and you can see UNIX C, you can see how it is done internally by looking at the source file called Command.clcl.
 
-A list of programs to control terminals is contained in EqualableList <String> called Command.controllingTerminalPrograms. If you want to add it please add the program name to this list.
+A list of programs to control terminals is contained in EqualableList&lt;String&gt; called Command.controllingTerminalPrograms. If you want to add it please add the program name to this list.
 ```
     > vim("MyOwnLibrary2.clcl")
     include "MyOwnLibrary.clcl"
