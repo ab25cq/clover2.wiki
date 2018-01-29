@@ -370,38 +370,38 @@ An array is a collection of values ​​of objects and primitive types accessib
 
 You can use it as follows.
 ```
-    > a: int [] = new int [3] ();
+    > a: int[] = new int[3]();
     3 length array of Integer
-    > a [0] = 100;
+    > a[0] = 100;
     100
-    > a [1] = 200;
+    > a[1] = 200;
     200
-    > a [2] = 300;
+    > a[2] = 300;
     300
-    > a [1]
+    > a[1]
     200
 ```
 There is another way to create an array. I make it as follows.
 ```
-    > a: int [] = [100, 200, 300];
+    > a:int[] = [100, 200, 300];
     3 length array of Integer
-    > a [1]
+    > a[1]
     200;
 ```
 In the display, 3 length array of Integer is displayed, but internally an int type array is created. Because the interpreter internally calls toString (), wrapper class (wrapper class) of Array & lt; Integer & gt; array of int [] is created and toString () is called. Primitive types are automatically boxed into wrapper classes when method calls are made.
 
 Why arrays are, but it is useful if you want to process values ​​collectively.
 ```
-    > a: int [] = [100, 200, 300];
+    > a:int[] = [100, 200, 300];
     3 length array of Integer
-    > for (i: int = 0; i & lt; 3; i ++) {
-        a [i] = a [i] + 100;
+    > for(i:int = 0; i &lt; 3; i++) {
+        a[i] = a[i] + 100;
     }
-    > a [0];
+    > a[0];
     200
-    > a [1];
+    > a[1];
     300
-    > a [2];
+    > a[2];
     400
 ```
 In the example above, we are collectively adding + 100 to each array element.
