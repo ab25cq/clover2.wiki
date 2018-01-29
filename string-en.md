@@ -26,7 +26,7 @@ Use chars to get the character at the location (index) where the string is locat
 Index 0 is the first number. 1 is the second letter. In recent languages ​​indexes are often started from 0. Languages ​​starting from 1 existed in the past. (BASIC, PASCAL, etc.). Although it may be sensuously strange, it is more advantageous to start with 0 in consideration of the comparison operator. For example
 ```
     a: String = "ABC";
-    for (i: int = 0; i &lt; 3; i ++) {
+    for (i: int = 0; i < 3; i ++) {
         a.chars(i).printint ();
     }
 
