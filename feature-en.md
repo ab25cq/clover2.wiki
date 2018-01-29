@@ -616,33 +616,33 @@ And write it.
 
 The primitive types are as follows
 ```
-    cast toString string class
-    Cast to toy Byte class
-    toUByte Cast to UByte class
-    Cast to toShort Short class
-    toUShort Cast to the UShort class
-    toInteger cast to Integer class
-    toUInteger cast to UInteger class
-    Cast toLong Long class
-    cast toULong ULong class
-    cast toFloat Float class
-    cast to Double Double class
-    Cast to Pointer Pointer class
-    Cast to to Char Char class
-    Cast toBool Bool class
-    Cast to to_byte byte type
-    Cast to toubyte ubyte type
-    Cast to toshort short type
-    to_ushort Cast to ushort type
-    cast to_int int type
-    cast to uint type
-    Cast to to long long type
-    Cast to toulong ulong type
-    to_float Cast to float type
-    to_double Cast to double type
-    Cast to to char char type
-    Cast to to pointer type pointer
-    Cast to to_bool bool type
+    toString → cast to String class
+    toByte → cast to Byte class
+    toUByte →　cast to UByte class
+    toShort → cast to Short class
+    toUShort → cast to UShort class
+    toInteger → cast to Integer class
+    toUInteger → cast to UInteger class
+    toLong → cast to Long class
+    toULong → cast to ULong class
+    toFloat → cast to Float class
+    toDouble → cast to Double class
+    toPointer → cast to Pointer class
+    toChar → cast to Char class
+    toBool → cast to Bool class
+    to_byte → cast to byte type
+    to_ubyte → cast to ubyte type
+    to_short → cast to short type
+    to_ushort → cast to ushort type
+    to_int → cast to int type
+    to_uint → cast to uint type
+    to_long → cast to long type
+    to_ulong → cast to ulong type
+    to_float → cast to float type
+    to_double → cast to double type
+    to_char → cast to char type
+    to_pointer → cast to pointer type
+    to_bool → cast to bool type
 ```
 
 The char classes are as follows
@@ -670,75 +670,75 @@ Regular expression classes are as follows.
 
 User classes always have methods that they have.
 ```
-    identifyWith (object: Object): bool
+    identifyWith(object: Object): bool
 ```
 Determines whether the object held by the variable is the same.
 ```
-    > a: Integer = new Integer (5);
-    Five
+    > a:Integer = new Integer (5);
+    5
     > b: Integer = a;
-    Five
-    > b.identifyWith (a)
+    5
+    > b.identifyWith(a)
     true
-    > c: = new Integer (6);
+    > c: = new Integer(6);
     6
-    > b.identifyWith (c)
+    > b.identifyWith(c)
     false
 ```
 
 It can also be used to judge whether it holds null.
 ```
-    > a: Integer = null;
-Null pointer eception (3)
-compile or runtime error
-    > a.identifyWith (null)
+    > a:Integer = null;
+    Null pointer eception (3)
+    compile or runtime error
+    > a.identifyWith(null)
     true
 ```
 In the interpreter, an error appears because toString (). Chomp (). Println () has been done. Do not worry too much.
 
 Next is className which gets the class name of the object.
 ```
-    className (): String
+    className(): String
 
     > a: = new Integer (5);
-    Five
+    5
     > a.className ();
     Integer
 ```
-There is toAnonymous () to convert to Anonymous type.
+There is toAnonymous() to convert to Anonymous type.
 ```
-    toAnonymous (): Anonymous
+    toAnonymous(): Anonymous
 
     > a: = new Integer (5);
-    Five
+    5
     > b: String = a.toAnonymous ()
     field index is invalid
     compile or runtime error
     > c: Integer = a.toAnonymous ()
-    Five
+    5
 ```
 When converted to Anonymous type, it can be assigned to any type of variable. Type checking can be completely ignored.
 In the example above, a is an Integer type and it is assigned to b of the String type, but compilation goes without compile error.
 It happens that an error can be detected at runtime and it is an error, but it is a coincidence.
-toAnonymous () is a user's responsibility to check for errors.
+toAnonymous() is a user's responsibility to check for errors.
 ```
-    toNull (): Null
+    toNull(): Null
 ```
 Convert it to null. Please use it when you want to suppress return value display by interpreter.
 ```
-    ID (): int
+    ID(): int
 ```
 Returns the unique ID of the object. It will be used for debugging, especially for users.
 ```
-    is (class_name: String): bool
+    is(class_name: String): bool
 ```
 Check the type of the object and return true if it is an object of the class with the argument class name. After that, if is is done to the variable, make that variable the type of class_name.
 ```
-    a: Anonymous = "ABC";
-    if (a.is ("String") {
+    a:Anonymous = "ABC";
+    if(a.is("String") {
         # a is of type String
     }
-    elif (a.is ("Integer") {
+    elif(a.is("Integer") {
         # a is Integer
     }
 
@@ -751,8 +751,8 @@ In particular
 ```
     interface IMyIntereface
     {
-        def getValue (): int
-        def show ()
+        def getValue(): int
+        def show()
     }
 ```
 It is defined as follows. Interface names are conventionally preceded by I first. This IMyInterface interface defines that you need to define a method called getValue () which gets an int type value and a method to display the value of show ().
@@ -760,35 +760,35 @@ For example
 ```
     class MyClasssA
     {
-        def initialize () {
+        def initialize() {
         }
-        def getValue (): int {
+        def getValue(): int {
             return 123;
         }
-        def show () {
+        def show() {
             println ("123");
         }
     }
 
     class MyClasssB
     {
-        def initialize () {
+        def initialize() {
         }
-        def getValue (): int {
+        def getValue(): int {
             return 345;
         }
-        def show () {
-            println ("345");
+        def show() {
+            println("345");
         }
     }
 ```
 Defining a class called
 ```
-    a: IMyInterface = new MyClass A ();
+    a: IMyInterface = new MyClassA();
 ```
 Ya
 ```
-    b: IMyInterface = new MyClassB ();
+    b: IMyInterface = new MyClassB();
 ```
 You can substitute MyClassA or MyClassB because getValue () and show () are defined in the IMyInterface variable.
 You can call the defined method on the assigned interface, and you can call the method of MyClassA or MyClassB that contains it.
@@ -802,21 +802,21 @@ When it is convenient, for example, if you use the interface as a method argumen
 ```
     class MyClassC
     {
-        def initialize () {
+        def initialize() {
         }
         def show (my_interface: IMyInterface) {
-            my_interface.show ();
+            my_interface.show();
         }
     }
 ```
 Etc. You can pass both Class A and Class B objects as arguments to MyClassC 's show method.
 ```
-    > a: MyClassA = new MyClassA ();
-    > b: MyClassB = new MyClassB ();
-    > c: MyClassC = new MyClassC ()
-    > c.show (a);
-    one two three
-    > c.show (b);
+    > a: MyClassA = new MyClassA();
+    > b: MyClassB = new MyClassB();
+    > c: MyClassC = new MyClassC();
+    > c.show(a);
+    123
+    > c.show(b);
     345
 ```
 Polymorphism means that the method called by an object assigned to a variable changes like this. As long as you implement the IMyInterface method, any class can be passed to MyClassC's show, which is convenient.
@@ -825,7 +825,7 @@ When implementing the interface, there are times when you want to represent the 
 ```
     interface MyInterface2
     {
-        def equals (right: Self): bool;
+        def equals(right: Self): bool;
     }
 ```
 We will implement this interface as follows.
@@ -833,10 +833,10 @@ We will implement this interface as follows.
     class MyClassA
     {
         value: int;
-        def initialize (value: int) {
+        def initialize(value: int) {
             self.value = value;
         }
-        def equals (right: MyClassA): bool {
+        def equals(right: MyClassA): bool {
             return self.value == right.value;
         }
     }
@@ -845,38 +845,38 @@ For Self part, if you use the class name of the class you are defining, you have
 
 ## transfer
 
-Transfer is a substitute for inheritance for Clover 2 without inheritance. Use it as follows.
+Transfer is a substitute for inheritance for Clover2 without inheritance. Use it as follows.
 ```
     class Class B
     {
-        def initialize () {}
-        def show () {
+        def initialize() {}
+        def show() {
             println ("HELLO delegate");
         }
-        def get (): int {
+        def get(): int {
             return 123;
         }
     }
 
-    class Class A
+    class ClassA
     {
         b: delegate Class B;
         def initialize () {self.b = new ClassB ()}
     }
 
-    a: = new Class A ();
+    a: = new ClassA();
     a.show ();
-    Clover.test ("delegation test", a.get () == 123);
+    Clover.test("delegation test", a.get () == 123);
 ```
 It is like this. Methods of the class of the delegate field are defined as methods of the class containing the field. Since def get and def show are defined in Class A, they can also be assigned to interfaces including def get and def show. You can have multiple fields with delegate specification. If methods collide, the method of delegate specified field takes precedence. If methods conflict, you can create your own method with the same name and call your favorite field. Since Clover 2 takes precedence over the method defined later. Even if you want to change the behavior of a delegated field method, if you define a method with the same name in the backward direction, that will take precedence. It's like overwrite in inheritance. <br>
 <br>
 In internally delegate specified place In the example above, the following methods are defined in Class A: <br>
 ```
-    def get () {
-        return self.b.get ();
+    def get() {
+        return self.b.get();
     }
-    def show () {
-        self.b.show ();
+    def show() {
+        self.b.show();
     }
 ```
 It is a simple mechanism. You can expect implementation similar to inheritance by including a class that allows implementations to be shared by delegate and that also satisfies interface requirements. I think transfer is a concept above inheritance. Please do not miss it.
@@ -888,23 +888,23 @@ Since there is no inheritance in Clover 2, use the module if you want to share t
     module MModuleA
     {
         field: int;
-        def getFeild (): int
+        def getFeild(): int
             return self.field;
         }
     }
 
-    class Class A
+    class ClassA
     {
         include MModuleA
-        def initialize (num: int) {
+        def initialize(num: int) {
             self.field = num;
         }
     }
 
-    class Class B
+    class ClassB
     {
         include MModuleA
-        def initialize (num: int) {
+        def initialize(num: int) {
             self.field = num * 2;
         }
     }
@@ -914,16 +914,16 @@ Combining modules and interfaces allows you to treat two or more classes as if t
 ```
     interface IInterfaceA
     {
-        def getField (): int
+        def getField(): int
     }
 ```
 If you create a variable with type IInterfaceA if you implement the interface named ClassA or ClassB you can substitute it.
 ```
-    a: IInterface A [] = new IInterface [2];
-    a [0] = new Class A (123);
-    a [1] = new Class B (123);
-    for (i: = 0; i <2; i ++) {
-        a [i] .getField (). toString (). println ();
+    a: IInterfaceA[] = new IInterfaceA[2];
+    a[0] = new ClassA(123);
+    a[1] = new ClassB(123);
+    for (i := 0; i < 2; i ++) {
+        a[i].getField().toString().println();
     }
 ```
 Combining interfaces and modules like this will result in polymorphism as if they were inherited. Polymorphism is a mechanism in which a method corresponding to an assigned object is called when executing a method in a variable to which a different class which is an object-oriented term has been substituted.
@@ -940,7 +940,7 @@ If you want to use the class name of the class itself included in the module, us
     class Class A
     {
         value: int;
-        def initialize (value: int) {
+        def initialize(value: int) {
             self.value = value;
         }
         include MEquals
@@ -949,7 +949,7 @@ If you want to use the class name of the class itself included in the module, us
     class Class B
     {
         value: float;
-        def initialize (value: float) {
+        def initialize(value: float) {
             self.value = value;
         }
         include MEquals
