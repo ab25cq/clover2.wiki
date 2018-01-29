@@ -275,15 +275,15 @@ Annotation can be added by attaching @ after the type name and the method argume
 Annotation is a type of comment. You can add comments to the arguments of the method so that they are easy to understand.
 Annotations can use alphanumeric characters and _.
 ```
-    def fun (str: String, number: int) {
-        return str.append (number.toString ());
+    def fun(str: String, number: int) {
+        return str.append (number.toString());
     }
-    fun ("ABC" @ str, 123 @ number);
-    def fun 2 (str: String @ Nullable, p: pointer @ int []) {
+    fun ("ABC"@str, 123@number);
+    def fun2 (str: String@Nullable, p: pointer@int[]) {
         / * Process * /
     }
-    a: = new int [123];
-    fun2 (null, & a);
+    a: = new int[123];
+    fun2(null, &a);
 ```
 I will use it like this.
 
