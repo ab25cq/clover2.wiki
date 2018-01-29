@@ -130,7 +130,7 @@ If you want to install executable files in a specific directory
     make DESTDIR=~/tmp/bin install
 ```
 
-Please do as. clover, cclover is installed in /tmp/ bin.
+Please do as. clover, cclover is installed in /tmp/bin.
 
 ----
 
