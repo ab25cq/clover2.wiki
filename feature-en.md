@@ -278,9 +278,9 @@ Annotations can use alphanumeric characters and _.
     def fun(str: String, number: int) {
         return str.append (number.toString());
     }
-    fun ("ABC"@str, 123@number);
-    def fun2 (str: String@Nullable, p: pointer@int[]) {
-        / * Process * /
+    fun("ABC"@str, 123@number);
+    def fun2(str: String@Nullable, p: pointer@int[]) {
+        /* Process */
     }
     a: = new int[123];
     fun2(null, &a);
