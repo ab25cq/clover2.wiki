@@ -1,3 +1,8 @@
+Version 3.5.6
+
+We prepared a script to make Debian package. A package is made with make_deb.sh. Installed by install_deb.sh.
+There was a bug in loading the basic library. Fix.
+
 version 3.5.6
 
 In order to package the OS, I moved the installation location of the basic library to ${PREFIX}/share/clover2 or ${DESTDIR}/share/clover2.
