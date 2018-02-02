@@ -144,8 +144,10 @@ Debianではパッケージによるインストールができます。. make_d
 
 /etc/apt/sources.list.d/で新規ファイルを作る。clover-lang.org.listなどとする。
 その中で
+```
     deb http://clover-lang.org/debian/ ./
     deb-src http://clover-lang.org/debian/ ./
+```
 と書く。
 その後、apt-get updateしてapt-get install clover2とすればインストールされます。
 
