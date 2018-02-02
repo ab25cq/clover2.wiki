@@ -1,6 +1,9 @@
-version 3.5.4
-
 English page is here [>> English page](release_note-en)
+
+Version 3.5.6
+
+Debianのパッケージを作るスクリプトを用意しました。. make_deb.shでパッケージが作られます。. install_deb.shでインストールされます。
+基礎ライブラリのロードにバグがありました。修正。
 
 version 3.5.6
 
