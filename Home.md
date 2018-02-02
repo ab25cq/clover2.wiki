@@ -140,7 +140,7 @@ Debianではパッケージによるインストールができます。. make_d
 
 ## パッケージによるインストール
 
-- Debian9 -
+- Debian9(64bit)
 
 /etc/apt/sources.list.d/で新規ファイルを作る。clover-lang.org.listなどとする。
 その中で
