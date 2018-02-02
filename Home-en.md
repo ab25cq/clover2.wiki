@@ -145,10 +145,19 @@ Someone please do m(_ _)m
 Debian 9 (64 bit)
 Create a new file with /etc/apt/sources.list.d/. For example, clover-lang.org.list. inside that
 ```
-    deb http://clover-lang.org/debian/ ./
-    deb-src http://clover-lang.org/debian/ ./
+    deb http://clover-lang.org/debian9/ ./
+    deb-src http://clover-lang.org/debian9/ ./
 ```
 Write. Then apt-get update and install apt-get install clover2.
+
+Ubuntu 16 (64 bit)
+Create a new file with /etc/apt/sources.list.d/. For example, clover-lang.org.list. inside that
+```
+    deb http://clover-lang.org/ubuntu16/ ./
+    deb-src http://clover-lang.org/ubuntu16/ ./
+```
+Write. Then apt-get update and install apt-get install clover2.
+
 
 ----
 
