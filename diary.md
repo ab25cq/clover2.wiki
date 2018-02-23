@@ -1,7 +1,7 @@
 
 # 開発日誌
 
-English page is here [>> English page](dialy-en)
+English page is here [>> English page](diary-en)
 
 2018/02/23
 
