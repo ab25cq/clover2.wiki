@@ -145,7 +145,7 @@ Someone please do m(_ _)m
 
 ## release_note
 
-* [release_note](release_note)
+* [release_note](release_note-en)
 
 ----
 
