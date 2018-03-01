@@ -1,4 +1,29 @@
 
+version 3.7.0
+
+    Fixed command line argument bug.
+
+    System.getopt, System.getopt_long, System.getopt_long_only added.
+
+    -clean, --version, -version option is deprecated (-> command line argument of the same name can not be taken)
+
+version 3.6.9
+
+    Pattern matching has been entered into when. I use it as follows.
+
+    e := new Array<String>();
+
+    f := when(e.className()) {
+        match /.+<String>/: {
+            123;
+        }
+        else {
+            456;
+        }
+    }
+
+    Clover.test("when test5", f == 123);
+
 version 3.6.8
 
     Fixed some bugs and memory leak.
