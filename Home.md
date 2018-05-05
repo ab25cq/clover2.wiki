@@ -212,7 +212,7 @@ Debianではパッケージによるインストールができます。. make_d
 
 ## 掲示板
 
-[Clover2 サポート掲示板](https://clover-lang.org/bbs.cgi)
+[Clover2 サポート掲示板](http://clover-lang.org/bbs.cgi)
 
 ----
 
