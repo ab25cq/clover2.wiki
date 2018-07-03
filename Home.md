@@ -98,6 +98,18 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
     );
 ```
 
+11. Threadをサポートします。
+
+12. C言語へのFFIがあります。
+
+class System
+{
+    R_OK: static int from unistd.h
+    def strcmp(x:pointer, y:pointer): int from libc.so.6
+}
+
+などと拡張ライブラリを作成せずにC言語のライブラリを使うことができます。
+
 # サンプルコード
 
     "A,B,C".split(/,/) {it.append("X"); }
@@ -159,6 +171,8 @@ ubuntu, Debianでは
     sudo apt-get install make
 
 が必要です。
+
+後追加でlibffcall1-devが必要となっています。
 
 ## コンパイル
 

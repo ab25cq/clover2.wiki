@@ -1,5 +1,39 @@
 English page is here [>> English page](release_note-en)
 
+version 4.5.0
+
+    Cに対するブリッジを入れました。関数と定数が取り込めます。
+
+    Bufferクラスはpointerクラスにunboxingされます。
+
+version 4.2.7
+
+    String.inesrtのバグを修正しました。
+
+version 4.2.6
+
+    Hashクラスの値の簡易表記が変わりました。a:Hash<String, Integer> = ["AAA"=>2, "BBB"=>3].
+
+    コンパイラの使用メモリを減らしました。(1Gは必要だと思います)
+
+    ppc64, i386でコンパイル、テストしました。
+
+version 4.2.5
+
+    Commandクラスのバグを修正。
+
+    JITのバグを修正。
+
+    シェルモードのバグを修正。
+
+version 4.2.4
+
+    whenの仕様が変わってます
+
+version 4.2.3
+
+    いくつかのバグを修正しました。
+
 version 4.2.2
 
     JITのランタイムをライブラリに追加しました。(libclover2.so)

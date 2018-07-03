@@ -1,4 +1,38 @@
 
+version 4.5.0
+
+    I put a bridge for C. Functions and constants can be imported.
+
+    Buffer class is unboxing to pointer class
+
+version 4.2.7
+
+    Fixed bug of String.insert.
+
+version 4.2.6
+
+    The simplified representation of the value of the Hash class has changed. a:Hash<String, Integer> = ["AAA"=>2, "BBB"=>3].
+
+    Reduce the memory clover2 compiler used
+
+    test in the ppc64, i386
+
+version 4.2.5
+    
+    Fixed bug of Command Class.
+
+    Fixed bug of JIT
+
+    Fixed bug of Shell mode.
+
+version 4.2.4
+
+    changed when expression
+
+version 4.2.3
+
+    Fixed some bugs.
+
 version 4.2.2
 
     Added JIT runtime to dynamic library (libclover2.so)
