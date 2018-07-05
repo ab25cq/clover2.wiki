@@ -1,5 +1,17 @@
 English page is here [>> English page](release_note-en)
 
+version 4.5.3
+
+    バグフィックス。安定したと思います。
+
+version 4.5.2
+
+    バグフィックス。
+
+version 4.5.1
+
+    C-FFIはオプショナルになりました。使う場合はconfigureに--with-c-ffiを付けてください。
+
 version 4.5.0
 
     Cに対するブリッジを入れました。関数と定数が取り込めます。
