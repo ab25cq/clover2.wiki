@@ -1339,7 +1339,7 @@ Javaのように例外は型付けされているわけじゃないです。e.me
     HELLOWORLD
     ");
 
-## C言語へのFFI
+## シー言語へのFFI
 
 使う場合はconfigureに--with-c-ffiオプションをつけてコンパイルしてください。
 
