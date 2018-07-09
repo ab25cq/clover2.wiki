@@ -1,4 +1,12 @@
 
+version 4.6.0
+    
+    Fixed a bug that can not be caught when an exception occurs in block in JIT. You can now break with List.each and so on.
+
+version 4.5.9
+
+    Chaged String.delete definition.
+
 version 4.5.8
 
     ls, make etc. have been removed from Clover.controllingTerminalPrograms. If you want to control ls, write ls in shell mode and ls () if you do not want terminal control.
