@@ -1,4 +1,28 @@
 
+version 6.5.6
+
+    Fixed a bug with JIT
+
+    Fixed iclover 2 prompt. The initial character string and cursor position of iclover 2 can now be specified with the -s and -p options. Once the command is executed with -c, the program is terminated.
+
+version 6.5.5
+
+    Fixed a bug with JIT
+
+version 6.5.4
+
+    Fixed a bug in which the interpreter itself drops if ls | l, etc. in the interpreter.
+
+clover2 (6.5.3-1) unstable; urgency=medium
+
+	* Appended EqualableList.toList, SortableList.toList,
+	SortableList.toEqualableList method.
+	* Appended EqualableList.uniq, SortableList.uniq method
+
+version 6.5.2
+
+    Fixed the bug that which is the message of Exception.
+
 version 6.5.1
 
     The return value of the block was boxing and casting automatically as necessary, but it makes it a more flexible mechanism. The return value of the if statement is also the same.

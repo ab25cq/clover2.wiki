@@ -1,5 +1,29 @@
 English page is here [>> English page](changelog-en)
 
+version 6.5.6
+
+    JITのバグを修正。
+
+    iclover2のプロンプトの修正。iclover2の初期の文字列とカーソル位置を-s, -pオプションで指定できるようになりました。-cで一度コマンドを実行したら、プログラムを終了します。
+
+version 6.5.5
+
+    JITのバグを修正。
+
+version 6.5.4
+
+    インタプリタでls | lなどとするとインタプリタ自体が落ちるバグを修正。
+
+clover2 (6.5.3-1) unstable; urgency=medium
+
+	* Appended EqualableList.toList, SortableList.toList,
+	SortableList.toEqualableList method.
+	* Appended EqualableList.uniq, SortableList.uniq method
+
+version 6.5.2
+
+    例外のメッセージのバグを修正しました。
+
 version 6.5.1
 
     ブロックの戻り値は必要に応じて自動的にboxingやcastされていましたが、もう少し柔軟な仕組みにしています。if文の戻り値も同様です。
