@@ -1,5 +1,17 @@
 English page is here [>> English page](changelog-en)
 
+version 6.5.8
+
+    Improved String.indexOf, String.rindexOf algorism
+
+    Fixed bug of shell mode
+
+    Fixed bug of Command Class
+
+version 6.5.7
+
+    JITの改良。
+
 version 6.5.6
 
     JITのバグを修正。
