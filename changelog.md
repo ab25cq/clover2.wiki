@@ -1,5 +1,6 @@
 English page is here [>> English page](changelog-en)
 
+<<<<<<< HEAD
 version 6.6.8
 
     例外メッセージのバグを修正。
@@ -12,6 +13,8 @@ version 6.6.6
 
     Appended tyclover2 program for getting type.
 
+=======
+>>>>>>> 0e3f79f56def887bb10c1fb1ab661f3bf0feeca8
 version 6.6.5
 
     appended System.nodelay.
