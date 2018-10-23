@@ -1,5 +1,65 @@
 English page is here [>> English page](changelog-en)
 
+version 6.6.8
+
+    例外メッセージのバグを修正。
+
+version 6.6.7
+
+    Whenのブロックが16以上になるとオーバーフローしていた問題を解決。64まで可能になりました。
+
+version 6.6.6
+
+    Appended tyclover2 program for getting type.
+
+version 6.6.5
+
+    appended System.nodelay.
+
+version 6.6.4
+
+    appended Null class for REPL
+
+    Fixed some bugs of REPL
+
+version 6.6.3
+
+    Fixed block object bug
+
+version 6.6.2
+
+    Appended System.setEscapeDelay and System.getEscapeDelay method.
+
+    Fixed bug of VM.
+
+version 6.6.1
+
+    Fixed bug of shell mode
+
+version 6.6.0
+
+    GCのバグを修正。
+
+    Command.selector()の追加。
+
+version 6.5.9
+
+    System.send,System.sendto, System.recv, Sytem.recvfromの追加。
+
+    Fixed bug of Buffer with string expression.
+
+version 6.5.8
+
+    Improved String.indexOf, String.rindexOf algorism
+
+    Fixed bug of shell mode
+
+    Fixed bug of Command Class
+
+version 6.5.7
+
+    JITの改良。
+
 version 6.5.6
 
     JITのバグを修正。

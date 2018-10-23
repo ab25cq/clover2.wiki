@@ -1,4 +1,64 @@
 
+version 6.6.8
+
+    Fixed exception message bug.
+
+version 6.6.7
+
+    Prevent from overflow when block. Now when block number is 16 to 64
+
+version 6.6.6
+
+    Appended tyclover2 program for getting type.
+
+version 6.6.5
+
+    appended System.nodelay.
+
+version 6.6.4
+
+    appended Null class for REPL
+
+    Fixed some bugs of REPL
+
+version 6.6.3
+
+    Fixed block object bug
+
+version 6.6.2
+
+    Appended System.setEscapeDelay and System.getEscapeDelay method.
+
+    Fixed bug of VM.
+
+version 6.6.1
+
+    Fixed bug of shell mode
+
+version 6.6.0
+
+    Fixed bug with GC.
+
+    Append Command.selector method.
+
+version 6.5.9
+
+    Appended System.send,System.sendto, System.recv, System.recvfrom.
+
+    Fixed bug of Buffer with string expression.
+
+version 6.5.8
+
+    Improved String.indexOf, String.rindexOf algorism
+
+    Fixed bug of shell mode
+
+    Fixed bug of Command Class
+
+version 6.5.7
+
+    Improvement of JIT.
+
 version 6.5.6
 
     Fixed a bug with JIT
