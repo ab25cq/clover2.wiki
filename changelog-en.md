@@ -1,4 +1,50 @@
 
+version 6.7.5
+
+    Fixed interpreter bug.
+
+version 6.7.4
+
+    Appended 'regex "regex"' expression for regex for including # regex.
+
+    Command completion changes
+
+version 6.7.3
+
+    Some chages for tyclover2
+
+version 6.7.2
+
+    Fixed REPL bug.
+
+    Removed List.toSortableList, List.toEqualableList EqualableList.toSortableList.
+
+    Fixed Interface checking bug.
+
+version 6.7.1
+
+    Some chages for tyclover2
+
+version 6.7.0
+
+    Prevent memory overflow when block. Now when block number is 64 to 32.
+
+version 6.6.9
+
+    Add future to tyclover2
+
+version 6.6.8
+
+    Fixed exception message bug.
+
+version 6.6.7
+
+    Prevent from overflow when block. Now when block number is 16 to 64
+
+version 6.6.6
+
+    Appended tyclover2 program for getting type.
+
 version 6.6.5
 
     appended System.nodelay.
