@@ -1,8 +1,44 @@
 English page is here [>> English page](changelog-en)
 
+version 7.0.5
+
+    クラスを移譲した場合、移譲先のクラスにオブジェクトを代入できるようになりました。
+
+    class Path { path:delegate String; def initialize() {} }; b := Path(); a:String = b;
+
+version 7.0.4
+
+    Fixed REPL bug and appended Path Object completion.
+
+version 7.0.3
+
+    Fixed REPL bug
+
+version 7.0.2
+
+    Command has been able to get Path Object.
+
+version 7.0.1
+
+    Fixed command completion bugs.
+
+version 7.0.0
+
+    Refctoring REPL and fixed bugs. Now Clover2 REPL has gotten good completion like IDE.
+
+version 6.7.6
+
+    Fixed interpreter bug.
+
+version 6.7.5
+
+    Fixed interpreter bug.
+
 version 6.7.4
 
     Appended 'regex "regex"' expression for regex for including # regex.
+
+    Command completion changes
 
 version 6.7.3
 
