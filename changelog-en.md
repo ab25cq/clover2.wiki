@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 version 7.0.5
 
     When transferring a class, you can now assign an object to the transfer class.
@@ -9,6 +10,8 @@ version 7.0.4
 
     Fixed REPL bug and appended Path Object completion.
 
+=======
+>>>>>>> c6ef58d2400067213f130a265367726a81fd5111
 version 7.0.3
 
     Fixed REPL bug
