@@ -1,4 +1,26 @@
 
+version 7.1.1
+
+    A bug in tyclover 2 has been fixed.
+
+version 7.1.0
+
+    A bug in tyclover 2 has been fixed.
+
+version 7.0.9
+
+    You can now express lists of different types. 
+
+    {"AAA", 1} -> SortableList<ISortable>
+    elist {"AAA", 1} -> EqualableList<IEqualable>
+    list {"AAA", 1} -> List<Object>
+
+    You can pass a list to printf's arguments.
+
+version 7.0.8
+
+    You can now write command results to a file in shell mode.  pwd > XXX; ls - al >> XXX and so on. 
+
 version 7.0.7
 
     You can use expressions such as {"AAA", "BBB"} etc in the expression of SortableList. Several methods are added to the Array class. We began to strictly assign interfaces to each other. Now printf, sprintf can now take a list representation as an argument.
