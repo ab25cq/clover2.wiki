@@ -1,5 +1,21 @@
 English page is here [>> English page](changelog-en)
 
+version 8.0.1
+
+    ちょっと手違いで"ABC".sub(/.(.)./) { it2.items(0) } => Bが動きませんでした。動くようになりました。
+
+version 8.0.0
+
+    JITが今度こそ安定したと思います。JITを書き直しました。
+
+version 7.5.2
+
+    Fixed bug of BuferTest
+
+version 7.5.1
+
+    Buffer.clear, Buffer.split, Buffer.add, Buffer.compare, System.memsetを追加。
+
 version 7.5.0
 
     クラスの分割コンパイル機能を入れました。コンパイル済みのクラスファイルにメソッドやフィールドを追加したい場合、inherit クラス名で良くなりました。mixin-layersとして使う場合はよりmixin-layersが厳密になり、後方のレイヤーのフィールドやメソッドにアクセスできません。リファクタリング時有効でしょう。
