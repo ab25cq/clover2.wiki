@@ -43,7 +43,7 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
 9. メソッドブロックの型推論が出来ます。以下のようなコードが動きます。
 
 ```
-> a:SortableList<String> = slist{1,2,3}.map { it.toString() }
+> a:SortableList<String> = {1,2,3}.map { it.toString() }
 ```
 
 10.コンパイル時にスクリプトが動きリフレクションを行うことができます。コンパイル時に行うため実行時ではリフレクションのオーバーヘッドは0です。
@@ -121,12 +121,12 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
     "A,B,C".split(/,/) {it.append("X"); }
     { AX, BX, CX }
 
-    slist{1,2,3}.map { it * 2 }.each { it.printf("[%d]\n"); }
+    {1,2,3}.map { it * 2 }.each { it.printf("[%d]\n"); }
     [2]
     [4]
     [6]
 
-    > slist{1,2,3,4,5,6,7}.select { it > 3 }.reverse()
+    > {1,2,3,4,5,6,7}.select { it > 3 }.reverse()
     {7,6,5,4}
 
     > 2.className().scan(/./).map { it.multiply(5) }.join("\n")
@@ -138,9 +138,9 @@ Clover2を使い始めようとするあなたへ。この言語はJavaやC#と�
     eeeee
     rrrrr
 
-    > list{1,2,3}.map { it.toString().toCommand() }.each { it.less() }
+    > {1,2,3}.map { it.toString().toCommand() }.each { it.less() }
 
-    > list{uname(), hostname(), pwd()}.each { it.less() }
+    > {uname(), hostname(), pwd()}.each { it.less() }
 
 # 動作環境
 
