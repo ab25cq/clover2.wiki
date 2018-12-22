@@ -1,4 +1,21 @@
 
+version 8.2.2
+
+    Add List.deleteByID, EqualableList.deleteByID, SortableList.deleteByID
+    Fixed a bug in tyclover2.  (for vicl) 
+
+version 8.2.1
+
+    Fixed a bug in tyclover 2.  (for vicl) 
+
+version 8.2.0
+
+    Fixed a bug in REPL
+
+version 8.1.8
+
+    Fixed the bug of tyclover2
+
 version 8.1.7
 
     The initialize method can also be dynamically specified. 

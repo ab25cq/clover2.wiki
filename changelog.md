@@ -1,5 +1,22 @@
 English page is here [>> English page](changelog-en)
 
+version 8.2.2
+
+    List.deleteByID, EqualableList.deleteByID, SortableList.deleteByIDを追加
+    tyclover2のバグを修正。(vicl向け)
+
+version 8.2.1
+
+    tyclover2のバグを修正。(vicl向け)
+
+version 8.2.0
+
+    REPLのバグを修正
+
+version 8.1.8
+
+    tyclover2のバグを修正
+
 version 8.1.7
 
     initializeメソッドもdynamic指定できるようになりました。
