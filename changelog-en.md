@@ -1,4 +1,24 @@
 
+version 8.3.1
+    
+    Fixed error message bug. Now getmaxx and getmaxy use ioctl
+
+version 8.3.0
+
+    Limit the output of parser error message to a maximum of 10. 
+
+version 8.2.9
+
+    Changed to use @ for the symbol of the version information of class file file name.  Because it seemed that $ could not be used in the make file.
+
+version 8.2.8
+
+    We now have versions for classes.  It is convenient for split compilation. 
+
+version 8.2.7
+
+    iclover2 -c "ls -al" etc now work now.
+
 version 8.2.6
 
     The output of error message was changed. 
