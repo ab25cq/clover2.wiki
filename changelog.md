@@ -1,5 +1,74 @@
 English page is here [>> English page](changelog-en)
 
+version 10.1.4
+
+    Continue to implement the output of Java Script source 
+
+version 10.1.3
+
+    Continue to implement the output of Java Script source 
+
+version 10.1.2
+
+    Class field and field can have been declared by "val" keyword. It's readonly field.
+
+    Continue to implement the output of Java Script source 
+
+version 10.1.1
+
+    Continue to implement the output of Java Script source 
+
+version 10.1.0
+
+    Continue to implement the output of Java Script source 
+
+version 10.0.9
+
+    Continue to implement the output of Java Script source 
+
+version 10.0.8
+
+    Continue to implement the output of Java Script source 
+
+version 10.0.7
+
+    Method default parametor bug.
+    
+    Started the output of Java Script source 
+
+
+version 10.0.6
+
+    Fixed AND operator on ULong type.
+
+version 10.0.5
+
+    Fixed finalizer bug.
+
+version 10.0.4
+
+    LLVMコマンド関連。
+
+version 10.0.3
+
+    LLVM 7.0が推奨になりました。
+
+version 10.0.2.
+
+    AndroidのtermuxでJITを動かしました。
+
+    LLVM 7.0に対応。
+
+    JITのコンパイル時手違いでコンパイルできなかった問題を修正。
+
+version 10.0.1
+
+    Androidのtermuxで動作確認
+
+version 10.0.0
+
+    String.deleteWithRange, String.deleteAtを追加。エラーメッセージ数を8に変更。
+
 version 8.3.1
 
     エラーメッセージのバグを修正。getmaxx, getmaxyをioctlを使うようにしました。
