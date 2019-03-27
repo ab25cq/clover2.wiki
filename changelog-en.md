@@ -1,4 +1,16 @@
 
+version 10.2.8
+
+    Bug fix.
+
+version 10.2.7
+
+    Appended Class.getNoneClassMethod, Class.getClassMethod, Class.getClassFields.
+    
+version 10.2.6
+
+    Appended Clover.load.
+    
 version 10.2.5
 
     GC is no longer called unless the user calls Clover.gc ().  Mainly because of performance.  Call Clover.compaction () once every 1000 times in the main loop.  If it is not called, memory usage continues to increase.  be careful. 
