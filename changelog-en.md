@@ -1,4 +1,24 @@
 
+version 10.3.7
+
+    Some chages
+
+version 10.3.6
+
+    Fixed the bug on PC
+
+version 10.3.5
+
+    Finish curses library implement. I could't have suported all routines yet. It's too many....
+
+version 10.3.4
+
+    Continue to start curses library support.
+    
+version 10.3.3
+
+    Continue to start curses library support.
+
 version 10.3.2
 
     normal block local variable bug.
